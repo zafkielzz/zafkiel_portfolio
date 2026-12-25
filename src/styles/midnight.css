@@ -416,7 +416,7 @@ body.hero-ready .hero-photo-image {
    ======================================================== */
 .ambient-cursor {
   position: fixed !important;
-  z-index: 0 !important;
+  z-index: 2 !important; /* above main (1), otherwise page-hero images and cards cover the light */
   top: var(--pointer-y) !important;
   left: var(--pointer-x) !important;
   width: 520px !important;
@@ -1246,4 +1246,11 @@ html[lang='vi'] {
   .contact-page-hero .page-section-hero-shade {
     background: linear-gradient(0deg, rgba(17, 14, 12, 0.94), rgba(17, 14, 12, 0.4) 76%, rgba(17, 14, 12, 0.18));
   }
+}
+
+.collection-card { text-decoration: none; }
+
+/* Keep the back link clear of the fixed dock on phones */
+@media (max-width: 650px) {
+  .article { padding-top: 115px; }
 }

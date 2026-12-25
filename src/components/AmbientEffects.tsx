@@ -74,7 +74,8 @@ export const AmbientEffects: React.FC = () => {
           }
         });
       },
-      { threshold: 0.12, rootMargin: '0px 0px -35px' }
+      // Not a share of the element: a list taller than ~8 screens could never reach it and stayed blank
+      { threshold: 0, rootMargin: '0px 0px -12%' }
     );
 
     targets.forEach((el, idx) => {

@@ -675,7 +675,7 @@ export const HomePage: React.FC = () => {
                 bottom: 0,
                 objectPosition: '52% center'
               }}
-              src="/images/collection-projects.jpg"
+              src="/images/hero-projects.webp"
             />
             <div>
               <span>{t({ en: '01 / PROJECTS', vi: '01 / DỰ ÁN' })}</span>
@@ -700,7 +700,7 @@ export const HomePage: React.FC = () => {
                 bottom: 0,
                 objectPosition: '63% center'
               }}
-              src="/images/hero-home.webp"
+              src="/images/hero-photos.webp"
             />
             <div>
               <span>{t({ en: '02 / EDUCATION & CERTS', vi: '02 / HỌC VẤN & CHỨNG CHỈ' })}</span>
@@ -725,7 +725,7 @@ export const HomePage: React.FC = () => {
                 bottom: 0,
                 objectPosition: '50% center'
               }}
-              src="/images/collection-partners.jpg"
+              src="/images/hero-partners.webp"
             />
             <div>
               <span>{t({ en: '03 / TECHNICAL STACK', vi: '03 / CÔNG NGHỆ' })}</span>

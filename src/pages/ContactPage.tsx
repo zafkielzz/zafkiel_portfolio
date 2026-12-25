@@ -15,6 +15,9 @@ export const ContactPage: React.FC = () => {
 
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
+    const subject = encodeURIComponent(`Portfolio message from ${formData.name}`);
+    const body = encodeURIComponent(`${formData.message}\n\n${formData.name}\n${formData.email}`);
+    window.location.href = `${directContacts[0].href}?subject=${subject}&body=${body}`;
     setFormSent(true);
   };
 
@@ -87,7 +90,7 @@ export const ContactPage: React.FC = () => {
             {socialContacts.map((item, idx) => (
               <a key={item.slug} href={item.href} target="_blank" rel="noreferrer">
                 <span>
-                  <i>{String(idx + 3).padStart(2, '0')}</i> {t(item.title)}
+                  <i>{String(directContacts.length + idx + 1).padStart(2, '0')}</i> {t(item.title)}
                 </span>
                 <b>{t(item.detail)}</b>
                 <em>↗</em>
@@ -102,7 +105,7 @@ export const ContactPage: React.FC = () => {
             {workContacts.map((item, idx) => (
               <a key={item.slug} href={item.href} target="_blank" rel="noreferrer">
                 <span>
-                  <i>{String(idx + 9).padStart(2, '0')}</i> {t(item.title)}
+                  <i>{String(directContacts.length + socialContacts.length + idx + 1).padStart(2, '0')}</i> {t(item.title)}
                 </span>
                 <b>{t(item.detail)}</b>
                 <em>↗</em>
@@ -150,12 +153,12 @@ export const ContactPage: React.FC = () => {
         {formSent ? (
           <div style={{ padding: '24px', border: '1px solid var(--line)', borderRadius: '8px', textAlign: 'center' }}>
             <b style={{ color: 'var(--accent)', font: '14px var(--mono)', display: 'block', marginBottom: '8px' }}>
-              {t({ en: 'DISPATCH RECEIVED', vi: 'ĐÃ NHẬN LỜI NHẮN' })}
+              {t({ en: 'ONE STEP LEFT: PRESS SEND', vi: 'CÒN MỘT BƯỚC: BẤM GỬI' })}
             </b>
             <p style={{ color: 'var(--text)', margin: 0, font: '15px Georgia, serif' }}>
               {t({
-                en: 'Thank you for reaching out. I’ll review your message and reply promptly.',
-                vi: 'Cảm ơn bạn đã liên hệ. Tôi sẽ xem tin nhắn và phản hồi sớm nhất.'
+                en: `Your email app should open with the message ready to send. If it does not, please write to ${directContacts[0].detail.en}.`,
+                vi: `Ứng dụng email của bạn sẽ mở với nội dung điền sẵn. Nếu không thấy, vui lòng viết tới ${directContacts[0].detail.vi}.`
               })}
             </p>
           </div>

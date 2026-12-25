@@ -7,8 +7,6 @@ const PRELOAD_IMAGES = [
   '/images/hero-photos.webp',
   '/images/hero-partners.webp',
   '/images/hero-contact.webp',
-  '/images/collection-projects.jpg',
-  '/images/collection-partners.jpg',
   '/images/collaboration-fire.gif'
 ];
 

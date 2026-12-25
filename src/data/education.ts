@@ -302,8 +302,8 @@ export const ACADEMIC_SERVICE_DATA: ServiceItem[] = [
     location: { en: "Hanoi, Vietnam", vi: "Hà Nội, Việt Nam" },
     sponsor: "Technically co-sponsored by IEEE and the IEEE Vietnam Section",
     description: {
-      en: "Serving on the Technical Program Committee: reviewing submitted manuscripts for technical soundness, novelty and clarity to help select the conference program.",
-      vi: "Tham gia Ban Chương trình (TPC): phản biện các bản thảo được gửi về về tính đúng đắn kỹ thuật, tính mới và độ rõ ràng, góp phần tuyển chọn chương trình hội nghị."
+      en: "Served on the Technical Program Committee: reviewed submitted manuscripts for technical soundness, novelty and clarity to help select the conference program.",
+      vi: "Tham gia Ban Chương trình (TPC): phản biện các bản thảo gửi đến theo tính đúng đắn kỹ thuật, tính mới và độ rõ ràng, góp phần tuyển chọn chương trình hội nghị."
     },
     url: "https://rivf2026.org/"
   }
