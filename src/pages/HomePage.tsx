@@ -346,7 +346,7 @@ export const HomePage: React.FC = () => {
           </div>
           <article>
             <p className="eyebrow">
-              <i /> {t({ en: "ACCEPTED & PRESENTED AT IEEE IS'26 CONFERENCE", vi: "ĐƯỢC CHẤP NHẬN & TRÌNH BÀY TẠI HỘI NGHỊ IEEE IS'26" })}
+              <i /> {t({ en: "PUBLISHED IN IEEE XPLORE · IEEE IS'26", vi: "ĐÃ XUẤT BẢN TRÊN IEEE XPLORE · IEEE IS'26" })}
             </p>
             <span className="featured-meta">
               {t({ en: "IEEE IS'26 · FIRST AUTHOR · CONFLICT-AWARE RAG ROUTING", vi: "IEEE IS'26 · TÁC GIẢ CHÍNH · CONFLICT-AWARE RAG ROUTING" })}
@@ -356,8 +356,8 @@ export const HomePage: React.FC = () => {
             </h2>
             <p>
               {lang === 'en'
-                ? 'First-author paper accepted and presented at IEEE IS\'26: The 13th IEEE International Conference on Intelligent Systems. Evaluated across 3,000 multi-hop questions (MuSiQue, HotpotQA, 2Wiki), the hybrid router saves ~35% of API calls while retaining 83.2%–92.2% of Always-LLM F1, and, in an exploratory high-RRF/high-conflict subgroup, gains +14.35 F1 over RRF on HotpotQA.'
-                : 'Bài báo khoa học (tác giả chính) được chấp nhận và trình bày tại IEEE IS\'26: The 13th IEEE International Conference on Intelligent Systems. Đánh giá trên 3,000 câu hỏi multi-hop (MuSiQue, HotpotQA, 2Wiki), bộ định tuyến hybrid tiết kiệm ~35% chi phí gọi API trong khi giữ lại 83.2%–92.2% F1 của Always-LLM, và trong phân tích khám phá ở nhóm con RRF cao nhưng mâu thuẫn cao, tăng +14.35 F1 so với RRF trên HotpotQA.'}
+                ? 'First-author paper presented at IEEE IS\'26 (The 13th IEEE International Conference on Intelligent Systems) and published in IEEE Xplore. Evaluated across 3,000 multi-hop questions (MuSiQue, HotpotQA, 2Wiki), the hybrid router saves ~35% of API calls while retaining 83.2%–92.2% of Always-LLM F1, and, in an exploratory high-RRF/high-conflict subgroup, gains +14.35 F1 over RRF on HotpotQA.'
+                : 'Bài báo khoa học (tác giả chính) trình bày tại IEEE IS\'26 (The 13th IEEE International Conference on Intelligent Systems) và đã xuất bản trên IEEE Xplore. Đánh giá trên 3,000 câu hỏi multi-hop (MuSiQue, HotpotQA, 2Wiki), bộ định tuyến hybrid tiết kiệm ~35% chi phí gọi API trong khi giữ lại 83.2%–92.2% F1 của Always-LLM, và trong phân tích khám phá ở nhóm con RRF cao nhưng mâu thuẫn cao, tăng +14.35 F1 so với RRF trên HotpotQA.'}
             </p>
             <Link to="/work/conflict-aware-rag-routing">
               {lang === 'en' ? 'VIEW FULL IEEE IS\'26 RESEARCH CASE STUDY' : 'XEM CHI TIẾT CÔNG BỐ KHOA HỌC IEEE IS\'26'} <b>→</b>

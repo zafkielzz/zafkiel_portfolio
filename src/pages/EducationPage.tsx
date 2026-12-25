@@ -290,6 +290,16 @@ export const EducationPage: React.FC = () => {
                       {t({ en: 'TECHNICAL BREAKDOWN', vi: 'PHÂN TÍCH KỸ THUẬT' })} <span>→</span>
                     </Link>
                   )}
+                  {pub.doi && (
+                    <a
+                      href={`https://doi.org/${pub.doi}`}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="project-action-btn secondary"
+                    >
+                      IEEE XPLORE (DOI) <span>↗</span>
+                    </a>
+                  )}
                   {pub.githubUrl && (
                     <a
                       href={pub.githubUrl}

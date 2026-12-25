@@ -133,6 +133,20 @@ export const ProjectDetailPage: React.FC = () => {
             >
               <i>📄</i> {t({ en: 'DOWNLOAD PAPER (PDF)', vi: 'TẢI BÀI BÁO (PDF)' })} <span>↓</span>
             </a>
+            {project.publication.doi && (
+              <a
+                href={`https://doi.org/${project.publication.doi}`}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="random-note"
+                style={{
+                  textDecoration: 'none',
+                  color: 'var(--text)'
+                }}
+              >
+                <i>🔗</i> DOI {project.publication.doi} <span>↗</span>
+              </a>
+            )}
             {POSTS.some((p) => p.slug === project.slug) && (
               <Link
                 to={`/posts/${project.slug}`}

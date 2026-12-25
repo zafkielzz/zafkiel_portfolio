@@ -40,8 +40,8 @@ export const PROJECTS: ProjectDetail[] = [
     name: same('Conflict-Aware RAG Routing: Balancing Cost and Accuracy via Context Contradiction'),
     year: same('2026'),
     type: {
-      en: "Scientific Publication · IEEE IS'26 (Accepted & Presented)",
-      vi: "Công bố khoa học · IEEE IS'26 (Đã được chấp nhận & trình bày)"
+      en: "Scientific Publication · IEEE IS'26 (Published in IEEE Xplore)",
+      vi: "Công bố khoa học · IEEE IS'26 (Đã xuất bản trên IEEE Xplore)"
     },
     description: {
       en: "Scientific publication at IEEE IS'26: proposes a RAG router that is aware of NLI context conflict, saving ~35% of API calls while retaining 83.2%–92.2% of the Always-LLM F1.",
@@ -102,17 +102,18 @@ export const PROJECTS: ProjectDetail[] = [
         vi: 'Dang Phuong Nam (Tác giả chính), Tran Huy Tuan, Doan Duy Long, Cao Van Mai (Khoa Trí tuệ Nhân tạo, Trường Đại học FPT)'
       },
       date: {
-        en: 'Accepted & Presented · 2026',
-        vi: 'Đã được chấp nhận & trình bày · 2026'
+        en: 'September 2026',
+        vi: 'Tháng 9/2026'
       },
       status: {
-        en: "Accepted & Presented at IEEE IS'26 · Proceedings to appear (DOI pending)",
-        vi: "Đã được chấp nhận & trình bày tại IEEE IS'26 · Kỷ yếu sắp xuất bản (DOI đang chờ cấp)"
+        en: "Presented at IEEE IS'26 · Published in IEEE Xplore",
+        vi: "Đã trình bày tại IEEE IS'26 · Đã xuất bản trên IEEE Xplore"
       },
       abstract: {
         en: 'Adaptive model routing can reduce the cost of retrieval-augmented generation (RAG), but the routing signal must identify when a small language model (SLM) is likely to fail. We study context conflict, the contradiction among retrieved passages, as one such signal. A five-feature Random Forest combines conflict with query length, retrieved-context length, chunk overlap, and Reciprocal Rank Fusion (RRF) confidence. We evaluate the pipeline on 3,000 multi-hop questions from MuSiQue, HotpotQA, and 2WikiMultiHopQA using Qwen2.5-1.5B-Instruct locally and DeepSeek-V4-Flash through an API. Nested five-fold calibration selects budget cutoffs from inner out-of-fold rather than in-sample training scores. At an approximately 65% LLM-call rate, the hybrid router saves about 35% of API calls while retaining 83.2–92.2% of the Always-LLM F1. In high-RRF/high-conflict subgroups, hybrid-minus-RRF F1 improves by +14.35 on HotpotQA and +6.50 on 2Wiki.',
         vi: 'Định tuyến mô hình thích ứng có thể giảm chi phí của retrieval-augmented generation (RAG), nhưng tín hiệu định tuyến phải nhận diện được khi nào một mô hình ngôn ngữ nhỏ (SLM) có khả năng thất bại. Chúng tôi nghiên cứu mâu thuẫn ngữ cảnh — sự mâu thuẫn giữa các đoạn văn bản được truy xuất — như một tín hiệu như vậy. Một mô hình Random Forest năm đặc trưng kết hợp mức độ mâu thuẫn với độ dài truy vấn, độ dài ngữ cảnh truy xuất, độ chồng lấp giữa các chunk và độ tin cậy Reciprocal Rank Fusion (RRF). Chúng tôi đánh giá pipeline trên 3,000 câu hỏi multi-hop từ MuSiQue, HotpotQA và 2WikiMultiHopQA, sử dụng Qwen2.5-1.5B-Instruct chạy cục bộ và DeepSeek-V4-Flash qua API. Quy trình hiệu chuẩn lồng năm fold (nested five-fold calibration) chọn các ngưỡng ngân sách từ điểm inner out-of-fold thay vì điểm huấn luyện in-sample. Ở tỷ lệ gọi LLM xấp xỉ 65%, hybrid router tiết kiệm khoảng 35% lượt gọi API trong khi giữ lại 83.2–92.2% F1 của Always-LLM. Trong các nhóm high-RRF/high-conflict, F1 của hybrid trừ RRF cải thiện +14.35 trên HotpotQA và +6.50 trên 2Wiki.'
       },
+      doi: '10.1109/IS71416.2026.11727222',
       pdfUrl: '/paper_93.pdf'
     },
     detail: {
@@ -134,8 +135,8 @@ export const PROJECTS: ProjectDetail[] = [
         [
           { en: "03 / BENCHMARK & IEEE IS'26 ACCEPTANCE", vi: "03 / BENCHMARK & ĐƯỢC CHẤP NHẬN TẠI IEEE IS'26" },
           {
-            en: "Rigorous experimental evaluation on 3,000 multi-hop questions with Qwen2.5-1.5B and DeepSeek-V4-Flash; the paper was peer-reviewed, accepted and presented at IEEE IS'26.",
-            vi: "Đánh giá thực nghiệm chặt chẽ trên 3,000 câu hỏi multi-hop với Qwen2.5-1.5B và DeepSeek-V4-Flash; bài báo được bình duyệt, chấp thuận và trình bày tại IEEE IS'26."
+            en: "Rigorous experimental evaluation on 3,000 multi-hop questions with Qwen2.5-1.5B and DeepSeek-V4-Flash; the paper was peer-reviewed, presented at IEEE IS'26 and published in IEEE Xplore.",
+            vi: "Đánh giá thực nghiệm chặt chẽ trên 3,000 câu hỏi multi-hop với Qwen2.5-1.5B và DeepSeek-V4-Flash; bài báo được bình duyệt, trình bày tại IEEE IS'26 và xuất bản trên IEEE Xplore."
           }
         ]
       ],
@@ -399,8 +400,8 @@ export const PROJECTS: ProjectDetail[] = [
       vi: 'Dự báo cổ phiếu Việt Nam đòi hỏi kết hợp năm nguồn dữ liệu nhiễu (giá, báo cáo tài chính, báo cáo thường niên và ESG, tin tức, vĩ mô) mà không rò rỉ thông tin tương lai, và nhà đầu tư còn cần biết vì sao có dự báo đó. Mô hình ngôn ngữ viết giải thích rất dễ bịa số liệu hoặc nói ngược với chính dự báo cần giải thích.'
     },
     outcome: {
-      en: 'Built a two-model system on a 79,676-sample dataset (57 tables, 8.66 GB). Head 1, a multi-horizon LightGBM retrained every quarter, raised development AUC from 0.534 to 0.561; on the test split, scored exactly once, AUC fell to 0.520 [0.497; 0.544], so the forecasting signal is not yet proven out of sample. Head 2, Qwen2.5-1.5B with LoRA, writes explanations of which 97.4% of 1,000 test samples pass all 7 verifier rules, with every number found in the input facts. Forecasts are sealed every session in a live benchmark against a web-search Gemini agent and naive baselines, and served on a live web demo.',
-      vi: 'Xây dựng hệ thống hai mô hình trên bộ dữ liệu 79.676 mẫu (57 bảng, 8,66 GB). Head 1 là LightGBM học 5 kỳ hạn, train lại mỗi quý, nâng AUC giai đoạn phát triển từ 0,534 lên 0,561; trên tập test chấm đúng một lần, AUC giảm còn 0,520 [0,497; 0,544], nên tín hiệu dự báo ngoài mẫu chưa được chứng minh. Head 2 là Qwen2.5-1.5B với LoRA, viết lời giải thích đạt đủ 7 tiêu chí kiểm chứng ở 97,4% trên 1.000 mẫu test, mọi con số đều có trong dữ kiện đầu vào. Dự báo được niêm phong mỗi phiên trong live benchmark so với agent Gemini có tìm kiếm web và các mốc đơn giản, và chạy trên web demo.'
+      en: 'Built a two-model system on a 79,676-sample dataset (57 tables, 8.66 GB). Head 1, a multi-horizon LightGBM retrained every quarter, raised development AUC from 0.534 to 0.561; on the test split, scored exactly once, AUC fell to 0.520 [0.497; 0.544], so the forecasting signal is not yet proven out of sample. Head 2, Qwen2.5-1.5B with LoRA, writes explanations of which 97.4% of 1,000 test samples pass all 7 verifier rules, with every number found in the input facts. Forecasts are sealed every session in a live benchmark against a web-search Gemini agent and naive baselines; after 37 scored sessions (22 Oct – 14 Dec 2026, our system in 33) accuracy is 32.2%, no better than a momentum baseline (32.5%), with an up/down AUC of 0.457. Forecasts and explanations are served on a live web demo.',
+      vi: 'Xây dựng hệ thống hai mô hình trên bộ dữ liệu 79.676 mẫu (57 bảng, 8,66 GB). Head 1 là LightGBM học 5 kỳ hạn, train lại mỗi quý, nâng AUC giai đoạn phát triển từ 0,534 lên 0,561; trên tập test chấm đúng một lần, AUC giảm còn 0,520 [0,497; 0,544], nên tín hiệu dự báo ngoài mẫu chưa được chứng minh. Head 2 là Qwen2.5-1.5B với LoRA, viết lời giải thích đạt đủ 7 tiêu chí kiểm chứng ở 97,4% trên 1.000 mẫu test, mọi con số đều có trong dữ kiện đầu vào. Dự báo được niêm phong mỗi phiên trong live benchmark so với agent Gemini có tìm kiếm web và các mốc đơn giản; sau 37 phiên đã chấm (22/10 – 14/12/2026, hệ của nhóm có mặt ở 33 phiên), độ chính xác 32,2%, không hơn mốc động lượng (32,5%), AUC tăng/giảm 0,457. Dự báo và lời giải thích chạy trên web demo.'
     },
     decisions: [
       [
@@ -444,6 +445,7 @@ export const PROJECTS: ProjectDetail[] = [
         }
       ]
     ],
+    githubUrl: 'https://github.com/Lilkremxxxx/Capstone_Project_FPT',
     demoUrl: 'https://finstar.pp.ua/app',
     publication: {
       conference: same('2026 IEEE International Conference on Communication, Networks and Satellite (COMNETSAT)'),
@@ -492,8 +494,8 @@ export const PROJECTS: ProjectDetail[] = [
         [
           { en: '04 / LIVE BENCHMARK & WEB DEMO', vi: '04 / LIVE BENCHMARK & WEB DEMO' },
           {
-            en: 'Daily sealed forecasts against a web-search Gemini agent and naive baselines (40 sessions needed before drawing conclusions), shown with SHAP drivers on the live web demo.',
-            vi: 'Dự báo niêm phong mỗi phiên so với agent Gemini có tìm kiếm web và các mốc đơn giản (cần 40 phiên mới kết luận), hiển thị kèm các yếu tố SHAP trên web demo.'
+            en: 'Daily sealed forecasts against a web-search Gemini agent and naive baselines (37 of the 40 sessions the protocol asks for are scored; no forecasting skill so far), shown with SHAP drivers on the live web demo.',
+            vi: 'Dự báo niêm phong mỗi phiên so với agent Gemini có tìm kiếm web và các mốc đơn giản (đã chấm 37 trên 40 phiên mà protocol yêu cầu; chưa thấy kỹ năng dự báo), hiển thị kèm các yếu tố SHAP trên web demo.'
           }
         ]
       ],
@@ -516,10 +518,112 @@ export const PROJECTS: ProjectDetail[] = [
         }
       ],
       reflection: {
-        en: 'Splitting the work was the right call: the explanations are reliable and every number in them can be traced. Forecasting is still the weak part; the one-shot test did not prove skill, and the live benchmark needs 40 sessions before it can say more. Reporting that honestly mattered more than a good-looking number.',
-        vi: 'Tách hai việc là đúng hướng: lời giải thích đáng tin cậy và mọi con số đều truy được nguồn. Dự báo vẫn là phần yếu; test chấm một lần chưa chứng minh được kỹ năng, và live benchmark cần đủ 40 phiên mới nói thêm được. Báo cáo trung thực điều đó quan trọng hơn một con số đẹp.'
+        en: 'Splitting the work was the right call: the explanations are reliable and every number in them can be traced. Forecasting is still the weak part; the one-shot test did not prove skill, and 37 live sessions have not shown any either. Reporting that honestly mattered more than a good-looking number.',
+        vi: 'Tách hai việc là đúng hướng: lời giải thích đáng tin cậy và mọi con số đều truy được nguồn. Dự báo vẫn là phần yếu; test chấm một lần chưa chứng minh được kỹ năng, và 37 phiên chạy thật cũng chưa cho thấy điều đó. Báo cáo trung thực điều đó quan trọng hơn một con số đẹp.'
       }
     }
+  },
+  {
+    slug: 'officeslm',
+    name: {
+      en: 'OfficeSLM: a Vietnamese Spreadsheet Assistant on Small Local Models',
+      vi: 'OfficeSLM: Trợ lý bảng tính tiếng Việt chạy bằng mô hình nhỏ trên máy'
+    },
+    year: same('2026'),
+    type: {
+      en: 'Solo Project · Small Language Models',
+      vi: 'Dự án cá nhân · Mô hình ngôn ngữ nhỏ'
+    },
+    description: {
+      en: 'Type a request in Vietnamese ("sort by average score, descending") and the sheet changes after a preview you confirm. Small fine-tuned models run locally on an ordinary office CPU; every change can be undone. Works in LibreOffice Calc; the Excel add-in is written but not yet tested in real Excel.',
+      vi: 'Gõ yêu cầu bằng tiếng Việt ("sắp xếp theo điểm TB giảm dần") và bảng tính thay đổi sau khi bạn xác nhận bản xem trước. Các mô hình nhỏ đã fine-tune chạy ngay trên CPU máy văn phòng; mọi thay đổi đều hoàn tác được. Đã chạy trong LibreOffice Calc; add-in Excel đã viết nhưng chưa thử trên Excel thật.'
+    },
+    colors: ['#7bc786', '#14532d'],
+    image: '/images/project-officeslm.webp',
+    role: { en: 'Solo Developer · Models, Evaluation & Add-in', vi: 'Tự phát triển · Mô hình, đánh giá & add-in' },
+    challenge: {
+      en: 'Office workers and teachers want to say what they need in Vietnamese, but their laptops have no GPU and their data should stay on the machine. Zero-shot, a 4B model got 76.2% of requests fully right and took 6.3 s each on a CPU, and a wrong edit on a real sheet costs more than a refusal.',
+      vi: 'Người làm văn phòng và giáo viên muốn ra lệnh bằng tiếng Việt, nhưng máy của họ không có GPU và dữ liệu nên ở lại trên máy. Khi chưa fine-tune, mô hình 4B làm đúng hoàn toàn 76,2% yêu cầu và mất 6,3 giây mỗi câu trên CPU, còn một lần sửa sai trên bảng thật thì đắt hơn một lời từ chối.'
+    },
+    outcome: {
+      en: 'A fine-tuned Quyet-1.2-Tiny encoder (183M parameters) picks one of 30 actions in about 0.2 s on CPU, rules fill the parameters they are sure of, and Qwen3.5-0.8B with LoRA fills only what is left. On sealed test sets written by separate worker models: 233/250 requests fully right with 7 harmful edits, 201/231 with none, and 172/200 with 6 on the newest teacher and accountant commands. Code is on GitHub and the models on Hugging Face (zafkielz/OfficeSLM).',
+      vi: 'Bộ mã hoá Quyet-1.2-Tiny đã fine-tune (183 triệu tham số) chọn một trong 30 thao tác trong khoảng 0,2 giây trên CPU, quy tắc điền các tham số chắc chắn, và Qwen3.5-0.8B kèm LoRA chỉ điền phần còn lại. Trên các bộ kiểm tra kín do mô hình khác viết: đúng hoàn toàn 233/250 yêu cầu với 7 lần sửa có hại, 201/231 với 0 lần, và 172/200 với 6 lần ở nhóm lệnh mới cho giáo viên và kế toán. Code có trên GitHub, mô hình có trên Hugging Face (zafkielz/OfficeSLM).'
+    },
+    githubUrl: 'https://github.com/zafkielzz/OfficeSLM',
+    decisions: [
+      [
+        { en: 'The model never writes code', vi: 'Mô hình không bao giờ viết code' },
+        {
+          en: 'It picks one action from a fixed catalogue and fills its parameters, constrained to a JSON schema. Unclear requests get a question back, impossible ones a short refusal.',
+          vi: 'Nó chọn một thao tác trong danh mục cố định rồi điền tham số, bị ràng buộc theo JSON schema. Yêu cầu chưa rõ thì hỏi lại, không làm được thì từ chối ngắn gọn.'
+        }
+      ],
+      [
+        { en: 'Count harmful edits separately', vi: 'Đếm riêng các lần sửa có hại' },
+        {
+          en: 'A wrong action on a sheet is worse than a question back, so a new model becomes the default only if accuracy holds and harmful edits do not rise.',
+          vi: 'Làm sai trên bảng tính tệ hơn hỏi lại, nên mô hình mới chỉ thành mặc định khi độ chính xác không giảm và số lần sửa có hại không tăng.'
+        }
+      ],
+      [
+        { en: 'Sealed test sets', vi: 'Bộ kiểm tra kín' },
+        {
+          en: 'The first test set was too close to the training templates (93% there, 77% on new wording), so evaluation moved to sets the author never reads, only their totals.',
+          vi: 'Bộ kiểm tra đầu quá giống mẫu câu huấn luyện (93% ở đó, 77% với cách nói mới), nên việc đánh giá chuyển sang các bộ mà tác giả không đọc, chỉ xem tổng điểm.'
+        }
+      ]
+    ]
+  },
+  {
+    slug: 'agent-farm-orchestration',
+    name: {
+      en: 'Agent Farm & Vi-Habblaud: a Boss and Its AI Coding Workers',
+      vi: 'Agent Farm & Vi-Habblaud: một boss và đội worker AI viết code'
+    },
+    year: same('2026'),
+    type: {
+      en: 'Solo Project · Multi-Agent Tooling (fork of Habblaud)',
+      vi: 'Dự án cá nhân · Công cụ đa tác tử (fork từ Habblaud)'
+    },
+    description: {
+      en: 'One Claude Code session becomes the boss and gives jobs to workers: other Claude Code or Antigravity accounts. Agent Farm is the scripts and skills; Vi-Habblaud adds a pixel-art office where you watch them work. Vi-Habblaud is a fork of Habblaud by Márcio Junior (MIT).',
+      vi: 'Một phiên Claude Code làm boss và giao việc cho các worker: những tài khoản Claude Code hoặc Antigravity khác. Agent Farm là phần script và skill; Vi-Habblaud thêm một văn phòng pixel để xem chúng làm việc. Vi-Habblaud là bản fork của Habblaud, tác giả Márcio Junior (MIT).'
+    },
+    colors: ['#f08a3c', '#3b2a5e'],
+    image: '/images/project-agent-farm.webp',
+    role: { en: 'Solo Developer of the Fork', vi: 'Tự phát triển bản fork' },
+    challenge: {
+      en: 'Several coding agents at once step on each other, mix accounts and quotas, and fill the supervisor’s context with their reasoning. It is also hard to see who is doing what.',
+      vi: 'Chạy nhiều agent viết code cùng lúc thì chúng giẫm chân nhau, lẫn tài khoản và quota, và làm đầy ngữ cảnh của agent giám sát bằng phần suy luận của chúng. Cũng khó biết ai đang làm gì.'
+    },
+    outcome: {
+      en: 'agy-ask and claude-ask send a job to a worker account and return only its final answer. Each account runs in its own profile, each office has rules on folders, commands and quota, and a board lists jobs with their token use. The fork also adds one building per project, watchable worker terminals, a warning when the boss’s context is overloaded, and an English and Vietnamese interface.',
+      vi: 'agy-ask và claude-ask gửi việc cho một tài khoản worker và chỉ trả về câu trả lời cuối. Mỗi tài khoản chạy trong profile riêng, mỗi văn phòng có nội quy về thư mục, lệnh và quota, và một bảng liệt kê các việc kèm số token. Bản fork còn thêm mỗi dự án một toà nhà, terminal của worker xem được trực tiếp, cảnh báo khi ngữ cảnh của boss quá tải, và giao diện tiếng Anh, tiếng Việt.'
+    },
+    githubUrl: 'https://github.com/zafkielzz/Vi-Habblaud',
+    decisions: [
+      [
+        { en: 'Return only the answer', vi: 'Chỉ trả về câu trả lời' },
+        {
+          en: 'Every job is a new conversation and only its final answer comes back, so the boss’s context stays small.',
+          vi: 'Mỗi việc là một cuộc trò chuyện mới và chỉ câu trả lời cuối quay về, nên ngữ cảnh của boss luôn gọn.'
+        }
+      ],
+      [
+        { en: 'Rules checked by code', vi: 'Nội quy do code kiểm tra' },
+        {
+          en: 'Folder, command and quota rules are enforced by a hook before each tool call, not left to the prompt. They guard against mistakes; they are not a sandbox.',
+          vi: 'Luật về thư mục, lệnh và quota do hook kiểm tra trước mỗi lần gọi công cụ, không phó mặc cho prompt. Chúng chặn sai sót chứ không phải sandbox.'
+        }
+      ],
+      [
+        { en: 'Scripts usable on their own', vi: 'Script dùng riêng được' },
+        {
+          en: 'The orchestration scripts are also published alone as github.com/zafkielzz/Agent-Farm, for people who do not want the office.',
+          vi: 'Phần script điều phối cũng được công bố riêng tại github.com/zafkielzz/Agent-Farm cho người không cần văn phòng.'
+        }
+      ]
+    ]
   },
   {
     slug: 'emotional-ai',

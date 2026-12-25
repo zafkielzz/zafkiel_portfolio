@@ -23,6 +23,7 @@ export interface PublicationItem {
   abstract: Localized;
   authors: Localized[];
   paperPdf: string;
+  doi?: string;
   projectSlug: string;
   /** Omit when no technical post exists for this paper. */
   postSlug?: string;
@@ -121,10 +122,10 @@ export const PUBLICATION_DATA: PublicationItem = {
   title: "Conflict-Aware RAG Routing: Balancing Cost and Accuracy via Context Contradiction",
   conference: same("IEEE IS'26: The 13th IEEE International Conference on Intelligent Systems"),
   role: { en: "First Author", vi: "Tác giả chính" },
-  date: { en: "August 2026", vi: "Tháng 8/2026" },
+  date: { en: "September 2026", vi: "Tháng 9/2026" },
   status: {
-    en: "Peer-Reviewed, Accepted & Presented · To appear (DOI pending)",
-    vi: "Đã qua bình duyệt, được chấp nhận & đã trình bày · Sắp xuất bản (chờ DOI)"
+    en: "Peer-Reviewed, Presented & Published in IEEE Xplore",
+    vi: "Đã qua bình duyệt, đã trình bày & xuất bản trên IEEE Xplore"
   },
   abstract: {
     en: "Adaptive model routing reduces Retrieval-Augmented Generation (RAG) cost, but traditional retrieval confidence fails when retrieved passages contradict each other. We propose a bidirectional NLI context-conflict scoring mechanism and a 5-feature hybrid random forest router. Evaluated across 3,000 multi-hop reasoning questions (MuSiQue, HotpotQA, 2WikiMultiHopQA), our pipeline saves ~35% of frontier API calls while retaining 83.2%–92.2% of Always-LLM F1 score, with an exploratory subgroup gain of +14.35 F1 over RRF on HotpotQA when retrieval is confident but passages conflict.",
@@ -140,6 +141,7 @@ export const PUBLICATION_DATA: PublicationItem = {
     }
   ],
   paperPdf: "/paper_93.pdf",
+  doi: "10.1109/IS71416.2026.11727222",
   projectSlug: "conflict-aware-rag-routing",
   postSlug: "conflict-aware-rag-routing",
   githubUrl: "https://github.com/RAG-Routing-Via-Context-Confliction/RAG_Router_Via_Context_Conflict",
