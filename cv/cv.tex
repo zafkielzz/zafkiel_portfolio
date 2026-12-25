@@ -87,12 +87,12 @@
     \resumePubHeading
       {\href{https://zafkiel-portfolio.vercel.app/paper_93.pdf}{Conflict-Aware RAG Routing: Balancing Cost and Accuracy via Context Contradiction}}{\href{https://zafkiel-portfolio.vercel.app/paper_93.pdf}{\underline{Paper}} $|$ 2026}
       \resumeItemListStart
-        \resumeItem{\textbf{Dang Phuong Nam}, Tran Huy Tuan, Doan Duy Long, Cao Van Mai. \textit{13th IEEE International Conference on Intelligent Systems (IEEE IS'26)}. \textbf{First author}; published in IEEE Xplore, DOI: \href{https://doi.org/10.1109/IS71416.2026.11727222}{\underline{10.1109/IS71416.2026.11727222}}. \href{https://github.com/RAG-Routing-Via-Context-Confliction/RAG_Router_Via_Context_Conflict}{\underline{GitHub}}}
+        \resumeItem{\textbf{Dang Phuong Nam}, Tran Huy Tuan, Doan Duy Long, Cao Van Mai. \textit{13th IEEE International Conference on Intelligent Systems (IEEE IS'26)}. \textbf{First author}. DOI: \href{https://doi.org/10.1109/IS71416.2026.11727222}{\underline{10.1109/IS71416.2026.11727222}}. \href{https://github.com/RAG-Routing-Via-Context-Confliction/RAG_Router_Via_Context_Conflict}{\underline{GitHub}}}
       \resumeItemListEnd
     \resumePubHeading
       {\href{https://zafkiel-portfolio.vercel.app/comnetsat_2026_finstar_data.pdf}{FinSTAR-Data: An Auditable, Leakage-Resistant Multimodal Data Engineering Pipeline for Quantitative Finance in Emerging Markets}}{\href{https://zafkiel-portfolio.vercel.app/comnetsat_2026_finstar_data.pdf}{\underline{Paper}} $|$ 2026}
       \resumeItemListStart
-        \resumeItem{Nguyen Nhat Bang, \textbf{Dang Phuong Nam}, Doan Minh Tuan, Dien Vu. \textit{IEEE International Conference on Communication, Networks and Satellite (COMNETSAT 2026)}. \textbf{Co-first author}; accepted; to appear in IEEE Xplore.}
+        \resumeItem{Nguyen Nhat Bang, \textbf{Dang Phuong Nam}, Doan Minh Tuan, Dien Vu. \textit{IEEE International Conference on Communication, Networks and Satellite (COMNETSAT 2026)}. \textbf{Co-first author}; accepted, to appear.}
       \resumeItemListEnd
   \resumeSubHeadingListEnd
 
@@ -111,8 +111,7 @@
       {Full-stack Developer Intern}{Aug 2025 -- Dec 2025}
       {XTEK}{Hanoi, Vietnam}
       \resumeItemListStart
-        \resumeItem{Learned full-stack web development through mentored internship projects using React.js and Spring Boot}
-        \resumeItem{Built a shoe e-commerce frontend with React.js and a student management backend with Spring Boot}
+        \resumeItem{Built a shoe e-commerce frontend (React.js) and a student management backend (Spring Boot), with a mentor}
       \resumeItemListEnd
   \resumeSubHeadingListEnd
 
@@ -122,7 +121,7 @@
     \resumeProjectHeading
       {\textbf{FinSTAR} $|$ \emph{Capstone, Vice Team Leader $|$ LightGBM, Qwen2.5-1.5B LoRA}}{\href{https://github.com/Lilkremxxxx/Capstone_Project_FPT}{\underline{GitHub}} $|$ \href{https://finstar.pp.ua/app}{\underline{Live Demo}} $|$ 2026}
       \resumeItemListStart
-        \resumeItem{5-session forecasts vs. the market for 48 Vietnamese stocks (multi-horizon LightGBM, 79,676 samples), each explained in Vietnamese by a Qwen2.5-1.5B LoRA}
+        \resumeItem{5-session LightGBM forecasts for 48 Vietnamese stocks (79,676 samples), explained in Vietnamese by a small LLM}
         \resumeItem{Split forecasting from explanation after a fine-tuned LLM doing both lost to LightGBM (MCC 0.059 vs. 0.107)}
         \resumeItem{\textbf{97.4\%} of 1,000 test explanations pass a 7-rule automatic verifier, with every number traced to the input fact sheet}
         \resumeItem{Pre-registered evaluation with purged splits: test AUC 0.520 [0.497, 0.544], scored once; 37 live sessions, sealed before the outcome, showed no edge over a momentum baseline, and both results are reported as such}
@@ -130,10 +129,16 @@
     \resumeProjectHeading
       {\textbf{OfficeSLM} $|$ \emph{Solo Project $|$ Qwen3.5-0.8B LoRA, 183M encoder, llama.cpp}}{\href{https://github.com/zafkielzz/OfficeSLM}{\underline{GitHub}} $|$ \href{https://huggingface.co/zafkielz/OfficeSLM}{\underline{Models}} $|$ 2026}
       \resumeItemListStart
-        \resumeItem{Vietnamese spreadsheet assistant for LibreOffice Calc that runs locally on an office CPU: type a request, check the preview, confirm, undo}
+        \resumeItem{Vietnamese spreadsheet assistant for LibreOffice Calc that runs locally on an office CPU, with preview and undo}
         \resumeItem{A fine-tuned 183M encoder picks one of 30 actions, rules fill the parameters they are sure of, and a LoRA-tuned 0.8B model fills the rest under a JSON schema}
         \resumeItem{\textbf{84.4\%} of test requests fully right vs. 76.2\% for a zero-shot Qwen3.5-4B, in 0.19 s (plus 1.4 s for the 31\% that need the LLM) vs. 6.3 s on CPU}
-        \resumeItem{On sealed test sets, where only the totals were seen during development: \textbf{233/250} fully right with 7 harmful edits, and 201/231 with none}
+        \resumeItem{Sealed test sets (only totals seen): \textbf{233/250} fully right with 7 harmful edits; 201/231 with none}
+      \resumeItemListEnd
+    \resumeProjectHeading
+      {\textbf{Lumi} $|$ \emph{Solo Project, in development $|$ Python, Godot 4}}{\href{https://zafkiel-portfolio.vercel.app/posts/lumi}{\underline{Write-up}} $|$ 2026}
+      \resumeItemListStart
+        \resumeItem{Autonomous agent living in a 3D block world with only noisy senses (no map, no coordinates, no tasks): needs score its actions, and it finds its way by path integration corrected with landmarks}
+        \resumeItem{Fed itself and never fainted over 7 simulated days in all 8 trial worlds; where it was attacked (3 worlds), learned fear cut attacks to \textbf{1} each vs. \textbf{9--24} with that memory switched off}
       \resumeItemListEnd
   \resumeSubHeadingListEnd
 

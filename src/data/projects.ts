@@ -626,6 +626,59 @@ export const PROJECTS: ProjectDetail[] = [
     ]
   },
   {
+    slug: 'lumi',
+    name: {
+      en: 'Lumi: a Creature That Lives by Its Own Senses',
+      vi: 'Lumi: sinh vật tự sống bằng giác quan của chính nó'
+    },
+    year: {
+      en: '2026 (In Development)',
+      vi: '2026 (Đang phát triển)'
+    },
+    type: {
+      en: 'Solo Project · Autonomous Agent (In Development)',
+      vi: 'Dự án cá nhân · Tác tử tự hành (Đang phát triển)'
+    },
+    description: {
+      en: 'An autonomous agent that lives in a small 3D block world without being given tasks. It knows only what its senses report, remembers places, and learns from experience what is food and what is dangerous.',
+      vi: 'Một tác tử tự hành sống trong thế giới khối 3D nhỏ mà không được giao nhiệm vụ. Nó chỉ biết những gì giác quan báo về, nhớ các địa điểm, và học từ trải nghiệm xem thứ gì ăn được, thứ gì nguy hiểm.'
+    },
+    colors: ['#8fb4ff', '#2f5d2a'],
+    image: '/images/project-lumi.webp',
+    role: { en: 'Solo Developer', vi: 'Tự phát triển' },
+    challenge: {
+      en: 'Game characters usually read the world straight from the engine, and LLM agents usually wait for a task. The question here is whether something can look after itself for days with only noisy sight, hearing, touch and the feel of its own steps: no map, no coordinates, no goal.',
+      vi: 'Nhân vật game thường đọc thẳng thế giới từ engine, còn tác tử LLM thường chờ được giao việc. Câu hỏi ở đây là liệu một thứ có thể tự lo cho mình nhiều ngày chỉ với thị giác, thính giác, xúc giác có nhiễu và cảm nhận bước chân của chính nó: không bản đồ, không tọa độ, không mục tiêu.'
+    },
+    outcome: {
+      en: 'The first version can look after itself for a simulated week. In 8 worlds of 7 days each it fed itself and never fainted. In the 3 worlds where it was attacked, learned fear limited the attacks to 1 each; with that memory switched off, it was hurt 9, 14 and 24 times. Its sense of position stayed within 2.5 blocks of the truth. This is a small test on one map. Real vision from pixels, long-term memory and speech are still to come.',
+      vi: 'Phiên bản đầu tiên tự sống được một tuần mô phỏng. Trong 8 thế giới, mỗi thế giới 7 ngày, nó tự kiếm ăn và không ngất lần nào. Ở 3 thế giới nó bị tấn công, nỗi sợ học được giữ số lần bị đánh ở mức 1 lần mỗi thế giới; khi tắt trí nhớ đó, nó bị đánh 9, 14 và 24 lần. Cảm nhận vị trí của nó lệch không quá 2,5 ô so với thực tế. Đây là phép thử nhỏ trên một bản đồ. Thị giác thật từ điểm ảnh, trí nhớ dài hạn và khả năng nói chuyện vẫn ở phía trước.'
+    },
+    decisions: [
+      [
+        { en: 'Only the senses', vi: 'Chỉ có giác quan' },
+        {
+          en: 'The world (Godot) and the mind (Python) are separate programs linked by one message of sense data. Position and map never cross that line; the true position is used only to measure the trials.',
+          vi: 'Thế giới (Godot) và bộ não (Python) là hai chương trình riêng, nối với nhau bằng một thông điệp dữ liệu giác quan. Vị trí và bản đồ không bao giờ đi qua ranh giới đó; vị trí thật chỉ dùng để đo thí nghiệm.'
+        }
+      ],
+      [
+        { en: 'Needs instead of tasks', vi: 'Nhu cầu thay cho nhiệm vụ' },
+        {
+          en: 'Hunger, tiredness, curiosity, loneliness and fear score every possible action, and the best one wins. No language model is needed to survive; one will be added later, only for talking and reflecting.',
+          vi: 'Cơn đói, sự mệt mỏi, tò mò, cô đơn và nỗi sợ chấm điểm mọi hành động có thể, và hành động điểm cao nhất thắng. Việc sống sót không cần mô hình ngôn ngữ; sau này mới thêm vào, chỉ để trò chuyện và suy ngẫm.'
+        }
+      ],
+      [
+        { en: 'Every claim needs a control', vi: 'Kết luận nào cũng cần đối chứng' },
+        {
+          en: 'The world waits for the mind at every step, so whole lives can be replayed faster than real time from the same seed, with one ability switched off.',
+          vi: 'Thế giới chờ bộ não ở từng bước, nên cả một cuộc đời có thể chạy lại nhanh hơn thời gian thực từ cùng một hạt giống, với một khả năng bị tắt đi.'
+        }
+      ]
+    ]
+  },
+  {
     slug: 'emotional-ai',
     name: {
       en: 'Emotional AI: Cognitive Architecture & Dynamic Character Simulation',
