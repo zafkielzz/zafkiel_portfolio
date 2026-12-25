@@ -78,7 +78,7 @@
   \resumeSubHeadingListStart
     \resumeSubheading
       {FPT University}{Hanoi, Vietnam}
-      {Bachelor of Artificial Intelligence}{Oct 2023 -- Dec 2026 (Expected)}
+      {Bachelor of Artificial Intelligence (thesis defended; degree to be conferred around Mar 2027)}{Oct 2023 -- Dec 2026}
   \resumeSubHeadingListEnd
 
 % ---------- Publications ----------
@@ -87,7 +87,7 @@
     \resumePubHeading
       {\href{https://zafkiel-portfolio.vercel.app/paper_93.pdf}{Conflict-Aware RAG Routing: Balancing Cost and Accuracy via Context Contradiction}}{\href{https://zafkiel-portfolio.vercel.app/paper_93.pdf}{\underline{Paper}} $|$ 2026}
       \resumeItemListStart
-        \resumeItem{\textbf{Dang Phuong Nam}, Tran Huy Tuan, Doan Duy Long, Cao Van Mai. \textit{13th IEEE International Conference on Intelligent Systems (IEEE IS'26)}. \textbf{First author}; published in IEEE Xplore, \href{https://doi.org/10.1109/IS71416.2026.11727222}{\underline{DOI}}. \href{https://github.com/RAG-Routing-Via-Context-Confliction/RAG_Router_Via_Context_Conflict}{\underline{GitHub}}}
+        \resumeItem{\textbf{Dang Phuong Nam}, Tran Huy Tuan, Doan Duy Long, Cao Van Mai. \textit{13th IEEE International Conference on Intelligent Systems (IEEE IS'26)}. \textbf{First author}; published in IEEE Xplore, DOI: \href{https://doi.org/10.1109/IS71416.2026.11727222}{\underline{10.1109/IS71416.2026.11727222}}. \href{https://github.com/RAG-Routing-Via-Context-Confliction/RAG_Router_Via_Context_Conflict}{\underline{GitHub}}}
       \resumeItemListEnd
     \resumePubHeading
       {\href{https://zafkiel-portfolio.vercel.app/comnetsat_2026_finstar_data.pdf}{FinSTAR-Data: An Auditable, Leakage-Resistant Multimodal Data Engineering Pipeline for Quantitative Finance in Emerging Markets}}{\href{https://zafkiel-portfolio.vercel.app/comnetsat_2026_finstar_data.pdf}{\underline{Paper}} $|$ 2026}
@@ -120,25 +120,20 @@
 \section{Projects}
   \resumeSubHeadingListStart
     \resumeProjectHeading
-      {\textbf{FinSTAR Stock Forecasting} $|$ \emph{Capstone, Vice Team Leader $|$ LightGBM, Qwen2.5-1.5B LoRA}}{\href{https://finstar.pp.ua/app}{\underline{Live Demo}} $|$ 2026}
+      {\textbf{FinSTAR} $|$ \emph{Capstone, Vice Team Leader $|$ LightGBM, Qwen2.5-1.5B LoRA}}{\href{https://github.com/Lilkremxxxx/Capstone_Project_FPT}{\underline{GitHub}} $|$ \href{https://finstar.pp.ua/app}{\underline{Live Demo}} $|$ 2026}
       \resumeItemListStart
-        \resumeItem{5-session forecasts vs. the market for 48 Vietnamese stocks (multi-horizon LightGBM), each explained in Vietnamese by a Qwen2.5-1.5B LoRA}
+        \resumeItem{5-session forecasts vs. the market for 48 Vietnamese stocks (multi-horizon LightGBM, 79,676 samples), each explained in Vietnamese by a Qwen2.5-1.5B LoRA}
         \resumeItem{Split forecasting from explanation after a fine-tuned LLM doing both lost to LightGBM (MCC 0.059 vs. 0.107)}
         \resumeItem{\textbf{97.4\%} of 1,000 test explanations pass a 7-rule automatic verifier, with every number traced to the input fact sheet}
-        \resumeItem{Pre-registered evaluation (purged splits, test scored once); daily sealed live benchmark vs. a web-search Gemini agent}
+        \resumeItem{Pre-registered evaluation with purged splits: test AUC 0.520 [0.497, 0.544], scored once; 37 live sessions, sealed before the outcome, showed no edge over a momentum baseline, and both results are reported as such}
       \resumeItemListEnd
     \resumeProjectHeading
-      {\textbf{VietSign Edge AI} $|$ \emph{Team Leader $|$ PyTorch, YOLOv8n, MobileNetV3, TFLite}}{\href{https://github.com/VietSign-Edge-AI/VietSign-Edge-AI}{\underline{GitHub}} $|$ 2026}
+      {\textbf{OfficeSLM} $|$ \emph{Solo Project $|$ Qwen3.5-0.8B LoRA, 183M encoder, llama.cpp}}{\href{https://github.com/zafkielzz/OfficeSLM}{\underline{GitHub}} $|$ \href{https://huggingface.co/zafkielz/OfficeSLM}{\underline{Models}} $|$ 2026}
       \resumeItemListStart
-        \resumeItem{Led a team building a fully offline Android pipeline: YOLOv8n sign detection followed by MobileNetV3-Small classification of 48 Vietnamese traffic sign classes}
-        \resumeItem{Owned the data and classifier pipeline: knowledge distillation from ResNet-50, $\sim$50\% L1 pruning and INT8 QAT, shrinking the classifier to 1.88 MB (5.07 MB for both models)}
-        \resumeItem{Achieved \textbf{82.3\% mAP@0.5} (INT8 detector) and \textbf{91.9\% Top-1} (classifier) on held-out test sets}
-      \resumeItemListEnd
-    \resumeProjectHeading
-      {\textbf{Luc Bat Poem Generator} $|$ \emph{Solo Project $|$ Qwen3-8B, Hugging Face, QLoRA}}{\href{https://github.com/zafkielzz/Luc_Bat_Poem_Generator}{\underline{GitHub}} $|$ 2026}
-      \resumeItemListStart
-        \resumeItem{Built a neural-symbolic generator for Vietnamese regulated poetry: a custom logits processor enforces syllable and line constraints with soft tone/rhyme penalties, plus a verifier and N-best reranker}
-        \resumeItem{Raised strictly rule-valid poems from \textbf{0/12} (raw Qwen3-8B) to \textbf{12/12} on held-out prompts at $\sim$0.84 ms/step overhead; 195 regression tests}
+        \resumeItem{Vietnamese spreadsheet assistant for LibreOffice Calc that runs locally on an office CPU: type a request, check the preview, confirm, undo}
+        \resumeItem{A fine-tuned 183M encoder picks one of 30 actions, rules fill the parameters they are sure of, and a LoRA-tuned 0.8B model fills the rest under a JSON schema}
+        \resumeItem{\textbf{84.4\%} of test requests fully right vs. 76.2\% for a zero-shot Qwen3.5-4B, in 0.19 s (plus 1.4 s for the 31\% that need the LLM) vs. 6.3 s on CPU}
+        \resumeItem{On sealed test sets, where only the totals were seen during development: \textbf{233/250} fully right with 7 harmful edits, and 201/231 with none}
       \resumeItemListEnd
   \resumeSubHeadingListEnd
 
