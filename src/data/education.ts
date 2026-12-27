@@ -333,6 +333,19 @@ const CAT_AI_FOUNDATIONS: Localized = { en: "AI Foundations", vi: "Nền tảng 
 
 export const CERTIFICATES_DATA: CertificateItem[] = [
   {
+    id: "cert-samsung-innovation-campus-ai",
+    title: "Samsung Innovation Campus: Artificial Intelligence Course 2026",
+    issuer: "Samsung Vietnam • NIC • LEtuiN Vietnam",
+    issueDate: same("2026"),
+    category: CAT_AI_FOUNDATIONS,
+    featured: true,
+    skills: [{ en: "Artificial Intelligence", vi: "Trí tuệ Nhân tạo" }],
+    summary: {
+      en: "Completed the Artificial Intelligence course of the Samsung Innovation Campus program.",
+      vi: "Hoàn thành khóa học Trí tuệ Nhân tạo thuộc chương trình Samsung Innovation Campus."
+    }
+  },
+  {
     id: "cert-rl-alberta",
     title: "Reinforcement Learning Specialization",
     issuer: "University of Alberta • Alberta Machine Intelligence Institute (Amii)",

@@ -576,6 +576,59 @@ export const PROJECTS: ProjectDetail[] = [
     ]
   },
   {
+    slug: 'lumi',
+    name: {
+      en: 'Lumi: a Creature That Lives by Its Own Senses',
+      vi: 'Lumi: sinh vật tự sống bằng giác quan của chính nó'
+    },
+    year: {
+      en: '2026 (In Development)',
+      vi: '2026 (Đang phát triển)'
+    },
+    type: {
+      en: 'Solo Project · Autonomous Agent (In Development)',
+      vi: 'Dự án cá nhân · Tác tử tự hành (Đang phát triển)'
+    },
+    description: {
+      en: 'An autonomous agent that lives in a small 3D block world without being given tasks. It knows only what its senses report, remembers places, and learns from experience what is food and what is dangerous. Its emotions and memory will grow out of my earlier Emotional AI prototype.',
+      vi: 'Một tác tử tự hành sống trong thế giới khối 3D nhỏ mà không được giao nhiệm vụ. Nó chỉ biết những gì giác quan báo về, nhớ các địa điểm, và học từ trải nghiệm xem thứ gì ăn được, thứ gì nguy hiểm. Phần cảm xúc và trí nhớ sẽ phát triển từ nguyên mẫu Emotional AI trước đó của tôi.'
+    },
+    colors: ['#8fb4ff', '#2f5d2a'],
+    image: '/images/project-lumi.webp',
+    role: { en: 'Solo Developer', vi: 'Tự phát triển' },
+    challenge: {
+      en: 'Game characters usually read the world straight from the engine, and LLM agents usually wait for a task. The question here is whether something can look after itself for days with only noisy sight, hearing, touch and the feel of its own steps: no map, no coordinates, no goal.',
+      vi: 'Nhân vật game thường đọc thẳng thế giới từ engine, còn tác tử LLM thường chờ được giao việc. Câu hỏi ở đây là liệu một thứ có thể tự lo cho mình nhiều ngày chỉ với thị giác, thính giác, xúc giác có nhiễu và cảm nhận bước chân của chính nó: không bản đồ, không tọa độ, không mục tiêu.'
+    },
+    outcome: {
+      en: 'The first version can look after itself for a simulated week. In 8 worlds of 7 days each it fed itself and never fainted. In the 3 worlds where it was attacked, learned fear limited the attacks to 1 each; with that memory switched off, it was hurt 9, 14 and 24 times. Its sense of position stayed within 2.5 blocks of the truth. This is a small test on one map. Real vision from pixels, long-term memory and speech are still to come.',
+      vi: 'Phiên bản đầu tiên tự sống được một tuần mô phỏng. Trong 8 thế giới, mỗi thế giới 7 ngày, nó tự kiếm ăn và không ngất lần nào. Ở 3 thế giới nó bị tấn công, nỗi sợ học được giữ số lần bị đánh ở mức 1 lần mỗi thế giới; khi tắt trí nhớ đó, nó bị đánh 9, 14 và 24 lần. Cảm nhận vị trí của nó lệch không quá 2,5 ô so với thực tế. Đây là phép thử nhỏ trên một bản đồ. Thị giác thật từ điểm ảnh, trí nhớ dài hạn và khả năng nói chuyện vẫn ở phía trước.'
+    },
+    decisions: [
+      [
+        { en: 'Only the senses', vi: 'Chỉ có giác quan' },
+        {
+          en: 'The world (Godot) and the mind (Python) are separate programs linked by one message of sense data. Position and map never cross that line; the true position is used only to measure the trials.',
+          vi: 'Thế giới (Godot) và bộ não (Python) là hai chương trình riêng, nối với nhau bằng một thông điệp dữ liệu giác quan. Vị trí và bản đồ không bao giờ đi qua ranh giới đó; vị trí thật chỉ dùng để đo thí nghiệm.'
+        }
+      ],
+      [
+        { en: 'Needs instead of tasks', vi: 'Nhu cầu thay cho nhiệm vụ' },
+        {
+          en: 'Hunger, tiredness, curiosity, loneliness and fear score every possible action, and the best one wins. No language model is needed to survive; one will be added later, only for talking and reflecting.',
+          vi: 'Cơn đói, sự mệt mỏi, tò mò, cô đơn và nỗi sợ chấm điểm mọi hành động có thể, và hành động điểm cao nhất thắng. Việc sống sót không cần mô hình ngôn ngữ; sau này mới thêm vào, chỉ để trò chuyện và suy ngẫm.'
+        }
+      ],
+      [
+        { en: 'Every claim needs a control', vi: 'Kết luận nào cũng cần đối chứng' },
+        {
+          en: 'The world waits for the mind at every step, so whole lives can be replayed faster than real time from the same seed, with one ability switched off.',
+          vi: 'Thế giới chờ bộ não ở từng bước, nên cả một cuộc đời có thể chạy lại nhanh hơn thời gian thực từ cùng một hạt giống, với một khả năng bị tắt đi.'
+        }
+      ]
+    ]
+  },
+  {
     slug: 'agent-farm-orchestration',
     name: {
       en: 'Agent Farm & Vi-Habblaud: a Boss and Its AI Coding Workers',
@@ -625,178 +678,6 @@ export const PROJECTS: ProjectDetail[] = [
         }
       ]
     ]
-  },
-  {
-    slug: 'lumi',
-    name: {
-      en: 'Lumi: a Creature That Lives by Its Own Senses',
-      vi: 'Lumi: sinh vật tự sống bằng giác quan của chính nó'
-    },
-    year: {
-      en: '2026 (In Development)',
-      vi: '2026 (Đang phát triển)'
-    },
-    type: {
-      en: 'Solo Project · Autonomous Agent (In Development)',
-      vi: 'Dự án cá nhân · Tác tử tự hành (Đang phát triển)'
-    },
-    description: {
-      en: 'An autonomous agent that lives in a small 3D block world without being given tasks. It knows only what its senses report, remembers places, and learns from experience what is food and what is dangerous.',
-      vi: 'Một tác tử tự hành sống trong thế giới khối 3D nhỏ mà không được giao nhiệm vụ. Nó chỉ biết những gì giác quan báo về, nhớ các địa điểm, và học từ trải nghiệm xem thứ gì ăn được, thứ gì nguy hiểm.'
-    },
-    colors: ['#8fb4ff', '#2f5d2a'],
-    image: '/images/project-lumi.webp',
-    role: { en: 'Solo Developer', vi: 'Tự phát triển' },
-    challenge: {
-      en: 'Game characters usually read the world straight from the engine, and LLM agents usually wait for a task. The question here is whether something can look after itself for days with only noisy sight, hearing, touch and the feel of its own steps: no map, no coordinates, no goal.',
-      vi: 'Nhân vật game thường đọc thẳng thế giới từ engine, còn tác tử LLM thường chờ được giao việc. Câu hỏi ở đây là liệu một thứ có thể tự lo cho mình nhiều ngày chỉ với thị giác, thính giác, xúc giác có nhiễu và cảm nhận bước chân của chính nó: không bản đồ, không tọa độ, không mục tiêu.'
-    },
-    outcome: {
-      en: 'The first version can look after itself for a simulated week. In 8 worlds of 7 days each it fed itself and never fainted. In the 3 worlds where it was attacked, learned fear limited the attacks to 1 each; with that memory switched off, it was hurt 9, 14 and 24 times. Its sense of position stayed within 2.5 blocks of the truth. This is a small test on one map. Real vision from pixels, long-term memory and speech are still to come.',
-      vi: 'Phiên bản đầu tiên tự sống được một tuần mô phỏng. Trong 8 thế giới, mỗi thế giới 7 ngày, nó tự kiếm ăn và không ngất lần nào. Ở 3 thế giới nó bị tấn công, nỗi sợ học được giữ số lần bị đánh ở mức 1 lần mỗi thế giới; khi tắt trí nhớ đó, nó bị đánh 9, 14 và 24 lần. Cảm nhận vị trí của nó lệch không quá 2,5 ô so với thực tế. Đây là phép thử nhỏ trên một bản đồ. Thị giác thật từ điểm ảnh, trí nhớ dài hạn và khả năng nói chuyện vẫn ở phía trước.'
-    },
-    githubUrl: 'https://github.com/zafkielzz/Lumi_Agent',
-    decisions: [
-      [
-        { en: 'Only the senses', vi: 'Chỉ có giác quan' },
-        {
-          en: 'The world (Godot) and the mind (Python) are separate programs linked by one message of sense data. Position and map never cross that line; the true position is used only to measure the trials.',
-          vi: 'Thế giới (Godot) và bộ não (Python) là hai chương trình riêng, nối với nhau bằng một thông điệp dữ liệu giác quan. Vị trí và bản đồ không bao giờ đi qua ranh giới đó; vị trí thật chỉ dùng để đo thí nghiệm.'
-        }
-      ],
-      [
-        { en: 'Needs instead of tasks', vi: 'Nhu cầu thay cho nhiệm vụ' },
-        {
-          en: 'Hunger, tiredness, curiosity, loneliness and fear score every possible action, and the best one wins. No language model is needed to survive; one will be added later, only for talking and reflecting.',
-          vi: 'Cơn đói, sự mệt mỏi, tò mò, cô đơn và nỗi sợ chấm điểm mọi hành động có thể, và hành động điểm cao nhất thắng. Việc sống sót không cần mô hình ngôn ngữ; sau này mới thêm vào, chỉ để trò chuyện và suy ngẫm.'
-        }
-      ],
-      [
-        { en: 'Every claim needs a control', vi: 'Kết luận nào cũng cần đối chứng' },
-        {
-          en: 'The world waits for the mind at every step, so whole lives can be replayed faster than real time from the same seed, with one ability switched off.',
-          vi: 'Thế giới chờ bộ não ở từng bước, nên cả một cuộc đời có thể chạy lại nhanh hơn thời gian thực từ cùng một hạt giống, với một khả năng bị tắt đi.'
-        }
-      ]
-    ]
-  },
-  {
-    slug: 'emotional-ai',
-    name: {
-      en: 'Emotional AI: Cognitive Architecture & Dynamic Character Simulation',
-      vi: 'Emotional AI: Kiến trúc nhận thức & Mô phỏng nhân vật động'
-    },
-    year: {
-      en: '2026 (In Development)',
-      vi: '2026 (Đang phát triển)'
-    },
-    type: {
-      en: 'Applied AI · Cognitive Architecture (In Development)',
-      vi: 'AI ứng dụng · Kiến trúc nhận thức (Đang phát triển)'
-    },
-    description: {
-      en: 'Research project on a stateful, emotion-aware AI companion agent (in development): combines the Scherer CPM psychological model with the ACT-R memory decay function, and uses auxiliary peripheral devices to offload computation from the host GPU.',
-      vi: 'Dự án nghiên cứu tác tử AI đồng hành có trạng thái cảm xúc (Đang phát triển): Kết hợp mô hình tâm lý Scherer CPM và hàm suy giảm trí nhớ ACT-R, tận dụng các thiết bị ngoại vi phụ trợ để giảm tải chi phí tính toán ngoài GPU máy chủ.'
-    },
-    colors: ['#f2baea', '#602b7a'],
-    image: '/images/project-emotional-ai.webp',
-    role: {
-      en: 'Lead AI Systems Engineer (In Development)',
-      vi: 'Lead AI Systems Engineer (Đang phát triển)'
-    },
-    challenge: {
-      en: 'Most conversational chatbots today are stateless systems that depend entirely on static prompts or cloud APIs. As a result, characters easily lose long-term personality consistency, their emotions shift without clear causes, and continuous inference is costly.',
-      vi: 'Phần lớn các chatbot đàm thoại hiện nay là hệ thống không trạng thái (stateless), phụ thuộc hoàn toàn vào prompt tĩnh hoặc API đám mây. Điều này khiến nhân vật dễ rơi vào tình trạng mất tính nhất quán tính cách dài hạn, cảm xúc biến đổi không có nguyên nhân rõ ràng và tốn kém chi phí suy luận liên tục.'
-    },
-    outcome: {
-      en: 'Researching and prototyping an AI agent architecture that can maintain a psychological state: integrating the Scherer Component Process Model (CPM) for quantifying emotion and the ACT-R forgetting curve. A network of auxiliary mobile devices (auxiliary edge devices) runs a compact language model (SLM Qwen2.5-1.5B INT4) to share the compute load off the main host GPU.',
-      vi: 'Đang nghiên cứu và thử nghiệm kiến trúc tác tử AI có khả năng duy trì trạng thái tâm lý: Tích hợp mô hình lượng hóa cảm xúc Scherer Component Process Model (CPM) và đường cong lãng quên ACT-R. Tận dụng mạng lưới các thiết bị di động phụ trợ (auxiliary edge devices) để chạy mô hình ngôn ngữ nhỏ gọn (SLM Qwen2.5-1.5B INT4) nhằm san sẻ tải tính toán ngoài GPU máy chủ chính.'
-    },
-    decisions: [
-      [
-        {
-          en: 'Scherer CPM Emotion Modeling',
-          vi: 'Mô hình hóa cảm xúc Scherer CPM'
-        },
-        {
-          en: "Quantifies the character's emotional responses along 4 cognitive axes (Valence, Arousal, Control, Novelty) based on event context instead of static labels.",
-          vi: 'Định lượng phản ứng cảm xúc của nhân vật theo 4 trục nhận thức (Valence, Arousal, Control, Novelty) dựa trên ngữ cảnh sự kiện thay vì gán nhãn tĩnh.'
-        }
-      ],
-      [
-        {
-          en: 'ACT-R Memory & Decay Mechanism',
-          vi: 'Cơ chế ghi nhớ & suy giảm trí nhớ ACT-R'
-        },
-        {
-          en: 'Applies the ACT-R power-law decay equation m_i(t) = ln(sum t_k^-d) to realistically simulate how information is remembered and forgotten over time.',
-          vi: 'Áp dụng phương trình suy giảm luỹ thừa ACT-R: m_i(t) = ln(sum t_k^-d) để mô phỏng chân thực quy luật ghi nhớ và lãng quên thông tin theo thời gian.'
-        }
-      ],
-      [
-        {
-          en: 'Compute Distribution with Auxiliary Devices',
-          vi: 'Phân phối tính toán với thiết bị phụ trợ'
-        },
-        {
-          en: "Uses edge mobile devices running Qwen2.5-1.5B INT4 via llama.cpp to help share the inference load with the computer's GPU, reducing operating cost.",
-          vi: 'Sử dụng các thiết bị di động biên chạy Qwen2.5-1.5B INT4 qua llama.cpp để hỗ trợ san sẻ tải suy luận cho GPU máy tính, tiết kiệm chi phí vận hành.'
-        }
-      ]
-    ],
-    detail: {
-      timeline: [
-        [
-          { en: '01 / COGNITIVE FRAMEWORK DESIGN', vi: '01 / THIẾT KẾ KHUNG NHẬN THỨC' },
-          {
-            en: 'Built the mathematical framework for the 4 Scherer CPM emotion axes and a layered memory model.',
-            vi: 'Xây dựng khung toán học cho 4 trục cảm xúc Scherer CPM và mô hình trí nhớ phân tầng.'
-          }
-        ],
-        [
-          {
-            en: '02 / ASYNC COMMUNICATION & EDGE PROTOTYPING',
-            vi: '02 / GIAO TIẾP BẤT ĐỒNG BỘ & PROTOTYPE TRÊN THIẾT BỊ BIÊN'
-          },
-          {
-            en: 'Set up a WebSocket connection protocol between the orchestration server and the client app on the auxiliary devices.',
-            vi: 'Thiết lập giao thức kết nối WebSocket giữa máy chủ điều phối và ứng dụng client trên thiết bị phụ trợ.'
-          }
-        ],
-        [
-          {
-            en: '03 / SYSTEM INTEGRATION & PROFILING (IN PROGRESS)',
-            vi: '03 / TÍCH HỢP HỆ THỐNG & PROFILING (ĐANG THỰC HIỆN)'
-          },
-          {
-            en: "Currently tuning the long-run inference stability of the INT4 SLM and tracking the character's personality drift.",
-            vi: 'Đang tinh chỉnh độ ổn định khi suy luận dài hạn của SLM INT4 và theo dõi mức độ trôi dạt tính cách của nhân vật.'
-          }
-        ]
-      ],
-      artifacts: [
-        {
-          en: 'Cognitive Appraisal & Memory Decay Module',
-          vi: 'Module đánh giá nhận thức & suy giảm trí nhớ'
-        },
-        {
-          en: 'Host Orchestration Service (FastAPI)',
-          vi: 'Dịch vụ điều phối trên máy chủ (FastAPI)'
-        },
-        {
-          en: 'Auxiliary Edge Worker Client (Flutter / llama.cpp)',
-          vi: 'Client worker trên thiết bị biên phụ trợ (Flutter / llama.cpp)'
-        },
-        {
-          en: 'Character State & Emotion Inspector UI',
-          vi: 'Giao diện theo dõi trạng thái & cảm xúc nhân vật'
-        }
-      ],
-      reflection: {
-        en: 'Convincing AI character simulation does not come from random lines of dialogue, but from building a psychological system with real causes: one where emotions and memories change according to clear, verifiable mathematical rules.',
-        vi: 'Mô phỏng nhân vật AI thuyết phục không nằm ở những câu thoại ngẫu nhiên, mà ở việc xây dựng một hệ thống tâm lý có căn nguyên: nơi cảm xúc và ký ức biến đổi theo những quy luật toán học rõ ràng và có thể kiểm chứng.'
-      }
-    }
   },
   {
     slug: 'vietsign-edge-ai',
