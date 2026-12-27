@@ -1,6 +1,9 @@
 import React, { useState, useEffect } from 'react';
 import { Link } from 'react-router-dom';
 import { useLang } from '../i18n';
+import { CONTACTS } from '../data/siteData';
+
+const LINKEDIN_URL = CONTACTS.find((c) => c.slug === 'linkedin')!.href;
 
 export const FooterPanel: React.FC = () => {
   const { t } = useLang();
@@ -89,11 +92,17 @@ export const FooterPanel: React.FC = () => {
               <a href="https://github.com/zafkielzz" target="_blank" rel="noreferrer">
                 GitHub
               </a>
+              <a href={LINKEDIN_URL} target="_blank" rel="noreferrer">
+                LinkedIn
+              </a>
               <a href="/cv.pdf" target="_blank" download="Dang_Phuong_Nam_CV.pdf">
                 {t({ en: 'Download CV ↗', vi: 'Tải CV ↗' })}
               </a>
               <Link to="/work/conflict-aware-rag-routing">
                 {t({ en: "IEEE IS'26 Paper ↗", vi: "Bài báo IEEE IS'26 ↗" })}
+              </Link>
+              <Link to="/work/finstar-data">
+                {t({ en: 'COMNETSAT 2026 Paper ↗', vi: 'Bài báo COMNETSAT 2026 ↗' })}
               </Link>
               <Link to="/work/probabilistic-stock-breakout-vietnam">
                 {t({ en: 'ICITDA 2026 Paper ↗', vi: 'Bài báo ICITDA 2026 ↗' })}

@@ -1052,6 +1052,8 @@ html.reveal-ready .skills-collab-card.is-revealed {
 
 .github-weeks-container {
   display: flex;
+  /* Month labels are placed in % of this width, so the columns must span it. */
+  justify-content: space-between;
   gap: 3px;
   flex: 1;
 }

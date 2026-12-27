@@ -2,7 +2,7 @@
   "metadata": {
     "name": "ĐẶNG PHƯƠNG NAM",
     "title": "Đặng Phương Nam — AI Engineer & Researcher | FPT University",
-    "bio": "Final-year Artificial Intelligence student at FPT University. First Author of accepted & presented paper at IEEE IS'26, Co-Author of accepted paper at ICITDA 2026.",
+    "bio": "Artificial Intelligence student at FPT University (thesis defended). First author of a paper published at IEEE IS'26, co-first author of a paper accepted at IEEE COMNETSAT 2026, TPC reviewer for RIVF 2026.",
     "university": "FPT University",
     "degree": "Bachelor of Science in Artificial Intelligence",
     "location": "Hanoi, Vietnam"
@@ -12,7 +12,7 @@
       "conference": "IEEE IS'26: The 13th IEEE International Conference on Intelligent Systems",
       "title": "Conflict-Aware RAG Routing: Balancing Cost and Accuracy via Context Contradiction",
       "role": "First Author (Tác giả chính: Đặng Phương Nam)",
-      "status": "Accepted & Presented",
+      "status": "Published in IEEE Xplore",
       "pdf": "/paper_93.pdf"
     },
     {

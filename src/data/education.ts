@@ -71,12 +71,12 @@ export const EDUCATION_DATA: EducationItem = {
   institution: { en: "FPT University", vi: "Đại học FPT" },
   location: { en: "Hanoi, Vietnam", vi: "Hà Nội, Việt Nam" },
   period: {
-    en: "Oct 2023 – Dec 2026 (Expected Graduation)",
+    en: "Oct 2023 – Dec 2026",
     vi: "10/2023 – 12/2026 (Dự kiến tốt nghiệp)"
   },
   status: {
-    en: "Final-year Student / Senior Undergraduate",
-    vi: "Sinh viên năm cuối"
+    en: "Thesis defended · Degree expected Mar 2027",
+    vi: "Đã bảo vệ khóa luận · Dự kiến nhận bằng 3/2027"
   },
   description: {
     en: "Focused on research and development of modern Artificial Intelligence systems: multimodal Deep Learning, inference optimization for large and small language models (LLM/SLM), adaptive RAG routing architectures, and hardware-optimized Edge AI deployment.",
@@ -198,7 +198,7 @@ export const ICITDA_PUBLICATION_DATA: PublicationItem = {
   paperPdf: "/icitda_2026_stock_breakout.pdf",
   projectSlug: "probabilistic-stock-breakout-vietnam",
   postSlug: "probabilistic-stock-breakout-vietnam",
-  githubUrl: "https://github.com/zafkielzz",
+  githubUrl: "",
   metrics: [
     {
       label: { en: "Top-10 Precision", vi: "Precision Top-10" },
@@ -279,24 +279,40 @@ export const PUBLICATIONS_LIST: PublicationItem[] = [
   ICITDA_PUBLICATION_DATA
 ];
 
-export interface ServiceItem {
+/** One dated role: academic service or work experience. */
+export interface RoleItem {
   id: string;
   role: Localized;
-  /** Official conference name: identical in both languages. */
-  conference: string;
+  /** Official conference or company name: identical in both languages. */
+  name: string;
   organizer: Localized;
   date: Localized;
   location: Localized;
-  sponsor: string;
+  sponsor?: string;
   description: Localized;
-  url: string;
+  url?: string;
 }
 
-export const ACADEMIC_SERVICE_DATA: ServiceItem[] = [
+export const EXPERIENCE_DATA: RoleItem[] = [
+  {
+    id: "exp-xtek",
+    role: { en: "Full-stack Developer Intern", vi: "Thực tập sinh Full-stack" },
+    name: "XTEK",
+    organizer: same("React.js · Spring Boot"),
+    date: { en: "Aug 2025 – Dec 2025", vi: "8/2025 – 12/2025" },
+    location: { en: "Hanoi, Vietnam", vi: "Hà Nội, Việt Nam" },
+    description: {
+      en: "Built the frontend of a shoe e-commerce site (React.js) and the backend of a student management system (Spring Boot), working with a mentor.",
+      vi: "Xây dựng frontend cho trang thương mại điện tử bán giày (React.js) và backend cho hệ thống quản lý sinh viên (Spring Boot), có mentor hướng dẫn."
+    }
+  }
+];
+
+export const ACADEMIC_SERVICE_DATA: RoleItem[] = [
   {
     id: "service-rivf-2026",
     role: { en: "Technical Program Committee (TPC) Reviewer", vi: "Thành viên Ban Chương trình (TPC) · Phản biện" },
-    conference: "RIVF 2026: The 20th International Conference on Computing and Communication Technologies",
+    name: "RIVF 2026: The 20th International Conference on Computing and Communication Technologies",
     organizer: { en: "Hosted by VinUniversity", vi: "Đăng cai bởi VinUniversity" },
     date: { en: "December 18–20, 2026", vi: "18–20/12/2026" },
     location: { en: "Hanoi, Vietnam", vi: "Hà Nội, Việt Nam" },

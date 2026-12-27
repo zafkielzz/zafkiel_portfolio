@@ -5,6 +5,7 @@ import { AmbientEffects } from './components/AmbientEffects';
 import { Dock } from './components/Dock';
 import { CommandPalette } from './components/CommandPalette';
 import { FooterPanel } from './components/FooterPanel';
+import { PageTitle } from './components/PageTitle';
 
 import { HomePage } from './pages/HomePage';
 import { ProjectsPage } from './pages/ProjectsPage';
@@ -22,6 +23,8 @@ export const App: React.FC = () => {
   return (
     <LanguageProvider>
     <BrowserRouter>
+      <PageTitle />
+
       {/* Cinematic Boot sequence loader */}
       <BootSequence />
 

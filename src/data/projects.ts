@@ -162,6 +162,84 @@ export const PROJECTS: ProjectDetail[] = [
     }
   },
   {
+    slug: 'finstar-data',
+    name: same('FinSTAR-Data: Leakage-Resistant Multimodal Data Pipeline for Vietnamese Equities'),
+    year: same('2026'),
+    type: {
+      en: 'Research Paper · IEEE COMNETSAT 2026 · FinSTAR Capstone',
+      vi: 'Bài báo khoa học · IEEE COMNETSAT 2026 · Đồ án FinSTAR'
+    },
+    description: {
+      en: 'Co-first-author paper accepted at IEEE COMNETSAT 2026, written for our FinSTAR graduation capstone: the auditable, leakage-resistant data pipeline that feeds FinSTAR’s forecasts and explanations for 48 Vietnamese equities (2020–2026).',
+      vi: 'Bài báo (đồng tác giả chính) được chấp nhận tại IEEE COMNETSAT 2026, phục vụ đồ án tốt nghiệp FinSTAR: pipeline dữ liệu có thể kiểm toán, chống rò rỉ, cung cấp dữ liệu cho phần dự báo và giải thích của FinSTAR trên 48 cổ phiếu Việt Nam (2020–2026).'
+    },
+    colors: ['#5fd4ff', '#123a8c'],
+    image: '/images/project-finstar-data.webp',
+    role: {
+      en: 'Co-First Author · Data Engineering',
+      vi: 'Đồng tác giả chính · Kỹ thuật dữ liệu'
+    },
+    challenge: {
+      en: 'Quantitative AI in emerging markets usually fails upstream, in the data: backward-adjusted prices leak future corporate actions, data vendors silently disagree on trading volume, tokenizers shatter multi-digit monetary values, over 90% of financial disclosures are stamped scanned PDFs, and ESG reports are full of unverified claims. A forecasting model trained on such data looks good in backtests and breaks in live use.',
+      vi: 'AI định lượng ở thị trường mới nổi thường hỏng ngay từ dữ liệu: giá điều chỉnh ngược làm rò rỉ sự kiện doanh nghiệp tương lai, các nhà cung cấp lệch nhau về khối lượng mà không báo, tokenizer làm vỡ các con số tiền tệ nhiều chữ số, hơn 90% công bố tài chính là PDF scan có dấu mộc, và báo cáo ESG đầy tuyên bố chưa kiểm chứng. Mô hình học trên dữ liệu như vậy chạy backtest đẹp nhưng gãy khi chạy thật.'
+    },
+    outcome: {
+      en: 'FinSTAR-Data covers 48 equities across 10 sectors over 7 years (2020–2026), with distressed and suspended firms kept to avoid survivorship bias. It reconciles 80,832 OHLCV rows from two sources with forward point-in-time prices, extracts 1,226 scanned quarterly filings (~60,000 pages) with 100% balance-sheet parity, cuts annual-report visual processing by 93.26% on 37,765 pages, and turns 78,006 news articles into 28,321 train-ready samples. This data is the foundation of the FinSTAR capstone models and live benchmark.',
+      vi: 'FinSTAR-Data bao phủ 48 cổ phiếu thuộc 10 ngành trong 7 năm (2020–2026), giữ lại cả doanh nghiệp khó khăn, bị đình chỉ để tránh survivorship bias. Pipeline đối soát 80.832 dòng OHLCV từ hai nguồn kèm giá point-in-time điều chỉnh xuôi, trích xuất 1.226 báo cáo quý dạng scan (~60.000 trang) với bảng cân đối khớp 100%, giảm 93,26% khối lượng xử lý hình ảnh trên 37.765 trang báo cáo thường niên, và biến 78.006 bài báo thành 28.321 mẫu sẵn sàng huấn luyện. Đây là nền dữ liệu cho các mô hình và live benchmark của đồ án FinSTAR.'
+    },
+    decisions: [
+      [
+        { en: 'Point-in-time prices and a 14:45 cutoff', vi: 'Giá point-in-time và mốc cắt 14:45' },
+        {
+          en: 'Dual-source, cell-level OHLCV reconciliation with forward point-in-time adjusted prices (adj_close_pit), and a macro stream cut at the 14:45 market close, checked with 4-fold walk-forward validation for spurious alpha.',
+          vi: 'Đối soát OHLCV hai nguồn đến từng ô, kèm giá điều chỉnh xuôi point-in-time (adj_close_pit), và luồng vĩ mô cắt tại 14:45, kiểm tra alpha giả bằng walk-forward 4 fold.'
+        }
+      ],
+      [
+        { en: 'VLM cluster for scanned filings', vi: 'Cụm VLM cho báo cáo dạng scan' },
+        {
+          en: 'A distributed 3-node vision-language model cluster extracts quarterly financial statements from low-resolution scanned PDFs, validated by balance-sheet identities.',
+          vi: 'Cụm mô hình thị giác-ngôn ngữ 3 node trích xuất báo cáo tài chính quý từ PDF scan độ phân giải thấp, kiểm chứng bằng các đẳng thức bảng cân đối.'
+        }
+      ],
+      [
+        { en: 'Vector-first ESG screening', vi: 'Sàng lọc ESG vector-first' },
+        {
+          en: 'Annual reports are screened on their vector text layer first, sending only needed pages to visual processing, and ESG scores are capped (≤ 0.60) unless claims are backed by evidence: an anti-greenwashing ceiling.',
+          vi: 'Báo cáo thường niên được sàng lọc trên lớp văn bản vector trước, chỉ gửi các trang cần thiết sang xử lý hình ảnh, và điểm ESG bị giới hạn (≤ 0,60) nếu tuyên bố không có bằng chứng: trần chống greenwashing.'
+        }
+      ],
+      [
+        { en: 'News as numbers, not fragmented tokens', vi: 'Tin tức thành số, không để tokenizer làm vỡ' },
+        {
+          en: 'A 9-phase news feature store serializes 10 float scalars per sample so monetary values reach the model intact instead of being split by BPE tokenizers.',
+          vi: 'Kho đặc trưng tin tức 9 giai đoạn tuần tự hóa 10 giá trị số thực cho mỗi mẫu, để các con số tiền tệ đến mô hình nguyên vẹn thay vì bị tokenizer BPE cắt vụn.'
+        }
+      ]
+    ],
+    publication: {
+      conference: same('2026 IEEE International Conference on Communication, Networks and Satellite (COMNETSAT)'),
+      journal: same('IEEE COMNETSAT 2026: IEEE International Conference on Communication, Networks and Satellite'),
+      authors: {
+        en: 'Nguyen Nhat Bang, Dang Phuong Nam (Co-First Authors), Doan Minh Tuan, Dien Vu (Department of Artificial Intelligence, FPT University)',
+        vi: 'Nguyen Nhat Bang, Dang Phuong Nam (Đồng tác giả chính), Doan Minh Tuan, Dien Vu (Khoa Trí tuệ Nhân tạo, Đại học FPT)'
+      },
+      date: {
+        en: 'Accepted · 2026',
+        vi: 'Đã được chấp nhận · 2026'
+      },
+      status: {
+        en: 'Accepted at IEEE COMNETSAT 2026 · To appear in IEEE Xplore',
+        vi: 'Được chấp nhận tại IEEE COMNETSAT 2026 · Sắp xuất bản trên IEEE Xplore'
+      },
+      abstract: {
+        en: 'Quantitative AI in emerging equity markets is impaired by upstream data engineering failures rather than neural architecture. FinSTAR-Data is an auditable, leakage-resistant multimodal pipeline for 48 Vietnamese equities across 10 sectors (2020–2026) with five synchronized pillars: dual-source reconciled OHLCV with forward point-in-time prices; a 14:45-cutoff point-in-time macro stream; a 3-node VLM cluster for scanned quarterly filings; vector-first visual screening of annual reports with an anti-greenwashing ceiling; and a 9-phase news feature store. It is the data foundation of the FinSTAR graduation capstone.',
+        vi: 'AI định lượng ở thị trường chứng khoán mới nổi bị cản trở bởi lỗi kỹ thuật dữ liệu đầu vào hơn là kiến trúc mô hình. FinSTAR-Data là pipeline đa phương thức có thể kiểm toán, chống rò rỉ cho 48 cổ phiếu Việt Nam thuộc 10 ngành (2020–2026), gồm năm trụ cột đồng bộ: OHLCV đối soát hai nguồn kèm giá point-in-time điều chỉnh xuôi; luồng vĩ mô point-in-time cắt lúc 14:45; cụm VLM 3 node cho báo cáo quý dạng scan; sàng lọc hình ảnh vector-first cho báo cáo thường niên với trần chống greenwashing; và kho đặc trưng tin tức 9 giai đoạn. Đây là nền dữ liệu của đồ án tốt nghiệp FinSTAR.'
+      },
+      pdfUrl: '/comnetsat_2026_finstar_data.pdf'
+    }
+  },
+  {
     slug: 'probabilistic-stock-breakout-vietnam',
     name: same('Probabilistic Modeling of Stock Breakout Success in the Vietnamese Equity Market'),
     year: same('2026'),
@@ -295,83 +373,6 @@ export const PROJECTS: ProjectDetail[] = [
         en: 'The core of quantitative finance research is not trying to precisely predict every random price jump, but acting as a quality filter (signal filter): patiently rejecting false bull traps and committing capital only to the breakout opportunities with the highest asymmetric probability.',
         vi: 'Điểm cốt lõi của nghiên cứu định lượng tài chính không phải là cố gắng dự báo chính xác từng bước nhảy giá ngẫu nhiên, mà là đóng vai trò như một bộ lọc chất lượng (signal filter): kiên nhẫn loại bỏ các bẫy tăng giá giả và chỉ giải ngân vào những cơ hội breakout có xác suất bất đối xứng cao nhất.'
       }
-    }
-  },
-  {
-    slug: 'finstar-data',
-    name: same('FinSTAR-Data: Leakage-Resistant Multimodal Data Pipeline for Vietnamese Equities'),
-    year: same('2026'),
-    type: {
-      en: 'Research Paper · IEEE COMNETSAT 2026 · FinSTAR Capstone',
-      vi: 'Bài báo khoa học · IEEE COMNETSAT 2026 · Đồ án FinSTAR'
-    },
-    description: {
-      en: 'Co-first-author paper accepted at IEEE COMNETSAT 2026, written for our FinSTAR graduation capstone: the auditable, leakage-resistant data pipeline that feeds FinSTAR’s forecasts and explanations for 48 Vietnamese equities (2020–2026).',
-      vi: 'Bài báo (đồng tác giả chính) được chấp nhận tại IEEE COMNETSAT 2026, phục vụ đồ án tốt nghiệp FinSTAR: pipeline dữ liệu có thể kiểm toán, chống rò rỉ, cung cấp dữ liệu cho phần dự báo và giải thích của FinSTAR trên 48 cổ phiếu Việt Nam (2020–2026).'
-    },
-    colors: ['#5fd4ff', '#123a8c'],
-    role: {
-      en: 'Co-First Author · Data Engineering',
-      vi: 'Đồng tác giả chính · Kỹ thuật dữ liệu'
-    },
-    challenge: {
-      en: 'Quantitative AI in emerging markets usually fails upstream, in the data: backward-adjusted prices leak future corporate actions, data vendors silently disagree on trading volume, tokenizers shatter multi-digit monetary values, over 90% of financial disclosures are stamped scanned PDFs, and ESG reports are full of unverified claims. A forecasting model trained on such data looks good in backtests and breaks in live use.',
-      vi: 'AI định lượng ở thị trường mới nổi thường hỏng ngay từ dữ liệu: giá điều chỉnh ngược làm rò rỉ sự kiện doanh nghiệp tương lai, các nhà cung cấp lệch nhau về khối lượng mà không báo, tokenizer làm vỡ các con số tiền tệ nhiều chữ số, hơn 90% công bố tài chính là PDF scan có dấu mộc, và báo cáo ESG đầy tuyên bố chưa kiểm chứng. Mô hình học trên dữ liệu như vậy chạy backtest đẹp nhưng gãy khi chạy thật.'
-    },
-    outcome: {
-      en: 'FinSTAR-Data covers 48 equities across 10 sectors over 7 years (2020–2026), with distressed and suspended firms kept to avoid survivorship bias. It reconciles 80,832 OHLCV rows from two sources with forward point-in-time prices, extracts 1,226 scanned quarterly filings (~60,000 pages) with 100% balance-sheet parity, cuts annual-report visual processing by 93.26% on 37,765 pages, and turns 78,006 news articles into 28,321 train-ready samples. This data is the foundation of the FinSTAR capstone models and live benchmark.',
-      vi: 'FinSTAR-Data bao phủ 48 cổ phiếu thuộc 10 ngành trong 7 năm (2020–2026), giữ lại cả doanh nghiệp khó khăn, bị đình chỉ để tránh survivorship bias. Pipeline đối soát 80.832 dòng OHLCV từ hai nguồn kèm giá point-in-time điều chỉnh xuôi, trích xuất 1.226 báo cáo quý dạng scan (~60.000 trang) với bảng cân đối khớp 100%, giảm 93,26% khối lượng xử lý hình ảnh trên 37.765 trang báo cáo thường niên, và biến 78.006 bài báo thành 28.321 mẫu sẵn sàng huấn luyện. Đây là nền dữ liệu cho các mô hình và live benchmark của đồ án FinSTAR.'
-    },
-    decisions: [
-      [
-        { en: 'Point-in-time prices and a 14:45 cutoff', vi: 'Giá point-in-time và mốc cắt 14:45' },
-        {
-          en: 'Dual-source, cell-level OHLCV reconciliation with forward point-in-time adjusted prices (adj_close_pit), and a macro stream cut at the 14:45 market close, checked with 4-fold walk-forward validation for spurious alpha.',
-          vi: 'Đối soát OHLCV hai nguồn đến từng ô, kèm giá điều chỉnh xuôi point-in-time (adj_close_pit), và luồng vĩ mô cắt tại 14:45, kiểm tra alpha giả bằng walk-forward 4 fold.'
-        }
-      ],
-      [
-        { en: 'VLM cluster for scanned filings', vi: 'Cụm VLM cho báo cáo dạng scan' },
-        {
-          en: 'A distributed 3-node vision-language model cluster extracts quarterly financial statements from low-resolution scanned PDFs, validated by balance-sheet identities.',
-          vi: 'Cụm mô hình thị giác-ngôn ngữ 3 node trích xuất báo cáo tài chính quý từ PDF scan độ phân giải thấp, kiểm chứng bằng các đẳng thức bảng cân đối.'
-        }
-      ],
-      [
-        { en: 'Vector-first ESG screening', vi: 'Sàng lọc ESG vector-first' },
-        {
-          en: 'Annual reports are screened on their vector text layer first, sending only needed pages to visual processing, and ESG scores are capped (≤ 0.60) unless claims are backed by evidence: an anti-greenwashing ceiling.',
-          vi: 'Báo cáo thường niên được sàng lọc trên lớp văn bản vector trước, chỉ gửi các trang cần thiết sang xử lý hình ảnh, và điểm ESG bị giới hạn (≤ 0,60) nếu tuyên bố không có bằng chứng: trần chống greenwashing.'
-        }
-      ],
-      [
-        { en: 'News as numbers, not fragmented tokens', vi: 'Tin tức thành số, không để tokenizer làm vỡ' },
-        {
-          en: 'A 9-phase news feature store serializes 10 float scalars per sample so monetary values reach the model intact instead of being split by BPE tokenizers.',
-          vi: 'Kho đặc trưng tin tức 9 giai đoạn tuần tự hóa 10 giá trị số thực cho mỗi mẫu, để các con số tiền tệ đến mô hình nguyên vẹn thay vì bị tokenizer BPE cắt vụn.'
-        }
-      ]
-    ],
-    publication: {
-      conference: same('2026 IEEE International Conference on Communication, Networks and Satellite (COMNETSAT)'),
-      journal: same('IEEE COMNETSAT 2026: IEEE International Conference on Communication, Networks and Satellite'),
-      authors: {
-        en: 'Nguyen Nhat Bang, Dang Phuong Nam (Co-First Authors), Doan Minh Tuan, Dien Vu (Department of Artificial Intelligence, FPT University)',
-        vi: 'Nguyen Nhat Bang, Dang Phuong Nam (Đồng tác giả chính), Doan Minh Tuan, Dien Vu (Khoa Trí tuệ Nhân tạo, Đại học FPT)'
-      },
-      date: {
-        en: 'Accepted · 2026',
-        vi: 'Đã được chấp nhận · 2026'
-      },
-      status: {
-        en: 'Accepted at IEEE COMNETSAT 2026 · To appear in IEEE Xplore',
-        vi: 'Được chấp nhận tại IEEE COMNETSAT 2026 · Sắp xuất bản trên IEEE Xplore'
-      },
-      abstract: {
-        en: 'Quantitative AI in emerging equity markets is impaired by upstream data engineering failures rather than neural architecture. FinSTAR-Data is an auditable, leakage-resistant multimodal pipeline for 48 Vietnamese equities across 10 sectors (2020–2026) with five synchronized pillars: dual-source reconciled OHLCV with forward point-in-time prices; a 14:45-cutoff point-in-time macro stream; a 3-node VLM cluster for scanned quarterly filings; vector-first visual screening of annual reports with an anti-greenwashing ceiling; and a 9-phase news feature store. It is the data foundation of the FinSTAR graduation capstone.',
-        vi: 'AI định lượng ở thị trường chứng khoán mới nổi bị cản trở bởi lỗi kỹ thuật dữ liệu đầu vào hơn là kiến trúc mô hình. FinSTAR-Data là pipeline đa phương thức có thể kiểm toán, chống rò rỉ cho 48 cổ phiếu Việt Nam thuộc 10 ngành (2020–2026), gồm năm trụ cột đồng bộ: OHLCV đối soát hai nguồn kèm giá point-in-time điều chỉnh xuôi; luồng vĩ mô point-in-time cắt lúc 14:45; cụm VLM 3 node cho báo cáo quý dạng scan; sàng lọc hình ảnh vector-first cho báo cáo thường niên với trần chống greenwashing; và kho đặc trưng tin tức 9 giai đoạn. Đây là nền dữ liệu của đồ án tốt nghiệp FinSTAR.'
-      },
-      pdfUrl: '/comnetsat_2026_finstar_data.pdf'
     }
   },
   {
@@ -654,6 +655,7 @@ export const PROJECTS: ProjectDetail[] = [
       en: 'The first version can look after itself for a simulated week. In 8 worlds of 7 days each it fed itself and never fainted. In the 3 worlds where it was attacked, learned fear limited the attacks to 1 each; with that memory switched off, it was hurt 9, 14 and 24 times. Its sense of position stayed within 2.5 blocks of the truth. This is a small test on one map. Real vision from pixels, long-term memory and speech are still to come.',
       vi: 'Phiên bản đầu tiên tự sống được một tuần mô phỏng. Trong 8 thế giới, mỗi thế giới 7 ngày, nó tự kiếm ăn và không ngất lần nào. Ở 3 thế giới nó bị tấn công, nỗi sợ học được giữ số lần bị đánh ở mức 1 lần mỗi thế giới; khi tắt trí nhớ đó, nó bị đánh 9, 14 và 24 lần. Cảm nhận vị trí của nó lệch không quá 2,5 ô so với thực tế. Đây là phép thử nhỏ trên một bản đồ. Thị giác thật từ điểm ảnh, trí nhớ dài hạn và khả năng nói chuyện vẫn ở phía trước.'
     },
+    githubUrl: 'https://github.com/zafkielzz/Lumi_Agent',
     decisions: [
       [
         { en: 'Only the senses', vi: 'Chỉ có giác quan' },
@@ -710,7 +712,6 @@ export const PROJECTS: ProjectDetail[] = [
       en: 'Researching and prototyping an AI agent architecture that can maintain a psychological state: integrating the Scherer Component Process Model (CPM) for quantifying emotion and the ACT-R forgetting curve. A network of auxiliary mobile devices (auxiliary edge devices) runs a compact language model (SLM Qwen2.5-1.5B INT4) to share the compute load off the main host GPU.',
       vi: 'Đang nghiên cứu và thử nghiệm kiến trúc tác tử AI có khả năng duy trì trạng thái tâm lý: Tích hợp mô hình lượng hóa cảm xúc Scherer Component Process Model (CPM) và đường cong lãng quên ACT-R. Tận dụng mạng lưới các thiết bị di động phụ trợ (auxiliary edge devices) để chạy mô hình ngôn ngữ nhỏ gọn (SLM Qwen2.5-1.5B INT4) nhằm san sẻ tải tính toán ngoài GPU máy chủ chính.'
     },
-    githubUrl: 'https://github.com/zafkielzz/Emotional_AI',
     decisions: [
       [
         {

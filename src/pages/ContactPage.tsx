@@ -61,8 +61,8 @@ export const ContactPage: React.FC = () => {
         <i />
         <span>
           {t({
-            en: 'ĐẶNG PHƯƠNG NAM · FINAL-YEAR AI STUDENT @ FPT UNIVERSITY',
-            vi: 'ĐẶNG PHƯƠNG NAM · SINH VIÊN NĂM CUỐI NGÀNH AI @ ĐẠI HỌC FPT'
+            en: 'ĐẶNG PHƯƠNG NAM · AI STUDENT @ FPT UNIVERSITY',
+            vi: 'ĐẶNG PHƯƠNG NAM · SINH VIÊN NGÀNH AI @ ĐẠI HỌC FPT'
           })}
         </span>
         <small>{t({ en: '2026 EDITION', vi: 'PHIÊN BẢN 2026' })}</small>

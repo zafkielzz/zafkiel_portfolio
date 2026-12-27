@@ -51,7 +51,7 @@ export const CONTACTS: ContactItem[] = [
     slug: "linkedin",
     title: { en: "LINKEDIN", vi: "LINKEDIN" },
     detail: { en: "Phương Nam Đặng on LinkedIn", vi: "Phương Nam Đặng trên LinkedIn" },
-    href: "https://www.linkedin.com/in/phuongnam-dang/",
+    href: "https://www.linkedin.com/in/ph%C6%B0%C6%A1ng-nam-%C4%91%E1%BA%B7ng-2b1b48458/",
     group: SOCIAL_CHANNELS,
     order: 5
   },
@@ -78,16 +78,16 @@ export const SITE_METADATA = {
   title: "Đặng Phương Nam — AI Engineer & Researcher | FPT University",
   eyebrow: "ĐẶNG PHƯƠNG NAM · FPT UNIVERSITY ",
   description: {
-    en: "Portfolio & Research Archive of Đặng Phương Nam — final-year Artificial Intelligence (AI) student at FPT University. First Author of a scientific publication at IEEE IS'26.",
-    vi: "Portfolio & Research Archive của Đặng Phương Nam — Sinh viên năm cuối ngành Trí tuệ Nhân tạo (AI) tại Đại học FPT. Tác giả chính (First Author) công bố khoa học tại IEEE IS'26."
+    en: "Portfolio & Research Archive of Đặng Phương Nam — Artificial Intelligence student at FPT University (thesis defended). First author of an IEEE IS'26 paper and TPC reviewer for RIVF 2026.",
+    vi: "Portfolio & Research Archive của Đặng Phương Nam — Sinh viên ngành Trí tuệ Nhân tạo tại Đại học FPT (đã bảo vệ khóa luận). Tác giả chính bài báo tại IEEE IS'26, phản biện (TPC) của RIVF 2026."
   } as Localized,
   tagline: {
     en: "Deep Learning, Intelligent Systems & Scientific Publication.",
     vi: "Deep Learning, Hệ thống thông minh & Công bố khoa học."
   } as Localized,
   bio: {
-    en: "Hello, I’m Đặng Phương Nam — a final-year Artificial Intelligence student at FPT University. My research focuses on multimodal deep learning, adaptive RAG routing, and on-device Edge AI. First Author of a paper published at IEEE IS'26: The 13th IEEE International Conference on Intelligent Systems. TPC Reviewer for RIVF 2026.",
-    vi: "Xin chào, tôi là Đặng Phương Nam — sinh viên năm cuối chuyên ngành Trí tuệ Nhân tạo tại Đại học FPT. Nghiên cứu của tôi tập trung vào Deep Learning đa phương thức, định tuyến RAG thích ứng và Edge AI tối ưu phần cứng. Tác giả chính của bài báo khoa học đã trình bày và xuất bản tại hội nghị quốc tế IEEE IS'26. Thành viên Ban Chương trình (TPC) phản biện của hội nghị RIVF 2026."
+    en: "Hello, I’m Đặng Phương Nam — an Artificial Intelligence student at FPT University who has defended the graduation thesis. My research focuses on multimodal deep learning, adaptive RAG routing, and on-device Edge AI. First Author of a paper published at IEEE IS'26: The 13th IEEE International Conference on Intelligent Systems. TPC Reviewer for RIVF 2026.",
+    vi: "Xin chào, tôi là Đặng Phương Nam — sinh viên chuyên ngành Trí tuệ Nhân tạo tại Đại học FPT, đã bảo vệ khóa luận tốt nghiệp. Nghiên cứu của tôi tập trung vào Deep Learning đa phương thức, định tuyến RAG thích ứng và Edge AI tối ưu phần cứng. Tác giả chính của bài báo khoa học đã trình bày và xuất bản tại hội nghị quốc tế IEEE IS'26. Thành viên Ban Chương trình (TPC) phản biện của hội nghị RIVF 2026."
   } as Localized,
   status: {
     en: "OPEN FOR AI ENGINEER & RESEARCH ROLES",
@@ -100,8 +100,8 @@ export const SITE_METADATA = {
   location: { en: "Hanoi, Vietnam", vi: "Hà Nội, Việt Nam" } as Localized,
   university: { en: "FPT University", vi: "Đại học FPT" } as Localized,
   degree: {
-    en: "Bachelor of Science in Artificial Intelligence (Expected Dec 2026)",
-    vi: "Cử nhân Trí tuệ Nhân tạo (dự kiến tốt nghiệp 12/2026)"
+    en: "Bachelor of Science in Artificial Intelligence (degree expected Mar 2027)",
+    vi: "Cử nhân Trí tuệ Nhân tạo (dự kiến nhận bằng 3/2027)"
   } as Localized,
   cvUrl: "/cv.pdf"
 };

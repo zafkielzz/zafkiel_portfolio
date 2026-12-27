@@ -281,11 +281,11 @@ export const HomePage: React.FC = () => {
                   <p>
                     {l === 'en' ? (
                       <>
-                        Hello, I’m <strong>Đặng Phương Nam</strong> — known online as <strong>Zafkiel</strong>. I’m a final-year <strong>Artificial Intelligence</strong> student at <strong>FPT University</strong> and <strong>first author of an IEEE IS'26 paper</strong> on cost-aware RAG routing.
+                        Hello, I’m <strong>Đặng Phương Nam</strong> — known online as <strong>Zafkiel</strong>. I’m an <strong>Artificial Intelligence</strong> student at <strong>FPT University</strong> and <strong>first author of an IEEE IS'26 paper</strong> on cost-aware RAG routing. My thesis is defended; the degree is expected in Mar 2027.
                       </>
                     ) : (
                       <>
-                        Xin chào, tôi là <strong>Đặng Phương Nam</strong> — biệt danh <strong>Zafkiel</strong>. Tôi là sinh viên năm cuối ngành <strong>Trí tuệ Nhân tạo</strong> tại <strong>Đại học FPT</strong> và là <strong>tác giả chính của bài báo tại IEEE IS'26</strong> về định tuyến RAG tối ưu chi phí.
+                        Xin chào, tôi là <strong>Đặng Phương Nam</strong> — biệt danh <strong>Zafkiel</strong>. Tôi là sinh viên ngành <strong>Trí tuệ Nhân tạo</strong> tại <strong>Đại học FPT</strong> và là <strong>tác giả chính của bài báo tại IEEE IS'26</strong> về định tuyến RAG tối ưu chi phí. Tôi đã bảo vệ khóa luận, dự kiến nhận bằng 3/2027.
                       </>
                     )}
                   </p>
