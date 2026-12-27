@@ -595,6 +595,7 @@ export const PROJECTS: ProjectDetail[] = [
     },
     colors: ['#8fb4ff', '#2f5d2a'],
     image: '/images/project-lumi.webp',
+    githubUrl: 'https://github.com/zafkielzz/Lumi_Agent',
     role: { en: 'Solo Developer', vi: 'Tự phát triển' },
     challenge: {
       en: 'Game characters usually read the world straight from the engine, and LLM agents usually wait for a task. The question here is whether something can look after itself for days with only noisy sight, hearing, touch and the feel of its own steps: no map, no coordinates, no goal.',

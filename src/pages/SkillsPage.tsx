@@ -51,7 +51,7 @@ export const SkillsPage: React.FC = () => {
       {/* SECTION HERO */}
       <section className="page-section-hero skills-page-hero">
         <img
-          alt={t({ en: 'Technical architecture and hardware infrastructure', vi: 'Kiến trúc kỹ thuật và hạ tầng phần cứng' })}
+          alt={t({ en: 'Lumi exploring a crystal cave', vi: 'Lumi khám phá hang pha lê' })}
           style={{
             position: 'absolute',
             height: '100%',
@@ -153,7 +153,7 @@ export const SkillsPage: React.FC = () => {
                 color: activeCategory === cat ? '#ffe4bc' : 'var(--muted)',
                 padding: '7px 14px',
                 borderRadius: '999px',
-                font: '10px var(--mono)',
+                font: '11px var(--mono)',
                 letterSpacing: '0.06em',
                 cursor: 'pointer',
                 transition: 'all 0.2s ease',
@@ -194,12 +194,12 @@ export const SkillsPage: React.FC = () => {
               >
                 <div>
                   <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '10px' }}>
-                    <span style={{ color: 'var(--accent)', font: '600 10px var(--mono)', letterSpacing: '0.08em', textTransform: 'uppercase' }}>
+                    <span style={{ color: 'var(--accent)', font: '600 11px var(--mono)', letterSpacing: '0.08em', textTransform: 'uppercase' }}>
                       {t(SKILL_CATEGORY_LABELS[skill.category])}
                     </span>
                     <span
                       style={{
-                        font: '600 9px var(--mono)',
+                        font: '600 11px var(--mono)',
                         padding: '3px 8px',
                         borderRadius: '4px',
                         background:
@@ -238,7 +238,7 @@ export const SkillsPage: React.FC = () => {
                           color: '#cdbead',
                           padding: '3px 8px',
                           borderRadius: '4px',
-                          font: '10px var(--mono)'
+                          font: '11px var(--mono)'
                         }}
                       >
                         #{tag}
@@ -295,7 +295,7 @@ export const SkillsPage: React.FC = () => {
                 padding: '22px'
               }}
             >
-              <span style={{ color: '#97826d', font: '600 10px var(--mono)', display: 'block', letterSpacing: '0.08em' }}>
+              <span style={{ color: '#97826d', font: '600 11px var(--mono)', display: 'block', letterSpacing: '0.08em' }}>
                 {t(item.label)}
               </span>
               <b style={{ color: '#f2c17b', font: '500 16px var(--mono)', display: 'block', margin: '8px 0 6px' }}>
@@ -336,7 +336,7 @@ export const SkillsPage: React.FC = () => {
 
       {/* ENGINEERING ARCHITECTURE PHILOSOPHY */}
       <section style={{ margin: '80px 0 20px', padding: '28px', border: '1px dashed var(--line)', borderRadius: '10px', background: 'rgba(255, 255, 255, 0.01)' }}>
-        <span style={{ color: 'var(--accent)', font: '600 10px var(--mono)', letterSpacing: '0.08em', display: 'block', marginBottom: '8px' }}>
+        <span style={{ color: 'var(--accent)', font: '600 11px var(--mono)', letterSpacing: '0.08em', display: 'block', marginBottom: '8px' }}>
           {t({ en: 'SYSTEMS & DESIGN PHILOSOPHY', vi: 'TRIẾT LÝ HỆ THỐNG & THIẾT KẾ' })}
         </span>
         <p style={{ margin: 0, color: '#c4b5a4', fontSize: '14px', lineHeight: '1.65' }}>

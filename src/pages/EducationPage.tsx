@@ -70,7 +70,7 @@ export const EducationPage: React.FC = () => {
       {/* SECTION HERO */}
       <section className="page-section-hero education-page-hero">
         <img
-          alt={t({ en: 'Academic and research library atmosphere', vi: 'Không gian thư viện học thuật và nghiên cứu' })}
+          alt={t({ en: 'Lumi and her companion at home', vi: 'Lumi và người bạn đồng hành trong nhà' })}
           style={{
             position: 'absolute',
             height: '100%',
@@ -157,7 +157,7 @@ export const EducationPage: React.FC = () => {
 
           {/* Research & Focus Areas */}
           <div style={{ borderTop: '1px solid var(--line)', paddingTop: '22px', marginBottom: '24px' }}>
-            <span style={{ color: 'var(--accent)', font: '600 10px var(--mono)', letterSpacing: '0.09em', display: 'block', marginBottom: '12px' }}>
+            <span style={{ color: 'var(--accent)', font: '600 11px var(--mono)', letterSpacing: '0.09em', display: 'block', marginBottom: '12px' }}>
               {t({ en: 'CORE RESEARCH & SPECIALIZATION FOCUS', vi: 'HƯỚNG NGHIÊN CỨU & CHUYÊN SÂU CHÍNH' })}
             </span>
             <div style={{ display: 'flex', flexWrap: 'wrap', gap: '8px' }}>
@@ -181,7 +181,7 @@ export const EducationPage: React.FC = () => {
 
           {/* Key Coursework */}
           <div style={{ borderTop: '1px solid var(--line)', paddingTop: '22px' }}>
-            <span style={{ color: '#a28f7a', font: '600 10px var(--mono)', letterSpacing: '0.09em', display: 'block', marginBottom: '12px' }}>
+            <span style={{ color: '#a28f7a', font: '600 11px var(--mono)', letterSpacing: '0.09em', display: 'block', marginBottom: '12px' }}>
               {t({ en: 'KEY TECHNICAL COURSEWORK COMPLETED', vi: 'CÁC MÔN HỌC KỸ THUẬT CHÍNH ĐÃ HOÀN THÀNH' })}
             </span>
             <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(240px, 1fr))', gap: '10px' }}>
@@ -196,7 +196,7 @@ export const EducationPage: React.FC = () => {
                     font: '13px var(--mono)'
                   }}
                 >
-                  <span style={{ color: 'var(--accent)', fontSize: '10px' }}>▪</span>
+                  <span style={{ color: 'var(--accent)', fontSize: '11px' }}>▪</span>
                   <span>{t(course)}</span>
                 </div>
               ))}
@@ -295,13 +295,13 @@ export const EducationPage: React.FC = () => {
                 >
                   {pub.metrics.map((m) => (
                     <div key={m.label.en} style={{ padding: '6px 0' }}>
-                      <span style={{ color: isIcitda ? '#86efac' : '#9d8772', font: '10px var(--mono)', display: 'block', letterSpacing: '0.06em' }}>
+                      <span style={{ color: isIcitda ? '#86efac' : '#9d8772', font: '11px var(--mono)', display: 'block', letterSpacing: '0.06em' }}>
                         {t(m.label)}
                       </span>
                       <b style={{ color: isIcitda ? '#86efac' : '#f5c682', font: '600 24px var(--mono)', display: 'block', margin: '4px 0' }}>
                         {t(m.value)}
                       </b>
-                      <small style={{ color: '#887462', font: '10px var(--mono)' }}>{t(m.note)}</small>
+                      <small style={{ color: '#887462', font: '11px var(--mono)' }}>{t(m.note)}</small>
                     </div>
                   ))}
                 </div>
@@ -398,7 +398,7 @@ export const EducationPage: React.FC = () => {
                 color: activeCertCategory === cat ? '#ffe3b9' : 'var(--muted)',
                 padding: '7px 14px',
                 borderRadius: '999px',
-                font: '10px var(--mono)',
+                font: '11px var(--mono)',
                 letterSpacing: '0.06em',
                 cursor: 'pointer',
                 transition: 'all 0.2s ease',
@@ -459,7 +459,7 @@ export const EducationPage: React.FC = () => {
                       style={{
                         display: 'inline-block',
                         color: '#a08b76',
-                        font: '10px var(--mono)',
+                        font: '11px var(--mono)',
                         background: 'rgba(255, 255, 255, 0.035)',
                         border: '1px solid rgba(220, 186, 136, 0.18)',
                         padding: '3px 8px',
@@ -488,7 +488,7 @@ export const EducationPage: React.FC = () => {
                         color: '#d4c5b3',
                         padding: '3px 8px',
                         borderRadius: '4px',
-                        font: '10px var(--mono)'
+                        font: '11px var(--mono)'
                       }}
                     >
                       {t(skill)}
@@ -507,7 +507,7 @@ export const EducationPage: React.FC = () => {
                   alignItems: 'center'
                 }}
               >
-                <span style={{ color: '#887563', font: '600 10px var(--mono)', letterSpacing: '0.06em', textTransform: 'uppercase' }}>
+                <span style={{ color: '#887563', font: '600 11px var(--mono)', letterSpacing: '0.06em', textTransform: 'uppercase' }}>
                   {t(cert.category)}
                 </span>
                 {cert.credentialUrl && (
@@ -583,7 +583,7 @@ export const EducationPage: React.FC = () => {
                       padding: '2px 7px',
                       borderRadius: '4px',
                       fontWeight: 700,
-                      fontSize: '10px'
+                      fontSize: '11px'
                     }}
                   >
                     {badge.code}
@@ -603,7 +603,7 @@ export const EducationPage: React.FC = () => {
                       style={{
                         display: 'inline-block',
                         color: '#a08b76',
-                        font: '10px var(--mono)',
+                        font: '11px var(--mono)',
                         background: 'rgba(255, 255, 255, 0.035)',
                         border: '1px solid rgba(220, 186, 136, 0.18)',
                         padding: '3px 8px',
@@ -632,7 +632,7 @@ export const EducationPage: React.FC = () => {
                         color: '#d6c6b4',
                         padding: '4px 9px',
                         borderRadius: '4px',
-                        font: '10px var(--mono)'
+                        font: '11px var(--mono)'
                       }}
                     >
                       ✦ {t(f)}
@@ -652,7 +652,7 @@ export const EducationPage: React.FC = () => {
                   alignItems: 'center'
                 }}
               >
-                <span style={{ color: '#8d7a68', font: '600 10px var(--mono)', letterSpacing: '0.06em', textTransform: 'uppercase' }}>
+                <span style={{ color: '#8d7a68', font: '600 11px var(--mono)', letterSpacing: '0.06em', textTransform: 'uppercase' }}>
                   {t({ en: 'DIGITAL TRANSFORMATION', vi: 'CHUYỂN ĐỔI SỐ' })}
                 </span>
                 {badge.credentialUrl ? (
@@ -686,7 +686,7 @@ export const EducationPage: React.FC = () => {
 
       {/* FOOTER CALLOUT / RESEARCH PHILOSOPHY */}
       <section style={{ margin: '80px 0 20px', padding: '28px', border: '1px dashed var(--line)', borderRadius: '10px', background: 'rgba(255, 255, 255, 0.01)' }}>
-        <span style={{ color: 'var(--accent)', font: '600 10px var(--mono)', letterSpacing: '0.08em', display: 'block', marginBottom: '8px' }}>
+        <span style={{ color: 'var(--accent)', font: '600 11px var(--mono)', letterSpacing: '0.08em', display: 'block', marginBottom: '8px' }}>
           {t({ en: 'ACADEMIC & SCIENTIFIC ETHOS', vi: 'TINH THẦN HỌC THUẬT & KHOA HỌC' })}
         </span>
         <p style={{ margin: 0, color: '#c4b5a4', fontSize: '14px', lineHeight: '1.65' }}>

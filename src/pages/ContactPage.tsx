@@ -25,7 +25,7 @@ export const ContactPage: React.FC = () => {
     <main className="contact-page">
       <section className="page-section-hero contact-page-hero">
         <img
-          alt={t({ en: 'Blue creative contact board', vi: 'Bảng liên hệ sáng tạo màu xanh' })}
+          alt={t({ en: 'Lumi and her companion by the pond', vi: 'Lumi và người bạn đồng hành bên hồ nước' })}
           style={{
             position: 'absolute',
             height: '100%',
@@ -165,7 +165,7 @@ export const ContactPage: React.FC = () => {
         ) : (
           <form onSubmit={handleSubmit} style={{ display: 'grid', gap: '16px' }}>
             <div>
-              <label style={{ display: 'block', color: 'var(--muted)', font: '10px var(--mono)', marginBottom: '6px' }}>
+              <label style={{ display: 'block', color: 'var(--muted)', font: '11px var(--mono)', marginBottom: '6px' }}>
                 {t({ en: 'YOUR NAME', vi: 'TÊN CỦA BẠN' })}
               </label>
               <input
@@ -187,7 +187,7 @@ export const ContactPage: React.FC = () => {
             </div>
 
             <div>
-              <label style={{ display: 'block', color: 'var(--muted)', font: '10px var(--mono)', marginBottom: '6px' }}>
+              <label style={{ display: 'block', color: 'var(--muted)', font: '11px var(--mono)', marginBottom: '6px' }}>
                 {t({ en: 'YOUR EMAIL', vi: 'EMAIL CỦA BẠN' })}
               </label>
               <input
@@ -210,7 +210,7 @@ export const ContactPage: React.FC = () => {
             </div>
 
             <div>
-              <label style={{ display: 'block', color: 'var(--muted)', font: '10px var(--mono)', marginBottom: '6px' }}>
+              <label style={{ display: 'block', color: 'var(--muted)', font: '11px var(--mono)', marginBottom: '6px' }}>
                 {t({ en: 'MESSAGE', vi: 'NỘI DUNG' })}
               </label>
               <textarea

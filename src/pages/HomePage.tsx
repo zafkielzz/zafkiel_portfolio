@@ -1,6 +1,6 @@
 import React, { useState, useEffect, useRef, useMemo } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
-import { POSTS, SITE_METADATA } from '../data/siteData';
+import { POSTS, PROJECTS, SITE_METADATA } from '../data/siteData';
 import { ScrambleText } from '../components/ScrambleText';
 import { GitHubPulse } from '../components/GitHubPulse';
 import { useLang, Language, Localized } from '../i18n';
@@ -13,9 +13,13 @@ const ATMOSPHERES: { id: Atmosphere; label: Localized; title: Localized }[] = [
   { id: 'night', label: { en: 'NIGHT', vi: 'ĐÊM' }, title: { en: 'After hours', vi: 'Đêm muộn' } }
 ];
 
+const FEATURED_PROJECTS = ['lumi', 'stock-multitask-transformer', 'vietsign-edge-ai'].flatMap((slug) =>
+  PROJECTS.filter((p) => p.slug === slug)
+);
+
 export const HomePage: React.FC = () => {
   const [atmosphere, setAtmosphere] = useState<Atmosphere>('morning');
-  const { lang, setLang, t } = useLang();
+  const { lang, t } = useLang();
   const [searchQuery, setSearchQuery] = useState('');
   const [selectedTag, setSelectedTag] = useState('all');
   const cafeLightRef = useRef<HTMLDivElement>(null);
@@ -179,7 +183,7 @@ export const HomePage: React.FC = () => {
       {/* HERO SECTION */}
       <section className={`hero hero-photo mood-${atmosphere}`} data-atmosphere={atmosphere}>
         <img
-          alt={t({ en: 'Late-night study corner by a rainy Hanoi window', vi: 'Góc học tập đêm khuya bên khung cửa sổ mưa Hà Nội' })}
+          alt={t({ en: 'Lumi, the small creature I am building, in her garden', vi: 'Lumi, sinh vật nhỏ tôi đang xây dựng, trong khu vườn của mình' })}
           className="hero-photo-image"
           style={{
             position: 'absolute',
@@ -190,7 +194,7 @@ export const HomePage: React.FC = () => {
             right: 0,
             bottom: 0
           }}
-          src="/images/hero-home.webp"
+          src={`/images/hero-home-${atmosphere}.webp`}
         />
 
         <div
@@ -234,23 +238,6 @@ export const HomePage: React.FC = () => {
           <p className="eyebrow">
             <i /> {SITE_METADATA.eyebrow}
           </p>
-
-          <div className="language-switcher" aria-label={t({ en: 'Language', vi: 'Ngôn ngữ' })}>
-            <button
-              type="button"
-              className={lang === 'en' ? 'active' : ''}
-              onClick={() => setLang('en')}
-            >
-              EN
-            </button>
-            <button
-              type="button"
-              className={lang === 'vi' ? 'active' : ''}
-              onClick={() => setLang('vi')}
-            >
-              VI
-            </button>
-          </div>
 
           {/* Both languages share one grid cell so the hero height never changes on toggle */}
           <div className="localized-stack">
@@ -410,13 +397,13 @@ export const HomePage: React.FC = () => {
                   border: '1px solid rgba(119, 182, 255, 0.5)',
                   padding: '3px 8px',
                   borderRadius: '4px',
-                  font: '600 10px var(--mono)',
+                  font: '600 11px var(--mono)',
                   letterSpacing: '0.06em'
                 }}
               >
                 {t({ en: 'IEEE COMNETSAT 2026 ACCEPTED', vi: 'IEEE COMNETSAT 2026 · ĐÃ CHẤP NHẬN' })}
               </span>
-              <span style={{ color: '#93c5fd', font: '10px var(--mono)', letterSpacing: '0.05em' }}>
+              <span style={{ color: '#93c5fd', font: '11px var(--mono)', letterSpacing: '0.05em' }}>
                 {t({ en: 'CO-FIRST AUTHOR · FINSTAR GRADUATION CAPSTONE', vi: 'ĐỒNG TÁC GIẢ CHÍNH · ĐỒ ÁN TỐT NGHIỆP FINSTAR' })}
               </span>
             </div>
@@ -509,13 +496,13 @@ export const HomePage: React.FC = () => {
                   border: '1px solid rgba(74, 222, 128, 0.45)',
                   padding: '3px 8px',
                   borderRadius: '4px',
-                  font: '600 10px var(--mono)',
+                  font: '600 11px var(--mono)',
                   letterSpacing: '0.06em'
                 }}
               >
                 {t({ en: 'ICITDA 2026 ACCEPTED', vi: 'ICITDA 2026 · ĐÃ CHẤP NHẬN' })}
               </span>
-              <span style={{ color: '#6ee7b7', font: '10px var(--mono)', letterSpacing: '0.05em' }}>
+              <span style={{ color: '#6ee7b7', font: '11px var(--mono)', letterSpacing: '0.05em' }}>
                 {t({ en: 'CO-AUTHOR · QUANTITATIVE ML & FINANCE (ARCHIVE MANUSCRIPT)', vi: 'ĐỒNG TÁC GIẢ · ML ĐỊNH LƯỢNG & TÀI CHÍNH (BẢN LƯU TRỮ)' })}
               </span>
             </div>
@@ -560,6 +547,25 @@ export const HomePage: React.FC = () => {
               PDF <span>↓</span>
             </a>
           </div>
+        </div>
+      </section>
+
+      {/* FEATURED PROJECTS */}
+      <section className="home-projects" aria-labelledby="home-projects-title">
+        <div className="home-projects-head">
+          <h2 id="home-projects-title">{t({ en: 'Selected projects', vi: 'Dự án nổi bật' })}</h2>
+          <Link to="/work">{t({ en: 'ALL PROJECTS →', vi: 'TẤT CẢ DỰ ÁN →' })}</Link>
+        </div>
+        <div className="home-projects-grid">
+          {FEATURED_PROJECTS.map((p) => (
+            <Link key={p.slug} to={`/work/${p.slug}`} className="project-card">
+              <div className="project-image">
+                <img src={p.image} alt="" loading="lazy" decoding="async" />
+              </div>
+              <h3>{t(p.name)}</h3>
+              <p>{t(p.type)}</p>
+            </Link>
+          ))}
         </div>
       </section>
 

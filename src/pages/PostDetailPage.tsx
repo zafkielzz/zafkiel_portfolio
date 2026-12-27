@@ -467,7 +467,7 @@ export const PostDetailPage: React.FC = () => {
               border: '1px solid rgba(230, 155, 75, 0.45)',
               background: 'rgba(230, 155, 75, 0.1)',
               color: 'var(--accent)',
-              font: '10px var(--mono)',
+              font: '11px var(--mono)',
               textDecoration: 'none',
               letterSpacing: '0.04em'
             }}
@@ -494,7 +494,7 @@ export const PostDetailPage: React.FC = () => {
               border: '1px solid rgba(230, 155, 75, 0.45)',
               background: 'rgba(230, 155, 75, 0.1)',
               color: 'var(--accent)',
-              font: '10px var(--mono)',
+              font: '11px var(--mono)',
               textDecoration: 'none',
               letterSpacing: '0.04em'
             }}
@@ -516,7 +516,7 @@ export const PostDetailPage: React.FC = () => {
               border: '1px solid var(--line)',
               background: 'transparent',
               color: 'var(--muted)',
-              font: '10px var(--mono)',
+              font: '11px var(--mono)',
               textDecoration: 'none',
               letterSpacing: '0.04em'
             }}
@@ -544,7 +544,7 @@ export const PostDetailPage: React.FC = () => {
           }}
         >
           <div>
-            <span style={{ font: '10px var(--mono)', color: 'var(--accent)', letterSpacing: '0.08em', display: 'block', marginBottom: '6px' }}>
+            <span style={{ font: '11px var(--mono)', color: 'var(--accent)', letterSpacing: '0.08em', display: 'block', marginBottom: '6px' }}>
               {t({ en: 'PROJECT CASE STUDY & REPRODUCIBILITY', vi: 'CASE STUDY DỰ ÁN & KHẢ NĂNG TÁI LẬP' })}
             </span>
             <p style={{ margin: 0, fontSize: '15px', color: '#e8ded0', fontFamily: 'Georgia, serif' }}>
@@ -609,7 +609,7 @@ export const PostDetailPage: React.FC = () => {
           marginTop: '60px'
         }}
       >
-        <span style={{ font: '10px var(--mono)', color: 'var(--muted)' }}>{t({ en: 'SIGNAL RESPONSE:', vi: 'PHẢN HỒI:' })}</span>
+        <span style={{ font: '11px var(--mono)', color: 'var(--muted)' }}>{t({ en: 'SIGNAL RESPONSE:', vi: 'PHẢN HỒI:' })}</span>
         <button
           type="button"
           onClick={() => handleReaction('warm')}
@@ -660,11 +660,11 @@ export const PostDetailPage: React.FC = () => {
       {/* NAV */}
       <nav className="article-nav" style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '20px', margin: '40px 0' }}>
         <Link to={`/posts/${prevPost.slug}`} style={{ textDecoration: 'none', padding: '16px', border: '1px solid var(--line)', borderRadius: '6px' }}>
-          <span style={{ font: '10px var(--mono)', color: 'var(--muted)', display: 'block' }}>{t({ en: '← PREVIOUS', vi: '← BÀI TRƯỚC' })}</span>
+          <span style={{ font: '11px var(--mono)', color: 'var(--muted)', display: 'block' }}>{t({ en: '← PREVIOUS', vi: '← BÀI TRƯỚC' })}</span>
           <b style={{ font: '400 18px Georgia, serif', color: 'var(--text)' }}>{t(prevPost.title)}</b>
         </Link>
         <Link to={`/posts/${nextPost.slug}`} style={{ textDecoration: 'none', padding: '16px', border: '1px solid var(--line)', borderRadius: '6px', textAlign: 'right' }}>
-          <span style={{ font: '10px var(--mono)', color: 'var(--muted)', display: 'block' }}>{t({ en: 'NEXT NOTE →', vi: 'BÀI TIẾP THEO →' })}</span>
+          <span style={{ font: '11px var(--mono)', color: 'var(--muted)', display: 'block' }}>{t({ en: 'NEXT NOTE →', vi: 'BÀI TIẾP THEO →' })}</span>
           <b style={{ font: '400 18px Georgia, serif', color: 'var(--text)' }}>{t(nextPost.title)}</b>
         </Link>
       </nav>

@@ -2,7 +2,9 @@ import React, { useEffect, useState } from 'react';
 import { useLang } from '../i18n';
 
 const PRELOAD_IMAGES = [
-  '/images/hero-home.webp',
+  '/images/hero-home-morning.webp',
+  '/images/hero-home-afternoon.webp',
+  '/images/hero-home-night.webp',
   '/images/hero-projects.webp',
   '/images/hero-photos.webp',
   '/images/hero-partners.webp',
