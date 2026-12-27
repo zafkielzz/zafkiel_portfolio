@@ -51,7 +51,7 @@ export const CONTACTS: ContactItem[] = [
     slug: "linkedin",
     title: { en: "LINKEDIN", vi: "LINKEDIN" },
     detail: { en: "Phương Nam Đặng on LinkedIn", vi: "Phương Nam Đặng trên LinkedIn" },
-    href: "https://www.linkedin.com/in/ph%C6%B0%C6%A1ng-nam-%C4%91%E1%BA%B7ng-2b1b48458/",
+    href: "https://www.linkedin.com/in/dangphuongnam2k5/",
     group: SOCIAL_CHANNELS,
     order: 5
   },
