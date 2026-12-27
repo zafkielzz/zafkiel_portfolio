@@ -233,8 +233,8 @@ export const COMNETSAT_PUBLICATION_DATA: PublicationItem = {
   role: { en: "Co-First Author", vi: "Đồng tác giả chính" },
   date: { en: "December 2026", vi: "Tháng 12/2026" },
   status: {
-    en: "Peer-Reviewed & Accepted · To appear in IEEE Xplore",
-    vi: "Đã qua bình duyệt & được chấp nhận · Sắp xuất bản trên IEEE Xplore"
+    en: "Accepted · Archive Manuscript (Non-presented)",
+    vi: "Được chấp nhận · Bản thảo lưu trữ (không trình bày)"
   },
   abstract: {
     en: "Quantitative AI in emerging equity markets is held back by upstream data engineering failures rather than model architecture: lookahead contamination from backward-adjusted prices, silent inter-vendor volume divergence, tokenizer fragmentation of monetary values, scanned-PDF financial disclosures and unverified ESG claims. FinSTAR-Data is an auditable, leakage-resistant multimodal pipeline covering 48 Vietnamese equities across 10 sectors (2020–2026), built on five synchronized pillars: dual-source reconciled OHLCV with forward point-in-time prices, a 14:45 market-close point-in-time macro stream, a 3-node VLM cluster for scanned quarterly filings, a vector-first visual screening engine with an anti-greenwashing ceiling for ESG, and a 9-phase news feature store.",

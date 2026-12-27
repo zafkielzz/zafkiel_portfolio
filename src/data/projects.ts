@@ -229,8 +229,8 @@ export const PROJECTS: ProjectDetail[] = [
         vi: 'Đã được chấp nhận · 2026'
       },
       status: {
-        en: 'Accepted at IEEE COMNETSAT 2026 · To appear in IEEE Xplore',
-        vi: 'Được chấp nhận tại IEEE COMNETSAT 2026 · Sắp xuất bản trên IEEE Xplore'
+        en: 'Accepted at IEEE COMNETSAT 2026 · Archive Manuscript (Non-presented)',
+        vi: 'Được chấp nhận tại IEEE COMNETSAT 2026 · Bản thảo lưu trữ (không trình bày)'
       },
       abstract: {
         en: 'Quantitative AI in emerging equity markets is impaired by upstream data engineering failures rather than neural architecture. FinSTAR-Data is an auditable, leakage-resistant multimodal pipeline for 48 Vietnamese equities across 10 sectors (2020–2026) with five synchronized pillars: dual-source reconciled OHLCV with forward point-in-time prices; a 14:45-cutoff point-in-time macro stream; a 3-node VLM cluster for scanned quarterly filings; vector-first visual screening of annual reports with an anti-greenwashing ceiling; and a 9-phase news feature store. It is the data foundation of the FinSTAR graduation capstone.',
@@ -460,8 +460,8 @@ export const PROJECTS: ProjectDetail[] = [
         vi: 'Đã được chấp nhận · 2026'
       },
       status: {
-        en: 'Accepted at IEEE COMNETSAT 2026 · To appear in IEEE Xplore',
-        vi: 'Được chấp nhận tại IEEE COMNETSAT 2026 · Sắp xuất bản trên IEEE Xplore'
+        en: 'Accepted at IEEE COMNETSAT 2026 · Archive Manuscript (Non-presented)',
+        vi: 'Được chấp nhận tại IEEE COMNETSAT 2026 · Bản thảo lưu trữ (không trình bày)'
       },
       abstract: {
         en: 'FinSTAR-Data, the data paper of this project: an auditable, leakage-resistant multimodal data pipeline for 48 Vietnamese equities (2020–2026) covering reconciled OHLCV with point-in-time prices, a point-in-time macro stream, VLM extraction of scanned quarterly filings, vector-first screening of annual reports with an anti-greenwashing ceiling for ESG, and a 9-phase news feature store.',
