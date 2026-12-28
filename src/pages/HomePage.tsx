@@ -264,8 +264,8 @@ export const HomePage: React.FC = () => {
                 <h1 className="localized-title">
                   {l === 'en' ? (
                     <>
-                      Multimodal AI,<br />
-                      systems &amp; research at<br />
+                      LLMs, agents<br />
+                      &amp; research at<br />
                       <em>FPT University.</em>
                     </>
                   ) : (
