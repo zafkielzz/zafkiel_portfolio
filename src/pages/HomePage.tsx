@@ -2,7 +2,8 @@ import React, { useState, useEffect, useRef, useMemo } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import { POSTS, PROJECTS, SITE_METADATA } from '../data/siteData';
 import { HeroMotion } from '../components/HeroMotion';
-import { RoutingParticles } from '../components/RoutingParticles';
+import { FlowParticles } from '../components/FlowParticles';
+import { FLOWS } from '../data/flows';
 import { GitHubPulse } from '../components/GitHubPulse';
 import { useLang, Language, Localized } from '../i18n';
 
@@ -334,7 +335,7 @@ export const HomePage: React.FC = () => {
       {featuredPost && (
         <section className="featured-note">
           <div className="featured-art">
-            <RoutingParticles />
+            <FlowParticles flow={FLOWS['conflict-aware-rag-routing']} />
           </div>
           <article>
             <p className="eyebrow">

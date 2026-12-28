@@ -2,6 +2,9 @@ import React from 'react';
 import { useParams, Link, Navigate } from 'react-router-dom';
 import { PROJECTS, POSTS } from '../data/siteData';
 import { useLang } from '../i18n';
+import { FLOWS } from '../data/flows';
+import { FlowParticles } from '../components/FlowParticles';
+import { MotionToggle } from '../components/motion';
 
 export const ProjectDetailPage: React.FC = () => {
   const { slug } = useParams<{ slug: string }>();
@@ -18,6 +21,7 @@ export const ProjectDetailPage: React.FC = () => {
   const name = t(project.name);
   const firstLetter = name.charAt(0);
   const isInDev = project.year.en.includes('In Development');
+  const flow = FLOWS[project.slug];
   const venue = project.publication?.conference || project.publication?.journal;
 
   return (
@@ -59,6 +63,19 @@ export const ProjectDetailPage: React.FC = () => {
         )}
         {!project.image && <span style={{ position: 'relative', zIndex: 2 }}>{firstLetter}</span>}
       </div>
+
+      {flow && (
+        <figure className="case-flow">
+          <div className="case-flow-art">
+            <FlowParticles key={project.slug} flow={flow} />
+            <MotionToggle />
+          </div>
+          <figcaption>
+            <b>{t({ en: 'HOW IT WORKS', vi: 'CÁCH HOẠT ĐỘNG' })}</b>
+            {t(flow.caption)}
+          </figcaption>
+        </figure>
+      )}
 
       <section className="case-meta">
         <div>

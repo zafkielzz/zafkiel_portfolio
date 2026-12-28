@@ -681,6 +681,57 @@ export const PROJECTS: ProjectDetail[] = [
     ]
   },
   {
+    slug: 'glasspane',
+    name: {
+      en: 'Glasspane: a Glass Terminal for Windows',
+      vi: 'Glasspane: terminal bằng kính cho Windows'
+    },
+    year: same('2026'),
+    type: {
+      en: 'Solo Project · Open-Source Desktop App',
+      vi: 'Dự án cá nhân · Ứng dụng desktop mã nguồn mở'
+    },
+    description: {
+      en: 'A terminal for Windows with see-through panes over moving backgrounds. It has eight themes, each with its own start animation, and a theme is just a folder, so anyone can make one.',
+      vi: 'Terminal cho Windows với các ô trong suốt đặt trên nền động. Có tám theme, mỗi theme một hoạt ảnh mở đầu riêng, và mỗi theme chỉ là một thư mục nên ai cũng tự làm được.'
+    },
+    colors: ['#8fa5e8', '#141a3c'],
+    image: '/images/project-glasspane.webp',
+    role: { en: 'Solo Developer', vi: 'Tự phát triển' },
+    challenge: {
+      en: 'A terminal should look good without getting in the way: text must stay readable over a moving picture, several programs have to stay visible at once, and a new look should not need a change in the code.',
+      vi: 'Terminal cần đẹp mà không vướng việc: chữ phải dễ đọc trên nền động, nhiều chương trình phải cùng nhìn thấy được, và thêm giao diện mới thì không phải sửa code.'
+    },
+    outcome: {
+      en: 'A small Python and JavaScript app, open source under the MIT license. It runs real programs through ConPTY and draws their text on the GPU with xterm.js. Panes come in three layouts, move between tabs, and one can be zoomed while the others keep running as live miniatures. Backgrounds can be your own pictures or videos, and the interface is in English and Vietnamese. Tested on Windows with Python 3.12 only.',
+      vi: 'Một ứng dụng nhỏ viết bằng Python và JavaScript, mã nguồn mở theo giấy phép MIT. Chương trình thật chạy qua ConPTY, chữ được vẽ bằng GPU nhờ xterm.js. Các ô có ba kiểu bố cục, chuyển được giữa các tab, và khi phóng to một ô thì những ô khác vẫn chạy dưới dạng thu nhỏ. Nền có thể là ảnh hoặc video của bạn, giao diện có tiếng Anh và tiếng Việt. Mới chỉ thử trên Windows với Python 3.12.'
+    },
+    githubUrl: 'https://github.com/zafkielzz/glasspane-terminal',
+    decisions: [
+      [
+        { en: 'A theme is a folder', vi: 'Mỗi theme là một thư mục' },
+        {
+          en: 'Colours, background and start animation sit together in one folder. Copy it, change it, restart, and the new theme is in the list.',
+          vi: 'Màu, nền và hoạt ảnh mở đầu nằm chung một thư mục. Chép ra, sửa, mở lại là theme mới có trong danh sách.'
+        }
+      ],
+      [
+        { en: 'Art drawn by code', vi: 'Hình vẽ bằng code' },
+        {
+          en: 'All public backgrounds and animations are drawn with GLSL shaders, so the repository holds no pictures taken from elsewhere.',
+          vi: 'Mọi nền và hoạt ảnh công khai đều vẽ bằng shader GLSL, nên repo không chứa hình lấy từ nguồn khác.'
+        }
+      ],
+      [
+        { en: 'Zoom one, keep the rest alive', vi: 'Phóng to một ô, các ô khác vẫn chạy' },
+        {
+          en: 'A zoomed pane does not hide the others: they shrink to live miniatures at the side, so a long job stays in sight.',
+          vi: 'Phóng to một ô không làm mất các ô khác: chúng thu nhỏ ở bên cạnh và vẫn chạy, nên việc nào đang chạy lâu vẫn nhìn thấy được.'
+        }
+      ]
+    ]
+  },
+  {
     slug: 'vietsign-edge-ai',
     name: {
       en: 'VietSign Edge AI: On-Device Traffic Sign Detection & Classification',

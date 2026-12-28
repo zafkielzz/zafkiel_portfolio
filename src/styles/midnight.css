@@ -1417,7 +1417,40 @@ html[lang='vi'] {
 .featured-art {
   background: radial-gradient(circle at 50% 60%, #33231a, #191411 72%);
 }
-.routing-particles {
+.case-flow {
+  margin: 0 0 44px;
+  overflow: hidden;
+  border: 1px solid var(--line);
+  border-radius: 15px;
+}
+.case-flow-art {
+  position: relative;
+  height: 440px;
+  background: radial-gradient(circle at 50% 45%, #33231a, #191411 72%);
+}
+.case-flow figcaption {
+  padding: 20px 26px 24px;
+  border-top: 1px solid var(--line);
+  color: #d9c7b0;
+  font-size: 16px;
+  line-height: 1.55;
+}
+.case-flow figcaption b {
+  display: block;
+  margin-bottom: 8px;
+  color: #d5b483;
+  font: 12px var(--mono);
+  letter-spacing: 0.08em;
+}
+.case-flow .motion-toggle {
+  right: 10px;
+  bottom: 8px;
+}
+@media (max-width: 650px) {
+  .case-flow-art { height: 680px; }
+  .case-flow figcaption { padding: 18px 18px 20px; }
+}
+.flow-particles {
   position: absolute;
   inset: 0;
   width: 100%;
