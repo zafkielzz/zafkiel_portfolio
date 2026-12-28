@@ -1,5 +1,6 @@
 import React, { useState, useMemo } from 'react';
 import { Link } from 'react-router-dom';
+import { HeroMotion } from '../components/HeroMotion';
 import {
   SKILLS_DATA,
   HARDWARE_ENVIRONMENT,
@@ -65,6 +66,7 @@ export const SkillsPage: React.FC = () => {
           src="/images/hero-partners.webp"
         />
         <span className="page-section-hero-shade" />
+        <HeroMotion scene="skills" />
         <div className="page-section-hero-content">
           <Link className="back" to="/">
             ← {t({ en: 'INDEX', vi: 'TRANG CHỦ' })}

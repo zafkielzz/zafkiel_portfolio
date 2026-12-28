@@ -1,5 +1,6 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
+import { HeroMotion } from '../components/HeroMotion';
 import { PROJECTS } from '../data/siteData';
 import { useLang } from '../i18n';
 
@@ -23,6 +24,7 @@ export const ProjectsPage: React.FC = () => {
           src="/images/hero-projects.webp"
         />
         <span className="page-section-hero-shade" />
+        <HeroMotion scene="projects" />
         <div className="page-section-hero-content">
           <Link className="back" to="/">
             {t({ en: '← INDEX', vi: '← TRANG CHỦ' })}

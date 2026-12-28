@@ -1,8 +1,8 @@
 import React, { useState, useEffect, useRef, useMemo } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
-import { Pause, Play } from 'lucide-react';
 import { POSTS, PROJECTS, SITE_METADATA } from '../data/siteData';
 import { HeroMotion } from '../components/HeroMotion';
+import { RoutingParticles } from '../components/RoutingParticles';
 import { GitHubPulse } from '../components/GitHubPulse';
 import { useLang, Language, Localized } from '../i18n';
 
@@ -29,8 +29,6 @@ export const HomePage: React.FC = () => {
   const navigate = useNavigate();
   const [isRevealed, setIsRevealed] = useState(false);
   const [showAllPosts, setShowAllPosts] = useState(false);
-  const [isPaused, setIsPaused] = useState(false);
-  const hasMotion = !window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
   // Controlled game-style entrance reveal
   useEffect(() => {
@@ -205,7 +203,7 @@ export const HomePage: React.FC = () => {
           }}
           src="/images/hero-home.webp"
         />
-        {hasMotion && isRevealed && <HeroMotion paused={isPaused} />}
+        {isRevealed && <HeroMotion scene="home" />}
 
         <div
           ref={cafeLightRef}
@@ -215,16 +213,6 @@ export const HomePage: React.FC = () => {
 
         <div className={`cafe-moods ${isRevealed ? 'hero-game-revealed' : 'hero-game-hidden'}`} aria-label={t({ en: 'Atmosphere', vi: 'Không khí' })}>
           <span>{t({ en: 'ATMOSPHERE', vi: 'KHÔNG KHÍ' })}</span>
-          {hasMotion && (
-            <button
-              type="button"
-              className="hero-pause"
-              onClick={() => setIsPaused(!isPaused)}
-              aria-label={isPaused ? t({ en: 'Play the scene', vi: 'Phát cảnh nền' }) : t({ en: 'Pause the scene', vi: 'Dừng cảnh nền' })}
-            >
-              {isPaused ? <Play size={12} /> : <Pause size={12} />}
-            </button>
-          )}
           <div>
             {ATMOSPHERES.map((item) => (
               <button
@@ -345,11 +333,8 @@ export const HomePage: React.FC = () => {
       {/* FEATURED NOTE / PUBLICATION */}
       {featuredPost && (
         <section className="featured-note">
-          <div className="featured-art" aria-hidden="true">
-            <span className="sun" />
-            <i />
-            <i />
-            <i />
+          <div className="featured-art">
+            <RoutingParticles />
           </div>
           <article>
             <p className="eyebrow">

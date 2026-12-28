@@ -1,5 +1,6 @@
 import React, { useState, useMemo } from 'react';
 import { Link } from 'react-router-dom';
+import { HeroMotion } from '../components/HeroMotion';
 import {
   EDUCATION_DATA,
   PUBLICATIONS_LIST,
@@ -84,6 +85,7 @@ export const EducationPage: React.FC = () => {
           src="/images/hero-photos.webp"
         />
         <span className="page-section-hero-shade" />
+        <HeroMotion scene="education" />
         <div className="page-section-hero-content">
           <Link className="back" to="/">
             ← {t({ en: 'INDEX', vi: 'TRANG CHỦ' })}

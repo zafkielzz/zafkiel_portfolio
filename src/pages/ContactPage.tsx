@@ -1,5 +1,6 @@
 import React, { useState } from 'react';
 import { Link } from 'react-router-dom';
+import { HeroMotion } from '../components/HeroMotion';
 import { CONTACTS } from '../data/siteData';
 import { useLang } from '../i18n';
 
@@ -39,6 +40,7 @@ export const ContactPage: React.FC = () => {
           src="/images/hero-contact.webp"
         />
         <span className="page-section-hero-shade" />
+        <HeroMotion scene="contact" />
         <div className="page-section-hero-content">
           <Link className="back" to="/">
             ← {t({ en: 'INDEX', vi: 'TRANG CHỦ' })}
