@@ -6,6 +6,7 @@ import { FLOWS } from '../data/flows';
 import { FlowParticles } from '../components/FlowParticles';
 import { MotionToggle } from '../components/motion';
 import { ResultBars } from '../components/ResultBars';
+import { HuggingFaceLink } from '../components/HuggingFaceLink';
 
 export const ProjectDetailPage: React.FC = () => {
   const { slug } = useParams<{ slug: string }>();
@@ -198,6 +199,7 @@ export const ProjectDetailPage: React.FC = () => {
                 <i>⚡</i> {t({ en: 'VIEW RESEARCH REPOSITORY', vi: 'XEM REPOSITORY NGHIÊN CỨU' })} <span>↗</span>
               </a>
             )}
+            {project.huggingFace && <HuggingFaceLink repo={project.huggingFace} />}
           </div>
         </section>
       )}
@@ -237,6 +239,7 @@ export const ProjectDetailPage: React.FC = () => {
           >
             <i>⚡</i> {t({ en: 'VIEW SOURCE CODE ON GITHUB', vi: 'XEM MÃ NGUỒN TRÊN GITHUB' })} <span>↗</span>
           </a>
+          {project.huggingFace && <HuggingFaceLink repo={project.huggingFace} />}
         </div>
       )}
 

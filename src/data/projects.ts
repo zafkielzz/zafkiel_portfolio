@@ -25,6 +25,8 @@ export interface ProjectDetail {
   decisions: [Localized, Localized][];
   githubUrl?: string;
   demoUrl?: string;
+  /** Path on huggingface.co: 'owner/model' or 'datasets/owner/name' */
+  huggingFace?: string;
   detail?: {
     timeline?: [Localized, Localized][];
     artifacts?: Localized[];
@@ -208,6 +210,7 @@ export const PROJECTS: ProjectDetail[] = [
     },
     colors: ['#5fd4ff', '#123a8c'],
     image: '/images/project-finstar-data.webp',
+    huggingFace: 'datasets/4Bros/FinSTAR-HOSE48',
     results: {
       title: { en: 'BEFORE AND AFTER THE PIPELINE', vi: 'TRƯỚC VÀ SAU PIPELINE' },
       groups: [
@@ -641,6 +644,7 @@ export const PROJECTS: ProjectDetail[] = [
     },
     colors: ['#7bc786', '#14532d'],
     image: '/images/project-officeslm.webp',
+    huggingFace: 'zafkielz/OfficeSLM',
     screenshot: {
       src: '/images/officeslm-screenshot.webp',
       caption: {
