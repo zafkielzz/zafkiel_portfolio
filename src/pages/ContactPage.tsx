@@ -25,7 +25,7 @@ export const ContactPage: React.FC = () => {
     <main className="contact-page">
       <section className="page-section-hero contact-page-hero">
         <img
-          alt={t({ en: 'Lumi and her companion by the pond', vi: 'Lumi và người bạn đồng hành bên hồ nước' })}
+          alt={t({ en: 'Armchair and letters by a window at sunrise', vi: 'Ghế bành và những lá thư bên cửa sổ lúc bình minh' })}
           style={{
             position: 'absolute',
             height: '100%',

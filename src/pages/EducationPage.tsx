@@ -70,7 +70,7 @@ export const EducationPage: React.FC = () => {
       {/* SECTION HERO */}
       <section className="page-section-hero education-page-hero">
         <img
-          alt={t({ en: 'Lumi and her companion at home', vi: 'Lumi và người bạn đồng hành trong nhà' })}
+          alt={t({ en: 'Library desk facing Hoan Kiem Lake at dusk', vi: 'Bàn đọc sách nhìn ra Hồ Gươm lúc chạng vạng' })}
           style={{
             position: 'absolute',
             height: '100%',
@@ -92,7 +92,7 @@ export const EducationPage: React.FC = () => {
           <h1>
             {t({ en: 'Rigorous study, research & ', vi: 'Học tập nghiêm túc, nghiên cứu & ' })}<em>{t({ en: 'credentials.', vi: 'chứng chỉ.' })}</em>
           </h1>
-          <p className="photos-lede" style={{ maxWidth: '560px' }}>
+          <p className="photos-lede" style={{ maxWidth: '640px' }}>
             {t({
               en: 'A formal record of academic study at FPT University, peer-reviewed scientific contributions, and specialized professional certifications in Artificial Intelligence.',
               vi: 'Hồ sơ chính thức về quá trình học tập tại Đại học FPT, các đóng góp khoa học đã qua bình duyệt và các chứng chỉ chuyên môn về Trí tuệ Nhân tạo.'

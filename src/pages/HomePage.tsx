@@ -2,6 +2,7 @@ import React, { useState, useEffect, useRef, useMemo } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import { Pause, Play } from 'lucide-react';
 import { POSTS, PROJECTS, SITE_METADATA } from '../data/siteData';
+import { HeroMotion } from '../components/HeroMotion';
 import { GitHubPulse } from '../components/GitHubPulse';
 import { useLang, Language, Localized } from '../i18n';
 
@@ -13,7 +14,7 @@ const ATMOSPHERES: { id: Atmosphere; label: Localized; title: Localized }[] = [
   { id: 'night', label: { en: 'NIGHT', vi: 'ĐÊM' }, title: { en: 'After hours', vi: 'Đêm muộn' } }
 ];
 
-const FEATURED_PROJECTS = ['lumi', 'stock-multitask-transformer', 'vietsign-edge-ai'].flatMap((slug) =>
+const FEATURED_PROJECTS = ['stock-multitask-transformer', 'vietsign-edge-ai', 'officeslm'].flatMap((slug) =>
   PROJECTS.filter((p) => p.slug === slug)
 );
 
@@ -29,8 +30,7 @@ export const HomePage: React.FC = () => {
   const [isRevealed, setIsRevealed] = useState(false);
   const [showAllPosts, setShowAllPosts] = useState(false);
   const [isPaused, setIsPaused] = useState(false);
-  const videoRef = useRef<HTMLVideoElement>(null);
-  const hasVideo = window.matchMedia('(min-width: 651px) and (prefers-reduced-motion: no-preference)').matches;
+  const hasMotion = !window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
   // Controlled game-style entrance reveal
   useEffect(() => {
@@ -192,7 +192,7 @@ export const HomePage: React.FC = () => {
       {/* HERO SECTION */}
       <section className={`hero hero-photo mood-${atmosphere}`} data-atmosphere={atmosphere}>
         <img
-          alt={t({ en: 'Lumi, the small creature I am building, in her garden', vi: 'Lumi, sinh vật nhỏ tôi đang xây dựng, trong khu vườn của mình' })}
+          alt={t({ en: 'Late-night study corner by a rainy Hanoi window', vi: 'Góc học tập đêm khuya bên khung cửa sổ mưa Hà Nội' })}
           className="hero-photo-image"
           style={{
             position: 'absolute',
@@ -203,22 +203,9 @@ export const HomePage: React.FC = () => {
             right: 0,
             bottom: 0
           }}
-          src={`/images/hero-home-${atmosphere}.webp`}
+          src="/images/hero-home.webp"
         />
-        {/* The same scene as a seamless loop; its first frame is the picture above */}
-        {hasVideo && isRevealed && (
-          <video
-            key={atmosphere}
-            ref={videoRef}
-            className="hero-photo-image hero-video"
-            src={`/images/hero-home-${atmosphere}.mp4`}
-            autoPlay={!isPaused}
-            muted
-            loop
-            playsInline
-            aria-hidden="true"
-          />
-        )}
+        {hasMotion && isRevealed && <HeroMotion paused={isPaused} />}
 
         <div
           ref={cafeLightRef}
@@ -228,15 +215,11 @@ export const HomePage: React.FC = () => {
 
         <div className={`cafe-moods ${isRevealed ? 'hero-game-revealed' : 'hero-game-hidden'}`} aria-label={t({ en: 'Atmosphere', vi: 'Không khí' })}>
           <span>{t({ en: 'ATMOSPHERE', vi: 'KHÔNG KHÍ' })}</span>
-          {hasVideo && (
+          {hasMotion && (
             <button
               type="button"
               className="hero-pause"
-              onClick={() => {
-                if (isPaused) videoRef.current?.play();
-                else videoRef.current?.pause();
-                setIsPaused(!isPaused);
-              }}
+              onClick={() => setIsPaused(!isPaused)}
               aria-label={isPaused ? t({ en: 'Play the scene', vi: 'Phát cảnh nền' }) : t({ en: 'Pause the scene', vi: 'Dừng cảnh nền' })}
             >
               {isPaused ? <Play size={12} /> : <Pause size={12} />}

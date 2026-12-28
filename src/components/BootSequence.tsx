@@ -2,9 +2,6 @@ import React, { useEffect, useState } from 'react';
 import { useLang } from '../i18n';
 
 const PRELOAD_IMAGES = [
-  '/images/hero-home-morning.webp',
-  '/images/hero-home-afternoon.webp',
-  '/images/hero-home-night.webp',
   '/images/hero-projects.webp',
   '/images/hero-photos.webp',
   '/images/hero-partners.webp',
@@ -44,9 +41,8 @@ export const BootSequence: React.FC = () => {
     const minDuration = 500;
 
     const fontPromise = document.fonts ? document.fonts.ready : Promise.resolve();
-    const mood = localStorage.getItem('cafe-mood') || 'morning';
     const firstImage = new Image();
-    firstImage.src = `/images/hero-home-${mood}.webp`;
+    firstImage.src = '/images/hero-home.webp';
 
     const assetsLoadedPromise = Promise.all([fontPromise, firstImage.decode().catch(() => {})]);
 

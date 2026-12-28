@@ -1,10 +1,7 @@
 extends SceneTree
 ## Renders the page backgrounds inside Lumi's world (repo Lumi_Agent). OUT = folder for the PNGs, ONLY = one scene name:
 ##   OUT=/full/path godot --path <Lumi_Agent>/world --rendering-method forward_plus --resolution 1920x824 -s <this file>
-## FRAMES = n renders n pictures of one seamless loop instead (<name>_000.jpg ...). 200 frames at 24 fps to video:
-##   ffmpeg -framerate 24 -i home_night_%03d.jpg -c:v libx264 -crf 27 -preset slow -pix_fmt yuv420p -movflags +faststart hero-home-night.mp4
-const GARDEN := [Vector3(-13.0, 3.0, 12.5), Vector3(-19.4, 2.2, 1.5), 40, Vector3(-15.2, 0, 2.5), Vector3(-24, 0, 0)]
-const LOOP := 25.0 / 3.0  # five breaths of the Idle animation (1.667 s each)
+const GARDEN := [Vector3(-13.5, 2.5, 10.5), Vector3(-19.2, 2.3, 2.3), 40, Vector3(-15, 0, 2.5), Vector3(-19, 0, -14)]
 # name: [hour, ambient light, fog] + [eye, target, lens, Lumi at, Lumi looks at, (friend at)]. Lumi stands on the right: the text is on the left.
 var scenes := {
 	"home_morning": [7.2, 0.5, 0.005] + GARDEN,
@@ -24,28 +21,6 @@ func _stand(who: Walker, at: Vector3, look: Vector3) -> void:
 	who.global_position = at + Vector3.UP * 0.02
 	who.look_at(Vector3(look.x, at.y + 0.02, look.z))
 	who.play("Idle")
-
-
-## One moment of the loop, t from 0 to 1: everybody breathes, Lumi looks at the visitor (also in the still), then at the garden, plants sway.
-func _pose(main: Node3D, eye: Vector3, t: float) -> void:
-	for n in main.world.get_children():
-		if n is Walker:
-			var length: float = n._anim.current_animation_length
-			n._anim.seek(fmod(t * roundf(LOOP / length), 1.0) * length, true)
-		elif n is Node3D and n.get_child_count() > 0:
-			var model := n.get_child(n.get_child_count() - 1) as Node3D
-			var file := model.scene_file_path.get_file() if model else ""
-			if file.begins_with("flowers") or file.begins_with("tree"):
-				var reach := 0.045 if file.begins_with("flowers") else 0.01
-				model.rotation.z = sin(TAU * (t * 3.0) + n.position.x) * reach
-	var lumi: Walker = main.lumi
-	var look := 1.0 - smoothstep(0.35, 0.44, t) * (1.0 - smoothstep(0.80, 0.90, t))
-	var to_eye := lumi.global_position.direction_to(eye)
-	var turn := clampf(lumi.facing().signed_angle_to(Vector3(to_eye.x, 0, to_eye.z), Vector3.UP), -1.2, 1.2)
-	var bones: Skeleton3D = lumi.model.find_children("*", "Skeleton3D", true, false)[0]
-	for part: Array in [["Torso", 0.2], ["Head", 0.8]]:
-		var i := bones.find_bone(part[0])
-		bones.set_bone_pose_rotation(i, bones.get_bone_pose_rotation(i) * Quaternion(Vector3.UP, turn * part[1] * look))
 
 
 func _stars(main: Node3D) -> void:
@@ -81,7 +56,6 @@ func _initialize() -> void:
 	for n in world.get_children():
 		if n is Walker:
 			n.set_physics_process(false)
-			n._anim.callback_mode_process = AnimationMixer.ANIMATION_CALLBACK_MODE_PROCESS_MANUAL
 			if n.kind == "zombie":
 				n.global_position = Vector3(0, -50, 0)
 	root.msaa_3d = Viewport.MSAA_8X
@@ -131,16 +105,8 @@ func _initialize() -> void:
 		cam.fov = s[5]
 		cam.global_position = s[3]
 		cam.look_at(s[4])
-		_pose(main, s[3], 0.0)
 		for i in 12:
 			await process_frame
 		await RenderingServer.frame_post_draw
-		var file := "%s/%s" % [OS.get_environment("OUT"), name]
-		root.get_texture().get_image().save_png(file + ".png")
-		var frames := int(OS.get_environment("FRAMES"))
-		for i in frames:
-			_pose(main, s[3], float(i) / frames)
-			await process_frame
-			await RenderingServer.frame_post_draw
-			root.get_texture().get_image().save_jpg("%s_%03d.jpg" % [file, i], 0.97)
+		root.get_texture().get_image().save_png("%s/%s.png" % [OS.get_environment("OUT"), name])
 	quit()

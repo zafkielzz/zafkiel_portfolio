@@ -9,7 +9,7 @@ export const ProjectsPage: React.FC = () => {
     <main className="work-page">
       <section className="page-section-hero projects-page-hero">
         <img
-          alt={t({ en: 'Lumi looking over her world from the roof', vi: 'Lumi ngắm thế giới của mình từ mái nhà' })}
+          alt={t({ en: 'Workbench on a rooftop at sunset over the city', vi: 'Bàn làm việc trên sân thượng lúc hoàng hôn' })}
           style={{
             position: 'absolute',
             height: '100%',
