@@ -1440,6 +1440,28 @@ html[lang='vi'] {
   color: #f0b15d;
 }
 
+.about-favourites {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 28px;
+  max-width: 640px;
+  margin: 34px 0 0;
+}
+.about-favourites dt {
+  margin-bottom: 10px;
+  color: #b29779;
+  font: 12px var(--mono);
+  letter-spacing: 0.08em;
+}
+.about-favourites dd {
+  margin: 0;
+  color: #ead9c4;
+  font: 400 20px/1.6 var(--serif);
+}
+@media (max-width: 650px) {
+  .about-favourites { grid-template-columns: 1fr; }
+}
+
 /* Keeps the intro clear of the sleeve in the painting */
 @media (min-width: 651px) {
   .hero.hero-photo .intro { gap: 28px; max-width: 588px; }

@@ -843,6 +843,20 @@ export const HomePage: React.FC = () => {
               </>
             )}
           </p>
+          <dl className="about-favourites">
+            <div>
+              <dt>{t({ en: 'MUSIC I LOVE', vi: 'NHẠC TÔI THÍCH' })}</dt>
+              <dd>{t({ en: 'Classical piano', vi: 'Piano cổ điển' })}</dd>
+              <dd>{t({ en: 'Studio Ghibli soundtracks', vi: 'Nhạc phim Ghibli' })}</dd>
+              <dd>RADWIMPS</dd>
+            </div>
+            <div>
+              <dt>{t({ en: 'ANIME I’M A DIE-HARD FAN OF', vi: 'ANIME TÔI LÀ FAN CỨNG' })}</dt>
+              <dd>Steins;Gate</dd>
+              <dd>Sword Art Online</dd>
+              <dd>Attack on Titan</dd>
+            </div>
+          </dl>
           <p>
             <Link to="/education">{t({ en: 'ACADEMIC RECORD ↗', vi: 'HỒ SƠ HỌC TẬP ↗' })}</Link>
             <Link to="/skills">{t({ en: 'TECH STACK ↗', vi: 'CÔNG NGHỆ ↗' })}</Link>
