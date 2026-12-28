@@ -1440,6 +1440,40 @@ html[lang='vi'] {
   color: #f0b15d;
 }
 
+/* Keeps the intro clear of the sleeve in the painting */
+@media (min-width: 651px) {
+  .hero.hero-photo .intro { gap: 28px; max-width: 588px; }
+}
+
+.contact-email {
+  position: relative;
+}
+.contact-links .contact-email a {
+  height: 100%;
+}
+.contact-email button {
+  position: absolute;
+  right: 52px;
+  bottom: 14px;
+  min-height: 44px;
+  padding: 0 14px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: #1b1613;
+  cursor: pointer;
+}
+.contact-email button:hover {
+  border-color: #e8aa58;
+}
+.contact-links .contact-email button span {
+  color: #e8c08a;
+}
+@media (max-width: 650px) {
+  /* above the address, which needs the full width */
+  .contact-email button { top: 6px; right: 10px; bottom: auto; }
+  .contact-links .contact-email a:not(:only-child) em { display: none; }
+}
+
 .case-results {
   margin: 0 0 44px;
   padding: 24px 26px;
