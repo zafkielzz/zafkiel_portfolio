@@ -203,7 +203,7 @@ export const HomePage: React.FC = () => {
           }}
           src="/images/hero-home.webp"
         />
-        {isRevealed && <HeroMotion scene="home" />}
+        {isRevealed && <HeroMotion key={atmosphere} scene={`home-${atmosphere}`} />}
 
         <div
           ref={cafeLightRef}

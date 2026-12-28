@@ -29,14 +29,18 @@ interface Scene {
   sparks?: Point;
 }
 
+const HOME_LIGHTS: Scene['lights'] = [[1662, 385, 330, 0.22, 1.3, 'amber'], [703, 424, 130, 0.22, 4.2, 'amber']];
+
 const SCENES = {
-  home: {
-    lights: [[1662, 385, 330, 0.22, 1.3, 'amber'], [703, 424, 130, 0.22, 4.2, 'amber']],
+  // One effect per atmosphere: dawn = fireflies, day = only the light, night = rain
+  'home-morning': { lights: HOME_LIGHTS, swirl: [1662, 385] },
+  'home-afternoon': { lights: HOME_LIGHTS },
+  'home-night': {
+    lights: HOME_LIGHTS,
     rain: [
       [956, 122, 977, 70, 1030, 17, 1065, 0, 1309, 0, 1309, 262, 1222, 253, 1170, 288, 1152, 410, 956, 480],
       [1344, 0, 1553, 0, 1553, 314, 1457, 349, 1396, 375, 1352, 314]
-    ],
-    swirl: [1662, 385]
+    ]
   },
   projects: {
     lights: [[1893, 345, 210, 0.3, 2.6, 'amber'], [270, 297, 420, 0.2, 0.7, 'amber']],

@@ -1343,6 +1343,12 @@ html[lang='vi'] {
   pointer-events: none;
   -webkit-mask-image: linear-gradient(#000 82%, transparent);
   mask-image: linear-gradient(#000 82%, transparent);
+  transition: opacity 0.6s ease-out;
+}
+@starting-style {
+  .hero-motion {
+    opacity: 0;
+  }
 }
 .hero .hero-motion {
   z-index: 3;
