@@ -190,7 +190,7 @@ export const HomePage: React.FC = () => {
       {/* HERO SECTION */}
       <section className={`hero hero-photo mood-${atmosphere}`} data-atmosphere={atmosphere}>
         <img
-          alt={t({ en: 'Late-night study corner by a rainy Hanoi window', vi: 'Góc học tập đêm khuya bên khung cửa sổ mưa Hà Nội' })}
+          alt={t({ en: 'Young woman writing in a cafe by a stained-glass window at night', vi: 'Cô gái ngồi viết trong quán cà phê bên cửa kính màu ban đêm' })}
           className="hero-photo-image"
           style={{
             position: 'absolute',

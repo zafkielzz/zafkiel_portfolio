@@ -1151,7 +1151,7 @@ html.reveal-ready .skills-collab-card.is-revealed {
 
 /* Home hero art: the desk and the lamp sit on the right of the image */
 .hero-photo-image {
-  object-position: 60% center;
+  object-position: 70% center;
 }
 @media (max-width: 650px) {
   .hero.hero-photo {
@@ -1159,7 +1159,7 @@ html.reveal-ready .skills-collab-card.is-revealed {
   }
   .hero-photo-image {
     height: 330px !important;
-    object-position: 85% center;
+    object-position: 97% center;
   }
 }
 
@@ -1204,17 +1204,18 @@ html[lang='vi'] {
   letter-spacing: -0.045em;
   line-height: 1.02;
   font-size: clamp(45px, 6.4vw, 78px);
+  text-shadow: 0 2px 18px rgba(8, 9, 12, 0.55);
 }
 .page-section-hero-shade,
 .contact-page-hero .page-section-hero-shade {
   background:
-    linear-gradient(90deg, rgba(18, 14, 12, 0.9), rgba(18, 14, 12, 0.66) 48%, rgba(18, 14, 12, 0.04) 82%),
-    linear-gradient(0deg, rgba(17, 14, 12, 0.88), transparent 58%);
+    linear-gradient(90deg, rgba(12, 13, 16, 0.6), rgba(12, 13, 16, 0.46) 48%, rgba(12, 13, 16, 0) 78%),
+    linear-gradient(0deg, rgba(17, 14, 12, 0.8), transparent 42%);
 }
 @media (max-width: 650px) {
   .page-section-hero-shade,
   .contact-page-hero .page-section-hero-shade {
-    background: linear-gradient(0deg, rgba(17, 14, 12, 0.94), rgba(17, 14, 12, 0.4) 76%, rgba(17, 14, 12, 0.18));
+    background: linear-gradient(0deg, rgba(12, 13, 16, 0.9), rgba(12, 13, 16, 0.42) 70%, rgba(12, 13, 16, 0.05));
   }
 }
 
@@ -1229,7 +1230,7 @@ html[lang='vi'] {
 @media (min-width: 651px) {
   .hero.hero-photo:before {
     background:
-      linear-gradient(90deg, rgba(18, 15, 13, 0.92), rgba(18, 15, 13, 0.74) 46%, rgba(18, 15, 13, 0.04) 78%),
+      linear-gradient(90deg, rgba(12, 13, 16, 0.62), rgba(12, 13, 16, 0.5) 46%, rgba(12, 13, 16, 0) 74%),
       linear-gradient(0deg, #151311, transparent 40%);
   }
   .hero .hero-copy {
@@ -1240,7 +1241,7 @@ html[lang='vi'] {
     right: calc(max(24px, (100vw - 1000px) / 2) + 48px);
   }
   .page-section-hero > img {
-    filter: saturate(0.85) brightness(0.82);
+    filter: brightness(0.92);
     object-position: right center;
   }
 }
@@ -1352,7 +1353,7 @@ html[lang='vi'] {
 }
 .hero .hero-motion {
   z-index: 3;
-  object-position: 60% center;
+  object-position: 70% center;
 }
 .motion-toggle {
   position: absolute;
@@ -1385,7 +1386,19 @@ html[lang='vi'] {
 @media (max-width: 650px) {
   .hero .hero-motion {
     height: 330px;
-    object-position: 85% center;
+    object-position: 97% center;
+  }
+  .page-section-hero > img,
+  .page-section-hero .hero-motion {
+    object-position: 80% center;
+  }
+  .page-section-hero > img {
+    filter: brightness(0.8);
+  }
+  /* these two pages have 150px padding on top, also on phones */
+  .education-page .page-section-hero,
+  .skills-page .page-section-hero {
+    margin-top: -150px;
   }
   .motion-toggle {
     width: 44px;

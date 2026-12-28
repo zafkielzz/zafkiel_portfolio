@@ -71,7 +71,7 @@ export const EducationPage: React.FC = () => {
       {/* SECTION HERO */}
       <section className="page-section-hero education-page-hero">
         <img
-          alt={t({ en: 'Library desk facing Hoan Kiem Lake at dusk', vi: 'Bàn đọc sách nhìn ra Hồ Gươm lúc chạng vạng' })}
+          alt={t({ en: 'Student crossing the courtyard of a temple of literature in the morning', vi: 'Nữ sinh đi qua sân Văn Miếu buổi sáng sớm' })}
           style={{
             position: 'absolute',
             height: '100%',

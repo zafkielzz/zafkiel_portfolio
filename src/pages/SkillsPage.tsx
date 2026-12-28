@@ -52,7 +52,7 @@ export const SkillsPage: React.FC = () => {
       {/* SECTION HERO */}
       <section className="page-section-hero skills-page-hero">
         <img
-          alt={t({ en: 'Night desk with two screens and a workstation', vi: 'Bàn làm việc ban đêm với hai màn hình và máy trạm' })}
+          alt={t({ en: 'Observatory with a telescope under a starry sky', vi: 'Đài thiên văn với kính viễn vọng dưới trời sao' })}
           style={{
             position: 'absolute',
             height: '100%',
