@@ -13,20 +13,19 @@ export const ProjectDetailPage: React.FC = () => {
   const project = PROJECTS[projectIndex];
 
   if (!project) {
-    return <Navigate to="/work" replace />;
+    return <Navigate to="/projects" replace />;
   }
 
   const prevProject = projectIndex > 0 ? PROJECTS[projectIndex - 1] : PROJECTS[PROJECTS.length - 1];
   const nextProject = projectIndex < PROJECTS.length - 1 ? PROJECTS[projectIndex + 1] : PROJECTS[0];
   const name = t(project.name);
-  const firstLetter = name.charAt(0);
   const isInDev = project.year.en.includes('In Development');
   const flow = FLOWS[project.slug];
   const venue = project.publication?.conference || project.publication?.journal;
 
   return (
     <main className="case-page">
-      <Link className="back" to="/work">
+      <Link className="back" to="/projects">
         {t({ en: '← ALL PROJECTS', vi: '← TẤT CẢ DỰ ÁN' })}
       </Link>
       <p className="eyebrow">
@@ -35,9 +34,9 @@ export const ProjectDetailPage: React.FC = () => {
       <h1>{name}</h1>
       <p className="case-lede">{t(project.description)}</p>
 
-      {project.video ? (
+      {project.video && (
         <figure className="case-video">
-          <video controls muted playsInline preload="none" poster={project.image} src={project.video.src} aria-label={t(project.video.label)} />
+          <video controls muted playsInline preload="metadata" src={project.video.src} aria-label={t(project.video.label)} />
           <figcaption>
             {t({ en: 'Backgrounds from the Wallpaper Engine workshop, © their artists: ', vi: 'Hình nền từ Wallpaper Engine Workshop, thuộc về tác giả gốc: ' })}
             {project.video.credits.map(([title, url], i) => (
@@ -48,35 +47,6 @@ export const ProjectDetailPage: React.FC = () => {
             ))}
           </figcaption>
         </figure>
-      ) : (
-        <div
-          className="case-hero"
-          style={
-            {
-              '--one': project.colors[0],
-              '--two': project.colors[1],
-              position: 'relative',
-              overflow: 'hidden'
-            } as React.CSSProperties
-          }
-        >
-          {project.image && (
-            <img
-              src={project.image}
-              alt={name}
-              style={{
-                position: 'absolute',
-                inset: 0,
-                width: '100%',
-                height: '100%',
-                objectFit: 'cover',
-                opacity: 1,
-                zIndex: 1
-              }}
-            />
-          )}
-          {!project.image && <span style={{ position: 'relative', zIndex: 2 }}>{firstLetter}</span>}
-        </div>
       )}
 
       {flow && (
@@ -188,7 +158,7 @@ export const ProjectDetailPage: React.FC = () => {
             )}
             {POSTS.some((p) => p.slug === project.slug) && (
               <Link
-                to={`/posts/${project.slug}`}
+                to={`/blog/${project.slug}`}
                 className="random-note"
                 style={{
                   textDecoration: 'none',
@@ -200,7 +170,7 @@ export const ProjectDetailPage: React.FC = () => {
             )}
             {project.slug === 'finstar-data' && (
               <Link
-                to="/work/stock-multitask-transformer"
+                to="/projects/stock-multitask-transformer"
                 className="random-note"
                 style={{
                   textDecoration: 'none',
@@ -343,11 +313,11 @@ export const ProjectDetailPage: React.FC = () => {
       )}
 
       <nav className="case-nav">
-        <Link to={`/work/${prevProject.slug}`}>
+        <Link to={`/projects/${prevProject.slug}`}>
           <span>{t({ en: '← PREVIOUS WORK', vi: '← DỰ ÁN TRƯỚC' })}</span>
           <b>{t(prevProject.name)}</b>
         </Link>
-        <Link to={`/work/${nextProject.slug}`}>
+        <Link to={`/projects/${nextProject.slug}`}>
           <span>{t({ en: 'NEXT WORK →', vi: 'DỰ ÁN TIẾP THEO →' })}</span>
           <b>{t(nextProject.name)}</b>
         </Link>

@@ -39,7 +39,7 @@ Một giao diện Portfolio phong cách **Editorial Minimalist & Atmospheric Stu
    - Bộ lọc theo tags (`#ai`, `#art`, `#creative coding`, `#deep learning`, `#agent`, `#motion`,...).
    - Hiệu ứng giải mã chữ ký tự ngẫu nhiên (Scramble Matrix text effect) khi tiêu đề xuất hiện.
 
-9. **Case Studies & Projects Showcase (`/work` & `/work/:slug`)**:
+9. **Case Studies & Projects Showcase (`/projects` & `/projects/:slug`)**:
    - Trang chi tiết từng đồ án với Monogram ấn tượng, bối cảnh bài toán, giải pháp, các quyết định kiến trúc (`Core Decisions`), lộ trình phát triển và bài học đúc kết.
    - Có sẵn các dự án mẫu về AI: Multi-Agent Swarm, Predictive Financial AI, Generative System,...
 
@@ -79,13 +79,13 @@ Portfolio/
 │   │   └── siteData.ts        # NƠI BẠN CHỈNH SỬA THÔNG TIN CÁ NHÂN & DỰ ÁN
 │   ├── pages/
 │   │   ├── HomePage.tsx       # Trang chủ với Hero, Pulse, Shelf, Collections
-│   │   ├── ProjectsPage.tsx   # Danh sách dự án (/work)
-│   │   ├── ProjectDetailPage.tsx # Chi tiết Case Study (/work/:slug)
+│   │   ├── ProjectsPage.tsx   # Danh sách dự án (/projects)
+│   │   ├── ProjectDetailPage.tsx # Chi tiết Case Study (/projects/:slug)
 │   │   ├── PhotosPage.tsx     # Thư viện ảnh (/photos)
 │   │   ├── PartnersPage.tsx   # Hợp tác & nguyên tắc làm việc (/partners)
 │   │   ├── LibraryPage.tsx    # Kệ sách bài viết cá nhân (/library)
 │   │   ├── ContactPage.tsx    # Thông tin liên hệ & form gửi tin nhắn (/contact)
-│   │   └── PostDetailPage.tsx # Đọc bài viết chuyên sâu có Zen/Focus mode (/posts/:slug)
+│   │   └── PostDetailPage.tsx # Đọc bài viết chuyên sâu có Zen/Focus mode (/blog/:slug)
 │   ├── styles/
 │   │   └── midnight.css       # Toàn bộ CSS gốc của Midnight Barista
 │   ├── App.tsx

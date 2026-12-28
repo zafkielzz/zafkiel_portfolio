@@ -59,7 +59,7 @@ export const CONTACTS: ContactItem[] = [
     slug: "scholar",
     title: { en: "RESEARCH & PUBLICATION", vi: "NGHIÊN CỨU & CÔNG BỐ" },
     detail: { en: "IEEE IS'26 Conference Paper", vi: "Bài báo hội nghị IEEE IS'26" },
-    href: "/work/conflict-aware-rag-routing",
+    href: "/projects/conflict-aware-rag-routing",
     group: WORK_AND_CODE,
     order: 6
   },

@@ -252,7 +252,7 @@ export const SkillsPage: React.FC = () => {
                 {skill.relatedSlug && (
                   <div style={{ borderTop: '1px solid var(--line)', paddingTop: '12px', marginTop: '8px' }}>
                     <Link
-                      to={`/work/${skill.relatedSlug}`}
+                      to={`/projects/${skill.relatedSlug}`}
                       style={{
                         color: 'var(--accent)',
                         font: '12px var(--mono)',

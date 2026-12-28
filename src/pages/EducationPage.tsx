@@ -319,14 +319,14 @@ export const EducationPage: React.FC = () => {
                     {t({ en: 'DOWNLOAD MANUSCRIPT (PDF)', vi: 'TẢI BẢN THẢO (PDF)' })} <span>↓</span>
                   </a>
                   <Link
-                    to={`/work/${pub.projectSlug}`}
+                    to={`/projects/${pub.projectSlug}`}
                     className="project-action-btn secondary"
                   >
                     {t({ en: 'VIEW RESEARCH STUDY', vi: 'XEM NGHIÊN CỨU' })} <span>→</span>
                   </Link>
                   {pub.postSlug && (
                     <Link
-                      to={`/posts/${pub.postSlug}`}
+                      to={`/blog/${pub.postSlug}`}
                       className="project-action-btn secondary"
                     >
                       {t({ en: 'TECHNICAL BREAKDOWN', vi: 'PHÂN TÍCH KỸ THUẬT' })} <span>→</span>

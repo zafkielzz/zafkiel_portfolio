@@ -155,7 +155,7 @@ export const LibraryPage: React.FC = () => {
           {savedPosts.map((post) => (
             <Link
               key={post.slug}
-              to={`/posts/${post.slug}`}
+              to={`/blog/${post.slug}`}
               style={{
                 display: 'block',
                 padding: '20px',
@@ -182,7 +182,7 @@ export const LibraryPage: React.FC = () => {
               vi: 'Lưu một bài viết khi đang đọc để tạo kệ sách cá nhân của bạn.'
             })}
           </p>
-          <Link to="/#articles" style={{ color: 'var(--accent)', font: '12px var(--mono)' }}>
+          <Link to="/#blog" style={{ color: 'var(--accent)', font: '12px var(--mono)' }}>
             {t({ en: 'Explore notes →', vi: 'Khám phá bài viết →' })}
           </Link>
         </div>

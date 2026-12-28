@@ -1,5 +1,5 @@
 import React, { useState, useEffect, useRef, useMemo } from 'react';
-import { Link, useNavigate } from 'react-router-dom';
+import { Link, useLocation, useNavigate } from 'react-router-dom';
 import { POSTS, PROJECTS, SITE_METADATA } from '../data/siteData';
 import { HeroMotion } from '../components/HeroMotion';
 import { FlowParticles } from '../components/FlowParticles';
@@ -28,6 +28,7 @@ export const HomePage: React.FC = () => {
   const [selectedTag, setSelectedTag] = useState('all');
   const cafeLightRef = useRef<HTMLDivElement>(null);
   const navigate = useNavigate();
+  const location = useLocation();
   const [isRevealed, setIsRevealed] = useState(false);
   const [showAllPosts, setShowAllPosts] = useState(false);
 
@@ -52,17 +53,20 @@ export const HomePage: React.FC = () => {
     };
   }, []);
 
-  // Handle URL tag parameter (e.g. from PostDetailPage tags)
+  // Open at the blog section for /#blog links and tag links from PostDetailPage
   useEffect(() => {
-    const params = new URLSearchParams(window.location.search);
+    const params = new URLSearchParams(location.search);
     const tagParam = params.get('tag');
     if (tagParam) {
       setSelectedTag(tagParam);
-      setTimeout(() => {
-        document.getElementById('articles')?.scrollIntoView({ behavior: 'smooth' });
-      }, 100);
     }
-  }, []);
+    if (tagParam || location.hash === '#blog') {
+      const timer = setTimeout(() => {
+        document.getElementById('blog')?.scrollIntoView({ behavior: 'smooth' });
+      }, 100);
+      return () => clearTimeout(timer);
+    }
+  }, [location]);
 
   // Load atmosphere from local storage
   useEffect(() => {
@@ -181,7 +185,7 @@ export const HomePage: React.FC = () => {
 
   const handleSurpriseMe = () => {
     const randomIndex = Math.floor(Math.random() * POSTS.length);
-    navigate(`/posts/${POSTS[randomIndex].slug}`);
+    navigate(`/blog/${POSTS[randomIndex].slug}`);
   };
 
   const totalReadingMinutes = POSTS.reduce((acc, p) => acc + p.readingTime, 0);
@@ -232,11 +236,11 @@ export const HomePage: React.FC = () => {
 
         <a
           className={`hero-scroll ${isRevealed ? 'hero-game-revealed' : 'hero-game-hidden'}`}
-          href="#articles"
+          href="#blog"
           onClick={(e) => {
             e.preventDefault();
-            window.history.replaceState(null, '', '/#articles');
-            document.getElementById('articles')?.scrollIntoView({ behavior: 'smooth' });
+            window.history.replaceState(null, '', '/#blog');
+            document.getElementById('blog')?.scrollIntoView({ behavior: 'smooth' });
           }}
         >
           <span>{t({ en: 'SCROLL TO EXPLORE', vi: 'CUỘN ĐỂ KHÁM PHÁ' })}</span>
@@ -303,7 +307,7 @@ export const HomePage: React.FC = () => {
 
           <div className="hero-actions">
             <Link
-              to="/work"
+              to="/projects"
               className="random-note"
               style={{
                 textDecoration: 'none',
@@ -352,7 +356,7 @@ export const HomePage: React.FC = () => {
                 ? 'First-author paper presented at IEEE IS\'26 (The 13th IEEE International Conference on Intelligent Systems) and published in IEEE Xplore. Evaluated across 3,000 multi-hop questions (MuSiQue, HotpotQA, 2Wiki), the hybrid router saves ~35% of API calls while retaining 83.2%–92.2% of Always-LLM F1, and, in an exploratory high-RRF/high-conflict subgroup, gains +14.35 F1 over RRF on HotpotQA.'
                 : 'Bài báo khoa học (tác giả chính) trình bày tại IEEE IS\'26 (The 13th IEEE International Conference on Intelligent Systems) và đã xuất bản trên IEEE Xplore. Đánh giá trên 3,000 câu hỏi multi-hop (MuSiQue, HotpotQA, 2Wiki), bộ định tuyến hybrid tiết kiệm ~35% chi phí gọi API trong khi giữ lại 83.2%–92.2% F1 của Always-LLM, và trong phân tích khám phá ở nhóm con RRF cao nhưng mâu thuẫn cao, tăng +14.35 F1 so với RRF trên HotpotQA.'}
             </p>
-            <Link to="/work/conflict-aware-rag-routing">
+            <Link to="/projects/conflict-aware-rag-routing">
               {lang === 'en' ? 'VIEW FULL IEEE IS\'26 RESEARCH CASE STUDY' : 'XEM CHI TIẾT CÔNG BỐ KHOA HỌC IEEE IS\'26'} <b>→</b>
             </Link>
           </article>
@@ -431,14 +435,14 @@ export const HomePage: React.FC = () => {
           </div>
           <div style={{ display: 'flex', gap: '10px', flexWrap: 'wrap', position: 'relative', zIndex: 1 }}>
             <Link
-              to="/work/finstar-data"
+              to="/projects/finstar-data"
               className="project-action-btn primary"
               style={{ fontSize: '12px', padding: '9px 15px' }}
             >
               {lang === 'en' ? 'CASE STUDY →' : 'XEM CASE STUDY →'}
             </Link>
             <Link
-              to="/work/stock-multitask-transformer"
+              to="/projects/stock-multitask-transformer"
               className="project-action-btn secondary"
               style={{ fontSize: '12px', padding: '9px 15px' }}
             >
@@ -530,14 +534,14 @@ export const HomePage: React.FC = () => {
           </div>
           <div style={{ display: 'flex', gap: '10px', flexWrap: 'wrap', position: 'relative', zIndex: 1 }}>
             <Link
-              to="/work/probabilistic-stock-breakout-vietnam"
+              to="/projects/probabilistic-stock-breakout-vietnam"
               className="project-action-btn primary"
               style={{ fontSize: '12px', padding: '9px 15px' }}
             >
               {lang === 'en' ? 'CASE STUDY →' : 'XEM CASE STUDY →'}
             </Link>
             <Link
-              to="/posts/probabilistic-stock-breakout-vietnam"
+              to="/blog/probabilistic-stock-breakout-vietnam"
               className="project-action-btn secondary"
               style={{ fontSize: '12px', padding: '9px 15px' }}
             >
@@ -560,11 +564,11 @@ export const HomePage: React.FC = () => {
       <section className="home-projects" aria-labelledby="home-projects-title">
         <div className="home-projects-head">
           <h2 id="home-projects-title">{t({ en: 'Selected projects', vi: 'Dự án nổi bật' })}</h2>
-          <Link to="/work">{t({ en: 'ALL PROJECTS →', vi: 'TẤT CẢ DỰ ÁN →' })}</Link>
+          <Link to="/projects">{t({ en: 'ALL PROJECTS →', vi: 'TẤT CẢ DỰ ÁN →' })}</Link>
         </div>
         <div className="home-projects-grid">
           {FEATURED_PROJECTS.map((p) => (
-            <Link key={p.slug} to={`/work/${p.slug}`} className="project-card">
+            <Link key={p.slug} to={`/projects/${p.slug}`} className="project-card">
               <div className="project-image">
                 <img src={p.image} alt="" loading="lazy" decoding="async" />
               </div>
@@ -583,7 +587,7 @@ export const HomePage: React.FC = () => {
       />
 
       {/* ARTICLES SHELF */}
-      <section id="articles" className="articles reading-index">
+      <section id="blog" className="articles reading-index">
         <div className="label">
           <span>{t({ en: 'SELECTED NOTES', vi: 'BÀI VIẾT CHỌN LỌC' })}</span>
           <span>({String(filteredPosts.length).padStart(2, '0')})</span>
@@ -642,7 +646,7 @@ export const HomePage: React.FC = () => {
                   }).toUpperCase();
 
                   return (
-                    <Link key={post.slug} className="post" to={`/posts/${post.slug}`}>
+                    <Link key={post.slug} className="post" to={`/blog/${post.slug}`}>
                       <span>
                         <span>{t(post.title)}</span>
                         <small>{t(post.summary)}</small>
@@ -675,7 +679,7 @@ export const HomePage: React.FC = () => {
         </div>
 
         <div className="collections-list">
-          <Link className="collection-card projects" to="/work">
+          <Link className="collection-card projects" to="/projects">
             <img
               alt={t({ en: 'Projects showcase', vi: 'Giới thiệu dự án' })}
               loading="lazy"

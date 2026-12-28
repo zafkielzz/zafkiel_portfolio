@@ -11,10 +11,10 @@ export const Dock: React.FC<DockProps> = ({ onOpenCommand }) => {
   const location = useLocation();
   const navigate = useNavigate();
   const { lang, setLang, t } = useLang();
-  const [activeHash, setActiveHash] = useState<'index' | 'articles' | null>(null);
+  const [activeHash, setActiveHash] = useState<'index' | 'blog' | null>(null);
 
   const isHome = location.pathname === '/';
-  const isProjects = location.pathname.startsWith('/work');
+  const isProjects = location.pathname.startsWith('/projects');
   const isEducation = location.pathname.startsWith('/education');
   const isSkills = location.pathname.startsWith('/skills');
   const isContact = location.pathname === '/contact';
@@ -27,12 +27,12 @@ export const Dock: React.FC<DockProps> = ({ onOpenCommand }) => {
     }
 
     const handleScroll = () => {
-      const articlesEl = document.getElementById('articles');
+      const articlesEl = document.getElementById('blog');
       if (!articlesEl) return;
       const rect = articlesEl.getBoundingClientRect();
       // If articles top is near or above viewport middle
       if (rect.top <= window.innerHeight * 0.45) {
-        setActiveHash('articles');
+        setActiveHash('blog');
       } else {
         setActiveHash('index');
       }
@@ -44,15 +44,15 @@ export const Dock: React.FC<DockProps> = ({ onOpenCommand }) => {
   }, [isHome]);
 
   // Determine active states
-  const isIndexActive = isHome && (activeHash === 'index' || (!activeHash && location.hash !== '#articles'));
-  const isBlogActive = isHome && (activeHash === 'articles' || location.hash === '#articles');
+  const isIndexActive = isHome && (activeHash === 'index' || (!activeHash && location.hash !== '#blog'));
+  const isBlogActive = (isHome && !isIndexActive) || location.pathname.startsWith('/blog');
 
   const scrollToTop = () => {
     window.scrollTo({ top: 0, behavior: 'smooth' });
   };
 
   const scrollToArticles = () => {
-    const el = document.getElementById('articles');
+    const el = document.getElementById('blog');
     if (el) {
       el.scrollIntoView({ behavior: 'smooth' });
     } else {
@@ -60,20 +60,15 @@ export const Dock: React.FC<DockProps> = ({ onOpenCommand }) => {
     }
   };
 
-  const handleNavClick = (targetPath: string, targetHash?: 'index' | 'articles') => (e: React.MouseEvent) => {
+  const handleNavClick = (targetPath: string, targetHash?: 'index' | 'blog') => (e: React.MouseEvent) => {
     e.preventDefault();
 
-    // Clicking BLOG (#articles)
-    if (targetHash === 'articles') {
+    // Clicking BLOG (#blog)
+    if (targetHash === 'blog') {
       if (!isHome) {
-        navigate('/#articles');
-        setTimeout(() => {
-          scrollToArticles();
-        }, 60);
+        navigate('/#blog'); // HomePage scrolls to the section
       } else {
-        if (location.hash !== '#articles') {
-          window.history.replaceState(null, '', '/#articles');
-        }
+        window.history.replaceState(null, '', '/#blog');
         scrollToArticles();
       }
       return;
@@ -82,9 +77,7 @@ export const Dock: React.FC<DockProps> = ({ onOpenCommand }) => {
     // Clicking INDEX or 〽
     if (targetPath === '/' || targetHash === 'index') {
       if (isHome) {
-        if (location.hash) {
-          window.history.replaceState(null, '', '/');
-        }
+        window.history.replaceState(null, '', '/');
         scrollToTop();
       } else {
         // Reset scroll position instantly before route change
@@ -125,15 +118,15 @@ export const Dock: React.FC<DockProps> = ({ onOpenCommand }) => {
       </a>
       <a
         className={isBlogActive ? 'active' : ''}
-        href="/#articles"
-        onClick={handleNavClick('/', 'articles')}
+        href="/#blog"
+        onClick={handleNavClick('/', 'blog')}
       >
         {t({ en: 'BLOG', vi: 'BÀI VIẾT' })}
       </a>
       <a
         className={isProjects ? 'active' : ''}
-        href="/work"
-        onClick={handleNavClick('/work')}
+        href="/projects"
+        onClick={handleNavClick('/projects')}
       >
         {t({ en: 'PROJECTS', vi: 'DỰ ÁN' })}
       </a>

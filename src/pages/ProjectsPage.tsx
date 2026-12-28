@@ -61,7 +61,7 @@ export const ProjectsPage: React.FC = () => {
                   } as React.CSSProperties
                 }
                 aria-label={t({ en: `Read ${name} case study`, vi: `Đọc case study ${name}` })}
-                to={`/work/${proj.slug}`}
+                to={`/projects/${proj.slug}`}
               >
                 {proj.image ? (
                   <img
@@ -90,7 +90,7 @@ export const ProjectsPage: React.FC = () => {
                   <h2>{name}</h2>
                   <p>{t(proj.description)}</p>
                   <div className="project-actions">
-                    <Link className="project-action-btn primary" to={`/work/${proj.slug}`}>
+                    <Link className="project-action-btn primary" to={`/projects/${proj.slug}`}>
                       {t({ en: 'VIEW CASE STUDY', vi: 'XEM CASE STUDY' })} <span>→</span>
                     </Link>
                     {proj.githubUrl && (

@@ -82,8 +82,8 @@ export const FooterPanel: React.FC = () => {
           <div>
             <span>
               <Link to="/">{t({ en: 'Home', vi: 'Trang chủ' })}</Link>
-              <Link to="/#articles">{t({ en: 'Notes', vi: 'Bài viết' })}</Link>
-              <Link to="/work">{t({ en: 'Projects', vi: 'Dự án' })}</Link>
+              <Link to="/#blog">{t({ en: 'Notes', vi: 'Bài viết' })}</Link>
+              <Link to="/projects">{t({ en: 'Projects', vi: 'Dự án' })}</Link>
               <Link to="/education">{t({ en: 'Education & Certs', vi: 'Học vấn & Chứng chỉ' })}</Link>
               <Link to="/skills">{t({ en: 'Technical Skills', vi: 'Kỹ năng' })}</Link>
               <Link to="/contact">{t({ en: 'Contact', vi: 'Liên hệ' })}</Link>
@@ -98,13 +98,13 @@ export const FooterPanel: React.FC = () => {
               <a href="/cv.pdf" target="_blank" download="Dang_Phuong_Nam_CV.pdf">
                 {t({ en: 'Download CV ↗', vi: 'Tải CV ↗' })}
               </a>
-              <Link to="/work/conflict-aware-rag-routing">
+              <Link to="/projects/conflict-aware-rag-routing">
                 {t({ en: "IEEE IS'26 Paper ↗", vi: "Bài báo IEEE IS'26 ↗" })}
               </Link>
-              <Link to="/work/finstar-data">
+              <Link to="/projects/finstar-data">
                 {t({ en: 'COMNETSAT 2026 Paper ↗', vi: 'Bài báo COMNETSAT 2026 ↗' })}
               </Link>
-              <Link to="/work/probabilistic-stock-breakout-vietnam">
+              <Link to="/projects/probabilistic-stock-breakout-vietnam">
                 {t({ en: 'ICITDA 2026 Paper ↗', vi: 'Bài báo ICITDA 2026 ↗' })}
               </Link>
               <Link to="/contact">

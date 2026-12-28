@@ -25,8 +25,8 @@ const PAGE: Localized = { en: 'Page', vi: 'Trang' };
 
 const STATIC_ROUTES: StaticRoute[] = [
   { name: { en: 'Index', vi: 'Trang chủ' }, type: PAGE, href: '/' },
-  { name: { en: 'Selected Notes', vi: 'Bài viết chọn lọc' }, type: { en: 'Section', vi: 'Mục' }, href: '/#articles' },
-  { name: { en: 'Projects', vi: 'Dự án' }, type: PAGE, href: '/work' },
+  { name: { en: 'Selected Notes', vi: 'Bài viết chọn lọc' }, type: { en: 'Section', vi: 'Mục' }, href: '/#blog' },
+  { name: { en: 'Projects', vi: 'Dự án' }, type: PAGE, href: '/projects' },
   { name: { en: 'Education & Certifications', vi: 'Học vấn & Chứng chỉ' }, type: PAGE, href: '/education' },
   { name: { en: 'Technical Skills & Stack', vi: 'Kỹ năng & Công nghệ' }, type: PAGE, href: '/skills' },
   { name: { en: 'Library', vi: 'Thư viện' }, type: PAGE, href: '/library' },
@@ -57,14 +57,14 @@ export const CommandPalette: React.FC<CommandPaletteProps> = ({ isOpen, onClose 
     const projects = PROJECTS.filter((p) => !q || matches(q, p.name, p.description, p.type)).map((p) => ({
       name: t(p.name),
       type: t(p.type),
-      href: `/work/${p.slug}`,
+      href: `/projects/${p.slug}`,
       icon: '✦'
     }));
 
     const posts = POSTS.filter((p) => !q || matches(q, p.title, p.summary, ...p.tags)).map((p) => ({
       name: t(p.title),
       type: p.tags.join(' · '),
-      href: `/posts/${p.slug}`,
+      href: `/blog/${p.slug}`,
       icon: '#'
     }));
 

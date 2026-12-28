@@ -63,7 +63,7 @@ export const PostDetailPage: React.FC = () => {
   }, []);
 
   if (!post) {
-    return <Navigate to="/#articles" replace />;
+    return <Navigate to="/#blog" replace />;
   }
 
   const prevPost = postIndex > 0 ? POSTS[postIndex - 1] : POSTS[POSTS.length - 1];
@@ -379,7 +379,7 @@ export const PostDetailPage: React.FC = () => {
 
   return (
     <main className="article">
-      <Link className="back" to="/#articles">
+      <Link className="back" to="/#blog">
         {t({ en: '← SELECTED NOTES', vi: '← BÀI VIẾT CHỌN LỌC' })}
       </Link>
       <p className="eyebrow">
@@ -409,7 +409,7 @@ export const PostDetailPage: React.FC = () => {
 
       <div className="tags">
         {post.tags.map((tag) => (
-          <Link key={tag} to={`/?tag=${encodeURIComponent(tag)}#articles`}>
+          <Link key={tag} to={`/?tag=${encodeURIComponent(tag)}#blog`}>
             #{tag}
           </Link>
         ))}
@@ -457,7 +457,7 @@ export const PostDetailPage: React.FC = () => {
         </button>
         {matchingProject && (
           <Link
-            to={`/work/${matchingProject.slug}`}
+            to={`/projects/${matchingProject.slug}`}
             style={{
               display: 'inline-flex',
               alignItems: 'center',
@@ -556,7 +556,7 @@ export const PostDetailPage: React.FC = () => {
           </div>
           <div style={{ display: 'flex', gap: '10px', flexWrap: 'wrap' }}>
             <Link
-              to={`/work/${matchingProject.slug}`}
+              to={`/projects/${matchingProject.slug}`}
               style={{
                 display: 'inline-flex',
                 alignItems: 'center',
@@ -659,11 +659,11 @@ export const PostDetailPage: React.FC = () => {
 
       {/* NAV */}
       <nav className="article-nav" style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '20px', margin: '40px 0' }}>
-        <Link to={`/posts/${prevPost.slug}`} style={{ textDecoration: 'none', padding: '16px', border: '1px solid var(--line)', borderRadius: '6px' }}>
+        <Link to={`/blog/${prevPost.slug}`} style={{ textDecoration: 'none', padding: '16px', border: '1px solid var(--line)', borderRadius: '6px' }}>
           <span style={{ font: '12px var(--mono)', color: 'var(--muted)', display: 'block' }}>{t({ en: '← PREVIOUS', vi: '← BÀI TRƯỚC' })}</span>
           <b style={{ font: '400 18px var(--serif)', color: 'var(--text)' }}>{t(prevPost.title)}</b>
         </Link>
-        <Link to={`/posts/${nextPost.slug}`} style={{ textDecoration: 'none', padding: '16px', border: '1px solid var(--line)', borderRadius: '6px', textAlign: 'right' }}>
+        <Link to={`/blog/${nextPost.slug}`} style={{ textDecoration: 'none', padding: '16px', border: '1px solid var(--line)', borderRadius: '6px', textAlign: 'right' }}>
           <span style={{ font: '12px var(--mono)', color: 'var(--muted)', display: 'block' }}>{t({ en: 'NEXT NOTE →', vi: 'BÀI TIẾP THEO →' })}</span>
           <b style={{ font: '400 18px var(--serif)', color: 'var(--text)' }}>{t(nextPost.title)}</b>
         </Link>
