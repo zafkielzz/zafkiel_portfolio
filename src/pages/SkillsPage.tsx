@@ -222,7 +222,7 @@ export const SkillsPage: React.FC = () => {
                     </span>
                   </div>
 
-                  <h3 style={{ font: '500 20px Georgia, serif', margin: '0 0 10px', color: 'var(--text)', lineHeight: '1.25' }}>
+                  <h3 style={{ font: '500 20px var(--serif)', margin: '0 0 10px', color: 'var(--text)', lineHeight: '1.25' }}>
                     {t(skill.name)}
                   </h3>
 

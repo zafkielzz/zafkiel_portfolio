@@ -157,7 +157,7 @@ export const ContactPage: React.FC = () => {
             <b style={{ color: 'var(--accent)', font: '14px var(--mono)', display: 'block', marginBottom: '8px' }}>
               {t({ en: 'ONE STEP LEFT: PRESS SEND', vi: 'CÒN MỘT BƯỚC: BẤM GỬI' })}
             </b>
-            <p style={{ color: 'var(--text)', margin: 0, font: '15px Georgia, serif' }}>
+            <p style={{ color: 'var(--text)', margin: 0, font: '15px var(--serif)' }}>
               {t({
                 en: `Your email app should open with the message ready to send. If it does not, please write to ${directContacts[0].detail.en}.`,
                 vi: `Ứng dụng email của bạn sẽ mở với nội dung điền sẵn. Nếu không thấy, vui lòng viết tới ${directContacts[0].detail.vi}.`

@@ -547,7 +547,7 @@ export const PostDetailPage: React.FC = () => {
             <span style={{ font: '12px var(--mono)', color: 'var(--accent)', letterSpacing: '0.08em', display: 'block', marginBottom: '6px' }}>
               {t({ en: 'PROJECT CASE STUDY & REPRODUCIBILITY', vi: 'CASE STUDY DỰ ÁN & KHẢ NĂNG TÁI LẬP' })}
             </span>
-            <p style={{ margin: 0, fontSize: '15px', color: '#e8ded0', fontFamily: 'Georgia, serif' }}>
+            <p style={{ margin: 0, fontSize: '15px', color: '#e8ded0', fontFamily: 'var(--serif)' }}>
               {t({
                 en: 'Detailed architectural decisions, milestone logs, and verification artifacts.',
                 vi: 'Chi tiết các quyết định kiến trúc, nhật ký cột mốc và tài liệu kiểm chứng.'
@@ -661,11 +661,11 @@ export const PostDetailPage: React.FC = () => {
       <nav className="article-nav" style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '20px', margin: '40px 0' }}>
         <Link to={`/posts/${prevPost.slug}`} style={{ textDecoration: 'none', padding: '16px', border: '1px solid var(--line)', borderRadius: '6px' }}>
           <span style={{ font: '12px var(--mono)', color: 'var(--muted)', display: 'block' }}>{t({ en: '← PREVIOUS', vi: '← BÀI TRƯỚC' })}</span>
-          <b style={{ font: '400 18px Georgia, serif', color: 'var(--text)' }}>{t(prevPost.title)}</b>
+          <b style={{ font: '400 18px var(--serif)', color: 'var(--text)' }}>{t(prevPost.title)}</b>
         </Link>
         <Link to={`/posts/${nextPost.slug}`} style={{ textDecoration: 'none', padding: '16px', border: '1px solid var(--line)', borderRadius: '6px', textAlign: 'right' }}>
           <span style={{ font: '12px var(--mono)', color: 'var(--muted)', display: 'block' }}>{t({ en: 'NEXT NOTE →', vi: 'BÀI TIẾP THEO →' })}</span>
-          <b style={{ font: '400 18px Georgia, serif', color: 'var(--text)' }}>{t(nextPost.title)}</b>
+          <b style={{ font: '400 18px var(--serif)', color: 'var(--text)' }}>{t(nextPost.title)}</b>
         </Link>
       </nav>
     </main>

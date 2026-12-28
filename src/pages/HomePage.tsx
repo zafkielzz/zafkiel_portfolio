@@ -416,7 +416,7 @@ export const HomePage: React.FC = () => {
             <h3
               style={{
                 margin: '0 0 10px',
-                font: '400 clamp(19px, 2.2vw, 25px) Georgia, serif',
+                font: '400 clamp(19px, 2.2vw, 25px) var(--serif)',
                 color: '#eff6ff',
                 lineHeight: 1.25
               }}
@@ -515,7 +515,7 @@ export const HomePage: React.FC = () => {
             <h3
               style={{
                 margin: '0 0 10px',
-                font: '400 clamp(19px, 2.2vw, 25px) Georgia, serif',
+                font: '400 clamp(19px, 2.2vw, 25px) var(--serif)',
                 color: '#f0fdf4',
                 lineHeight: 1.25
               }}

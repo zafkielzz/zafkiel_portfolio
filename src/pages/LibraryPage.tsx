@@ -166,7 +166,7 @@ export const LibraryPage: React.FC = () => {
                 transition: 'border-color 0.2s'
               }}
             >
-              <h3 style={{ margin: '0 0 8px', font: '400 22px Georgia, serif' }}>{t(post.title)}</h3>
+              <h3 style={{ margin: '0 0 8px', font: '400 22px var(--serif)' }}>{t(post.title)}</h3>
               <p style={{ margin: 0, color: 'var(--muted)', fontSize: '14px' }}>{t(post.summary)}</p>
             </Link>
           ))}

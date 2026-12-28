@@ -46,7 +46,7 @@ export const EducationPage: React.FC = () => {
           {t(s.date)} · {t(s.location)}
         </span>
       </div>
-      <h3 style={{ font: '400 clamp(20px, 2.6vw, 26px) Georgia, serif', margin: '0 0 8px', color: '#fff4e5', lineHeight: '1.25' }}>
+      <h3 style={{ font: '400 clamp(20px, 2.6vw, 26px) var(--serif)', margin: '0 0 8px', color: '#fff4e5', lineHeight: '1.25' }}>
         {s.name}
       </h3>
       <div style={{ color: 'var(--muted)', font: '12px var(--mono)', marginBottom: '14px' }}>
@@ -125,7 +125,7 @@ export const EducationPage: React.FC = () => {
               <span style={{ color: 'var(--accent)', font: '600 12px var(--mono)', letterSpacing: '0.08em', textTransform: 'uppercase' }}>
                 {t(EDUCATION_DATA.institution)} · {t(EDUCATION_DATA.location)}
               </span>
-              <h2 style={{ margin: '10px 0 6px', font: '400 clamp(26px, 3.5vw, 36px) Georgia, serif', color: 'var(--text)' }}>
+              <h2 style={{ margin: '10px 0 6px', font: '400 clamp(26px, 3.5vw, 36px) var(--serif)', color: 'var(--text)' }}>
                 {t(EDUCATION_DATA.major)}
               </h2>
               <p style={{ margin: 0, color: 'var(--muted)', font: '500 14px var(--mono)' }}>
@@ -275,7 +275,7 @@ export const EducationPage: React.FC = () => {
                   </span>
                 </div>
 
-                <h2 style={{ font: '400 clamp(24px, 3vw, 32px) Georgia, serif', margin: '0 0 16px', color: '#fff4e5', lineHeight: '1.2' }}>
+                <h2 style={{ font: '400 clamp(24px, 3vw, 32px) var(--serif)', margin: '0 0 16px', color: '#fff4e5', lineHeight: '1.2' }}>
                   {pub.title}
                 </h2>
 
@@ -440,7 +440,7 @@ export const EducationPage: React.FC = () => {
             >
               <div>
                 {/* 1. Title */}
-                <h3 style={{ font: '400 22px Georgia, serif', margin: '0 0 10px', color: 'var(--text)', lineHeight: '1.25' }}>
+                <h3 style={{ font: '400 22px var(--serif)', margin: '0 0 10px', color: 'var(--text)', lineHeight: '1.25' }}>
                   {cert.title}
                 </h3>
 
@@ -571,7 +571,7 @@ export const EducationPage: React.FC = () => {
             >
               <div>
                 {/* 1. Title */}
-                <h3 style={{ font: '400 22px Georgia, serif', margin: '0 0 10px', color: 'var(--text)', lineHeight: '1.25' }}>
+                <h3 style={{ font: '400 22px var(--serif)', margin: '0 0 10px', color: 'var(--text)', lineHeight: '1.25' }}>
                   {t(badge.title)}
                 </h3>
 
