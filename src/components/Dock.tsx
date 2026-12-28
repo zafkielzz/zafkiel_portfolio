@@ -181,7 +181,7 @@ export const Dock: React.FC<DockProps> = ({ onOpenCommand }) => {
         href="/contact"
         onClick={handleNavClick('/contact')}
       >
-        {t({ en: 'CONTACT ↗', vi: 'LIÊN HỆ ↗' })}
+        {t({ en: 'CONTACT', vi: 'LIÊN HỆ' })}<i> ↗</i>
       </a>
 
       <button

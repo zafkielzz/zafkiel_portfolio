@@ -61,21 +61,21 @@ export const LibraryPage: React.FC = () => {
 
       <section className="library-insights" style={{ display: 'grid', gridTemplateColumns: 'repeat(3, 1fr)', gap: '16px', margin: '40px 0' }}>
         <div style={{ padding: '20px', border: '1px solid var(--line)', borderRadius: '8px' }}>
-          <span style={{ font: '11px var(--mono)', color: 'var(--muted)', display: 'block' }}>{t({ en: 'ON YOUR SHELF', vi: 'TRÊN KỆ CỦA BẠN' })}</span>
+          <span style={{ font: '12px var(--mono)', color: 'var(--muted)', display: 'block' }}>{t({ en: 'ON YOUR SHELF', vi: 'TRÊN KỆ CỦA BẠN' })}</span>
           <b style={{ fontSize: '32px', display: 'block', margin: '6px 0' }}>
             {String(savedPosts.length).padStart(2, '0')}
           </b>
-          <small style={{ font: '11px var(--mono)', color: '#888' }}>{t({ en: 'SAVED NOTES', vi: 'BÀI ĐÃ LƯU' })}</small>
+          <small style={{ font: '12px var(--mono)', color: '#888' }}>{t({ en: 'SAVED NOTES', vi: 'BÀI ĐÃ LƯU' })}</small>
         </div>
 
         <div style={{ padding: '20px', border: '1px solid var(--line)', borderRadius: '8px' }}>
-          <span style={{ font: '11px var(--mono)', color: 'var(--muted)', display: 'block' }}>{t({ en: 'COMPLETED', vi: 'ĐÃ HOÀN THÀNH' })}</span>
+          <span style={{ font: '12px var(--mono)', color: 'var(--muted)', display: 'block' }}>{t({ en: 'COMPLETED', vi: 'ĐÃ HOÀN THÀNH' })}</span>
           <b style={{ fontSize: '32px', display: 'block', margin: '6px 0' }}>00</b>
-          <small style={{ font: '11px var(--mono)', color: '#888' }}>{t({ en: 'READ THROUGH', vi: 'ĐÃ ĐỌC XONG' })}</small>
+          <small style={{ font: '12px var(--mono)', color: '#888' }}>{t({ en: 'READ THROUGH', vi: 'ĐÃ ĐỌC XONG' })}</small>
         </div>
 
         <div className="library-progress" style={{ padding: '20px', border: '1px solid var(--line)', borderRadius: '8px' }}>
-          <span style={{ font: '11px var(--mono)', color: 'var(--muted)', display: 'block' }}>{t({ en: 'READING PACE', vi: 'TIẾN ĐỘ ĐỌC' })}</span>
+          <span style={{ font: '12px var(--mono)', color: 'var(--muted)', display: 'block' }}>{t({ en: 'READING PACE', vi: 'TIẾN ĐỘ ĐỌC' })}</span>
           <b style={{ fontSize: '32px', display: 'block', margin: '6px 0' }}>0%</b>
           <i style={{ display: 'block', height: '3px', background: 'var(--line)', marginTop: '8px', borderRadius: '2px', overflow: 'hidden' }}>
             <em style={{ display: 'block', height: '100%', width: '0%', background: 'var(--accent)' }} />
@@ -94,7 +94,7 @@ export const LibraryPage: React.FC = () => {
             background: activeTab === 'toread' ? 'var(--line)' : 'transparent',
             color: 'var(--text)',
             borderRadius: '4px',
-            font: '11px var(--mono)',
+            font: '12px var(--mono)',
             cursor: 'pointer'
           }}
         >
@@ -110,7 +110,7 @@ export const LibraryPage: React.FC = () => {
             background: activeTab === 'finished' ? 'var(--line)' : 'transparent',
             color: 'var(--text)',
             borderRadius: '4px',
-            font: '11px var(--mono)',
+            font: '12px var(--mono)',
             cursor: 'pointer'
           }}
         >
@@ -128,7 +128,7 @@ export const LibraryPage: React.FC = () => {
             background: 'transparent',
             color: 'var(--muted)',
             borderRadius: '4px',
-            font: '11px var(--mono)',
+            font: '12px var(--mono)',
             cursor: savedPosts.length ? 'pointer' : 'not-allowed'
           }}
         >
@@ -141,7 +141,7 @@ export const LibraryPage: React.FC = () => {
             background: 'transparent',
             color: 'var(--text)',
             borderRadius: '4px',
-            font: '11px var(--mono)',
+            font: '12px var(--mono)',
             cursor: 'pointer'
           }}
         >

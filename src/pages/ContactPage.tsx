@@ -165,7 +165,7 @@ export const ContactPage: React.FC = () => {
         ) : (
           <form onSubmit={handleSubmit} style={{ display: 'grid', gap: '16px' }}>
             <div>
-              <label style={{ display: 'block', color: 'var(--muted)', font: '11px var(--mono)', marginBottom: '6px' }}>
+              <label style={{ display: 'block', color: 'var(--muted)', font: '12px var(--mono)', marginBottom: '6px' }}>
                 {t({ en: 'YOUR NAME', vi: 'TÊN CỦA BẠN' })}
               </label>
               <input
@@ -187,7 +187,7 @@ export const ContactPage: React.FC = () => {
             </div>
 
             <div>
-              <label style={{ display: 'block', color: 'var(--muted)', font: '11px var(--mono)', marginBottom: '6px' }}>
+              <label style={{ display: 'block', color: 'var(--muted)', font: '12px var(--mono)', marginBottom: '6px' }}>
                 {t({ en: 'YOUR EMAIL', vi: 'EMAIL CỦA BẠN' })}
               </label>
               <input
@@ -210,7 +210,7 @@ export const ContactPage: React.FC = () => {
             </div>
 
             <div>
-              <label style={{ display: 'block', color: 'var(--muted)', font: '11px var(--mono)', marginBottom: '6px' }}>
+              <label style={{ display: 'block', color: 'var(--muted)', font: '12px var(--mono)', marginBottom: '6px' }}>
                 {t({ en: 'MESSAGE', vi: 'NỘI DUNG' })}
               </label>
               <textarea

@@ -40,27 +40,15 @@ export const BootSequence: React.FC = () => {
       return t({ en: 'AI STUDIO ONLINE · READY', vi: 'AI STUDIO ĐÃ SẴN SÀNG' });
     };
 
-    // Smooth incremental progression for authentic game boot pacing (~1.2s)
     const startTime = Date.now();
-    const minDuration = 1200;
+    const minDuration = 500;
 
     const fontPromise = document.fonts ? document.fonts.ready : Promise.resolve();
-    const imagePromises = PRELOAD_IMAGES.map((src) =>
-      new Promise<void>((resolve) => {
-        const img = new Image();
-        img.onload = () => {
-          if (img.decode) {
-            img.decode().catch(() => {}).finally(() => resolve());
-          } else {
-            resolve();
-          }
-        };
-        img.onerror = () => resolve();
-        img.src = src;
-      })
-    );
+    const mood = localStorage.getItem('cafe-mood') || 'morning';
+    const firstImage = new Image();
+    firstImage.src = `/images/hero-home-${mood}.webp`;
 
-    const assetsLoadedPromise = Promise.all([fontPromise, ...imagePromises]);
+    const assetsLoadedPromise = Promise.all([fontPromise, firstImage.decode().catch(() => {})]);
 
     const progressInterval = setInterval(() => {
       if (!active) return;
@@ -74,6 +62,7 @@ export const BootSequence: React.FC = () => {
     }, 28);
 
     assetsLoadedPromise.then(() => {
+      PRELOAD_IMAGES.forEach((src) => { new Image().src = src; });
       const elapsed = Date.now() - startTime;
       const remainingTime = Math.max(0, minDuration - elapsed);
 
@@ -95,7 +84,7 @@ export const BootSequence: React.FC = () => {
               setVisible(false);
             }
           }, 600);
-        }, 220);
+        }, 80);
       }, remainingTime);
     });
 
@@ -109,7 +98,7 @@ export const BootSequence: React.FC = () => {
         window.sessionStorage.setItem('zafkiel-portfolio-booted', 'true');
         setTimeout(() => setVisible(false), 600);
       }
-    }, 4500);
+    }, 1500);
 
     return () => {
       active = false;

@@ -269,7 +269,7 @@ export const PostDetailPage: React.FC = () => {
               borderRadius: '0 8px 8px 0'
             }}
           >
-            <b style={{ font: '11px var(--mono)', color: 'var(--accent)', display: 'block', marginBottom: '8px' }}>
+            <b style={{ font: '12px var(--mono)', color: 'var(--accent)', display: 'block', marginBottom: '8px' }}>
               {title}
             </b>
             <p style={{ margin: 0, fontSize: '16px', lineHeight: '1.6' }}>{renderInline(innerText)}</p>
@@ -320,7 +320,7 @@ export const PostDetailPage: React.FC = () => {
               style={{ width: '100%', borderRadius: '8px', maxHeight: '440px', objectFit: 'cover' }}
             />
             {captionMatch && (
-              <figcaption style={{ marginTop: '10px', font: '11px var(--mono)', color: 'var(--muted)', textAlign: 'center' }}>
+              <figcaption style={{ marginTop: '10px', font: '12px var(--mono)', color: 'var(--muted)', textAlign: 'center' }}>
                 {captionMatch[1]}
               </figcaption>
             )}
@@ -467,7 +467,7 @@ export const PostDetailPage: React.FC = () => {
               border: '1px solid rgba(230, 155, 75, 0.45)',
               background: 'rgba(230, 155, 75, 0.1)',
               color: 'var(--accent)',
-              font: '11px var(--mono)',
+              font: '12px var(--mono)',
               textDecoration: 'none',
               letterSpacing: '0.04em'
             }}
@@ -494,7 +494,7 @@ export const PostDetailPage: React.FC = () => {
               border: '1px solid rgba(230, 155, 75, 0.45)',
               background: 'rgba(230, 155, 75, 0.1)',
               color: 'var(--accent)',
-              font: '11px var(--mono)',
+              font: '12px var(--mono)',
               textDecoration: 'none',
               letterSpacing: '0.04em'
             }}
@@ -516,7 +516,7 @@ export const PostDetailPage: React.FC = () => {
               border: '1px solid var(--line)',
               background: 'transparent',
               color: 'var(--muted)',
-              font: '11px var(--mono)',
+              font: '12px var(--mono)',
               textDecoration: 'none',
               letterSpacing: '0.04em'
             }}
@@ -544,7 +544,7 @@ export const PostDetailPage: React.FC = () => {
           }}
         >
           <div>
-            <span style={{ font: '11px var(--mono)', color: 'var(--accent)', letterSpacing: '0.08em', display: 'block', marginBottom: '6px' }}>
+            <span style={{ font: '12px var(--mono)', color: 'var(--accent)', letterSpacing: '0.08em', display: 'block', marginBottom: '6px' }}>
               {t({ en: 'PROJECT CASE STUDY & REPRODUCIBILITY', vi: 'CASE STUDY DỰ ÁN & KHẢ NĂNG TÁI LẬP' })}
             </span>
             <p style={{ margin: 0, fontSize: '15px', color: '#e8ded0', fontFamily: 'Georgia, serif' }}>
@@ -566,7 +566,7 @@ export const PostDetailPage: React.FC = () => {
                 background: 'rgba(230, 155, 75, 0.2)',
                 border: '1px solid var(--accent)',
                 color: 'var(--text)',
-                font: '11px var(--mono)',
+                font: '12px var(--mono)',
                 textDecoration: 'none'
               }}
             >
@@ -586,7 +586,7 @@ export const PostDetailPage: React.FC = () => {
                   border: '1px solid var(--line)',
                   background: 'transparent',
                   color: 'var(--muted)',
-                  font: '11px var(--mono)',
+                  font: '12px var(--mono)',
                   textDecoration: 'none'
                 }}
               >
@@ -609,7 +609,7 @@ export const PostDetailPage: React.FC = () => {
           marginTop: '60px'
         }}
       >
-        <span style={{ font: '11px var(--mono)', color: 'var(--muted)' }}>{t({ en: 'SIGNAL RESPONSE:', vi: 'PHẢN HỒI:' })}</span>
+        <span style={{ font: '12px var(--mono)', color: 'var(--muted)' }}>{t({ en: 'SIGNAL RESPONSE:', vi: 'PHẢN HỒI:' })}</span>
         <button
           type="button"
           onClick={() => handleReaction('warm')}
@@ -620,7 +620,7 @@ export const PostDetailPage: React.FC = () => {
             color: 'var(--text)',
             padding: '6px 12px',
             cursor: 'pointer',
-            font: '11px var(--mono)'
+            font: '12px var(--mono)'
           }}
         >
           ☕ {t({ en: 'Warm', vi: 'Ấm áp' })} ({reactions.warm})
@@ -635,7 +635,7 @@ export const PostDetailPage: React.FC = () => {
             color: 'var(--text)',
             padding: '6px 12px',
             cursor: 'pointer',
-            font: '11px var(--mono)'
+            font: '12px var(--mono)'
           }}
         >
           ✦ {t({ en: 'Thoughtful', vi: 'Sâu sắc' })} ({reactions.thoughtful})
@@ -650,7 +650,7 @@ export const PostDetailPage: React.FC = () => {
             color: 'var(--text)',
             padding: '6px 12px',
             cursor: 'pointer',
-            font: '11px var(--mono)'
+            font: '12px var(--mono)'
           }}
         >
           💡 {t({ en: 'Inspired', vi: 'Truyền cảm hứng' })} ({reactions.inspired})
@@ -660,11 +660,11 @@ export const PostDetailPage: React.FC = () => {
       {/* NAV */}
       <nav className="article-nav" style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '20px', margin: '40px 0' }}>
         <Link to={`/posts/${prevPost.slug}`} style={{ textDecoration: 'none', padding: '16px', border: '1px solid var(--line)', borderRadius: '6px' }}>
-          <span style={{ font: '11px var(--mono)', color: 'var(--muted)', display: 'block' }}>{t({ en: '← PREVIOUS', vi: '← BÀI TRƯỚC' })}</span>
+          <span style={{ font: '12px var(--mono)', color: 'var(--muted)', display: 'block' }}>{t({ en: '← PREVIOUS', vi: '← BÀI TRƯỚC' })}</span>
           <b style={{ font: '400 18px Georgia, serif', color: 'var(--text)' }}>{t(prevPost.title)}</b>
         </Link>
         <Link to={`/posts/${nextPost.slug}`} style={{ textDecoration: 'none', padding: '16px', border: '1px solid var(--line)', borderRadius: '6px', textAlign: 'right' }}>
-          <span style={{ font: '11px var(--mono)', color: 'var(--muted)', display: 'block' }}>{t({ en: 'NEXT NOTE →', vi: 'BÀI TIẾP THEO →' })}</span>
+          <span style={{ font: '12px var(--mono)', color: 'var(--muted)', display: 'block' }}>{t({ en: 'NEXT NOTE →', vi: 'BÀI TIẾP THEO →' })}</span>
           <b style={{ font: '400 18px Georgia, serif', color: 'var(--text)' }}>{t(nextPost.title)}</b>
         </Link>
       </nav>

@@ -1,7 +1,7 @@
 import React, { useState, useEffect, useRef, useMemo } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
+import { Pause, Play } from 'lucide-react';
 import { POSTS, PROJECTS, SITE_METADATA } from '../data/siteData';
-import { ScrambleText } from '../components/ScrambleText';
 import { GitHubPulse } from '../components/GitHubPulse';
 import { useLang, Language, Localized } from '../i18n';
 
@@ -17,6 +17,8 @@ const FEATURED_PROJECTS = ['lumi', 'stock-multitask-transformer', 'vietsign-edge
   PROJECTS.filter((p) => p.slug === slug)
 );
 
+const LATEST_POSTS = 5;
+
 export const HomePage: React.FC = () => {
   const [atmosphere, setAtmosphere] = useState<Atmosphere>('morning');
   const { lang, t } = useLang();
@@ -25,6 +27,10 @@ export const HomePage: React.FC = () => {
   const cafeLightRef = useRef<HTMLDivElement>(null);
   const navigate = useNavigate();
   const [isRevealed, setIsRevealed] = useState(false);
+  const [showAllPosts, setShowAllPosts] = useState(false);
+  const [isPaused, setIsPaused] = useState(false);
+  const videoRef = useRef<HTMLVideoElement>(null);
+  const hasVideo = window.matchMedia('(min-width: 651px) and (prefers-reduced-motion: no-preference)').matches;
 
   // Controlled game-style entrance reveal
   useEffect(() => {
@@ -159,15 +165,18 @@ export const HomePage: React.FC = () => {
     });
   }, [searchQuery, selectedTag, t]);
 
+  // A search or a tag shows every match, the plain page only the latest notes
+  const isShortened = !showAllPosts && !searchQuery && selectedTag === 'all' && filteredPosts.length > LATEST_POSTS;
+
   // Group by year
   const postsByYear = useMemo(() => {
-    return filteredPosts.reduce((acc, post) => {
+    return (isShortened ? filteredPosts.slice(0, LATEST_POSTS) : filteredPosts).reduce((acc, post) => {
       const year = new Date(post.date).getFullYear().toString();
       if (!acc[year]) acc[year] = [];
       acc[year].push(post);
       return acc;
     }, {} as Record<string, typeof POSTS>);
-  }, [filteredPosts]);
+  }, [filteredPosts, isShortened]);
 
   const featuredPost = POSTS[0];
 
@@ -196,6 +205,20 @@ export const HomePage: React.FC = () => {
           }}
           src={`/images/hero-home-${atmosphere}.webp`}
         />
+        {/* The same scene as a seamless loop; its first frame is the picture above */}
+        {hasVideo && isRevealed && (
+          <video
+            key={atmosphere}
+            ref={videoRef}
+            className="hero-photo-image hero-video"
+            src={`/images/hero-home-${atmosphere}.mp4`}
+            autoPlay={!isPaused}
+            muted
+            loop
+            playsInline
+            aria-hidden="true"
+          />
+        )}
 
         <div
           ref={cafeLightRef}
@@ -205,6 +228,20 @@ export const HomePage: React.FC = () => {
 
         <div className={`cafe-moods ${isRevealed ? 'hero-game-revealed' : 'hero-game-hidden'}`} aria-label={t({ en: 'Atmosphere', vi: 'Không khí' })}>
           <span>{t({ en: 'ATMOSPHERE', vi: 'KHÔNG KHÍ' })}</span>
+          {hasVideo && (
+            <button
+              type="button"
+              className="hero-pause"
+              onClick={() => {
+                if (isPaused) videoRef.current?.play();
+                else videoRef.current?.pause();
+                setIsPaused(!isPaused);
+              }}
+              aria-label={isPaused ? t({ en: 'Play the scene', vi: 'Phát cảnh nền' }) : t({ en: 'Pause the scene', vi: 'Dừng cảnh nền' })}
+            >
+              {isPaused ? <Play size={12} /> : <Pause size={12} />}
+            </button>
+          )}
           <div>
             {ATMOSPHERES.map((item) => (
               <button
@@ -397,13 +434,13 @@ export const HomePage: React.FC = () => {
                   border: '1px solid rgba(119, 182, 255, 0.5)',
                   padding: '3px 8px',
                   borderRadius: '4px',
-                  font: '600 11px var(--mono)',
+                  font: '600 12px var(--mono)',
                   letterSpacing: '0.06em'
                 }}
               >
                 {t({ en: 'IEEE COMNETSAT 2026 ACCEPTED', vi: 'IEEE COMNETSAT 2026 · ĐÃ CHẤP NHẬN' })}
               </span>
-              <span style={{ color: '#93c5fd', font: '11px var(--mono)', letterSpacing: '0.05em' }}>
+              <span style={{ color: '#93c5fd', font: '12px var(--mono)', letterSpacing: '0.05em' }}>
                 {t({ en: 'CO-FIRST AUTHOR · FINSTAR GRADUATION CAPSTONE', vi: 'ĐỒNG TÁC GIẢ CHÍNH · ĐỒ ÁN TỐT NGHIỆP FINSTAR' })}
               </span>
             </div>
@@ -427,14 +464,14 @@ export const HomePage: React.FC = () => {
             <Link
               to="/work/finstar-data"
               className="project-action-btn primary"
-              style={{ fontSize: '11px', padding: '9px 15px' }}
+              style={{ fontSize: '12px', padding: '9px 15px' }}
             >
               {lang === 'en' ? 'CASE STUDY →' : 'XEM CASE STUDY →'}
             </Link>
             <Link
               to="/work/stock-multitask-transformer"
               className="project-action-btn secondary"
-              style={{ fontSize: '11px', padding: '9px 15px' }}
+              style={{ fontSize: '12px', padding: '9px 15px' }}
             >
               {lang === 'en' ? 'FINSTAR CAPSTONE →' : 'ĐỒ ÁN FINSTAR →'}
             </Link>
@@ -443,7 +480,7 @@ export const HomePage: React.FC = () => {
               target="_blank"
               rel="noopener noreferrer"
               className="project-action-btn secondary"
-              style={{ fontSize: '11px', padding: '9px 15px' }}
+              style={{ fontSize: '12px', padding: '9px 15px' }}
             >
               PDF <span>↓</span>
             </a>
@@ -496,13 +533,13 @@ export const HomePage: React.FC = () => {
                   border: '1px solid rgba(74, 222, 128, 0.45)',
                   padding: '3px 8px',
                   borderRadius: '4px',
-                  font: '600 11px var(--mono)',
+                  font: '600 12px var(--mono)',
                   letterSpacing: '0.06em'
                 }}
               >
                 {t({ en: 'ICITDA 2026 ACCEPTED', vi: 'ICITDA 2026 · ĐÃ CHẤP NHẬN' })}
               </span>
-              <span style={{ color: '#6ee7b7', font: '11px var(--mono)', letterSpacing: '0.05em' }}>
+              <span style={{ color: '#6ee7b7', font: '12px var(--mono)', letterSpacing: '0.05em' }}>
                 {t({ en: 'CO-AUTHOR · QUANTITATIVE ML & FINANCE (ARCHIVE MANUSCRIPT)', vi: 'ĐỒNG TÁC GIẢ · ML ĐỊNH LƯỢNG & TÀI CHÍNH (BẢN LƯU TRỮ)' })}
               </span>
             </div>
@@ -526,14 +563,14 @@ export const HomePage: React.FC = () => {
             <Link
               to="/work/probabilistic-stock-breakout-vietnam"
               className="project-action-btn primary"
-              style={{ fontSize: '11px', padding: '9px 15px' }}
+              style={{ fontSize: '12px', padding: '9px 15px' }}
             >
               {lang === 'en' ? 'CASE STUDY →' : 'XEM CASE STUDY →'}
             </Link>
             <Link
               to="/posts/probabilistic-stock-breakout-vietnam"
               className="project-action-btn secondary"
-              style={{ fontSize: '11px', padding: '9px 15px' }}
+              style={{ fontSize: '12px', padding: '9px 15px' }}
             >
               {lang === 'en' ? 'READ NOTE →' : 'ĐỌC BÀI VIẾT →'}
             </Link>
@@ -542,7 +579,7 @@ export const HomePage: React.FC = () => {
               target="_blank"
               rel="noopener noreferrer"
               className="project-action-btn secondary"
-              style={{ fontSize: '11px', padding: '9px 15px' }}
+              style={{ fontSize: '12px', padding: '9px 15px' }}
             >
               PDF <span>↓</span>
             </a>
@@ -638,9 +675,7 @@ export const HomePage: React.FC = () => {
                   return (
                     <Link key={post.slug} className="post" to={`/posts/${post.slug}`}>
                       <span>
-                        <span>
-                          <ScrambleText>{t(post.title)}</ScrambleText>
-                        </span>
+                        <span>{t(post.title)}</span>
                         <small>{t(post.summary)}</small>
                       </span>
                       <time>
@@ -653,6 +688,11 @@ export const HomePage: React.FC = () => {
               </div>
             </div>
           ))}
+        {isShortened && (
+          <button type="button" className="random-note show-all-posts" onClick={() => setShowAllPosts(true)}>
+            {t({ en: 'SHOW ALL NOTES', vi: 'XEM TẤT CẢ BÀI VIẾT' })} ({filteredPosts.length})
+          </button>
+        )}
       </section>
 
       {/* COLLECTIONS */}
