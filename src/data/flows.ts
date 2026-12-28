@@ -239,7 +239,7 @@ export const FLOWS: Record<string, Flow> = {
       pty: { at: [0.36, 0.2], tint: 'amber', icon: 'swap', label: { en: 'CONPTY\nkeys in, text out', vi: 'CONPTY\nphím vào, chữ ra' } },
       text: { at: [0.62, 0.2], tint: 'amber', icon: 'text', label: { en: 'XTERM.JS\ntext on the GPU', vi: 'XTERM.JS\nvẽ chữ bằng GPU' } },
       theme: { at: [0.09, 0.74], tint: 'pale', icon: 'folder', label: { en: 'THEME FOLDER', vi: 'THƯ MỤC THEME' } },
-      art: { at: [0.48, 0.74], tint: 'coral', icon: 'picture', r: 42, label: { en: 'MOVING BACKGROUND\ndrawn by code, or your own', vi: 'NỀN ĐỘNG\nvẽ bằng code, hoặc của bạn' } },
+      art: { at: [0.48, 0.74], tint: 'coral', icon: 'picture', r: 42, label: { en: 'MOVING BACKGROUND\na picture or a video', vi: 'NỀN ĐỘNG\nảnh hoặc video' } },
       window: { at: [0.89, 0.45], tint: 'teal', icon: 'panes', r: 50, label: { en: 'GLASS PANES\nall alive at once', vi: 'CÁC TẤM KÍNH\ncùng chạy một lúc' } }
     },
     runs: [
