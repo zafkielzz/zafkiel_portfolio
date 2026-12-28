@@ -35,34 +35,49 @@ export const ProjectDetailPage: React.FC = () => {
       <h1>{name}</h1>
       <p className="case-lede">{t(project.description)}</p>
 
-      <div
-        className="case-hero"
-        style={
-          {
-            '--one': project.colors[0],
-            '--two': project.colors[1],
-            position: 'relative',
-            overflow: 'hidden'
-          } as React.CSSProperties
-        }
-      >
-        {project.image && (
-          <img
-            src={project.image}
-            alt={name}
-            style={{
-              position: 'absolute',
-              inset: 0,
-              width: '100%',
-              height: '100%',
-              objectFit: 'cover',
-              opacity: 1,
-              zIndex: 1
-            }}
-          />
-        )}
-        {!project.image && <span style={{ position: 'relative', zIndex: 2 }}>{firstLetter}</span>}
-      </div>
+      {project.video ? (
+        <figure className="case-video">
+          <video controls muted playsInline preload="none" poster={project.image} src={project.video.src} aria-label={t(project.video.label)} />
+          <figcaption>
+            {t({ en: 'Backgrounds from the Wallpaper Engine workshop, © their artists: ', vi: 'Hình nền từ Wallpaper Engine Workshop, thuộc về tác giả gốc: ' })}
+            {project.video.credits.map(([title, url], i) => (
+              <React.Fragment key={url}>
+                {i > 0 && ' · '}
+                <a href={url} target="_blank" rel="noopener noreferrer">{title}</a>
+              </React.Fragment>
+            ))}
+          </figcaption>
+        </figure>
+      ) : (
+        <div
+          className="case-hero"
+          style={
+            {
+              '--one': project.colors[0],
+              '--two': project.colors[1],
+              position: 'relative',
+              overflow: 'hidden'
+            } as React.CSSProperties
+          }
+        >
+          {project.image && (
+            <img
+              src={project.image}
+              alt={name}
+              style={{
+                position: 'absolute',
+                inset: 0,
+                width: '100%',
+                height: '100%',
+                objectFit: 'cover',
+                opacity: 1,
+                zIndex: 1
+              }}
+            />
+          )}
+          {!project.image && <span style={{ position: 'relative', zIndex: 2 }}>{firstLetter}</span>}
+        </div>
+      )}
 
       {flow && (
         <figure className="case-flow">
@@ -74,6 +89,13 @@ export const ProjectDetailPage: React.FC = () => {
             <b>{t({ en: 'HOW IT WORKS', vi: 'CÁCH HOẠT ĐỘNG' })}</b>
             {t(flow.caption)}
           </figcaption>
+        </figure>
+      )}
+
+      {project.screenshot && (
+        <figure className="case-video">
+          <img src={project.screenshot.src} alt={t(project.screenshot.caption)} loading="lazy" />
+          <figcaption>{t(project.screenshot.caption)}</figcaption>
         </figure>
       )}
 

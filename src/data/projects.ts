@@ -8,6 +8,9 @@ export interface ProjectDetail {
   description: Localized;
   colors: [string, string];
   image?: string;
+  /** Replaces the cover on the case page; credits = whose pictures are seen in it */
+  video?: { src: string; label: Localized; credits: [title: string, url: string][] };
+  screenshot?: { src: string; caption: Localized };
   role: Localized;
   challenge: Localized;
   outcome: Localized;
@@ -541,6 +544,13 @@ export const PROJECTS: ProjectDetail[] = [
     },
     colors: ['#7bc786', '#14532d'],
     image: '/images/project-officeslm.webp',
+    screenshot: {
+      src: '/images/officeslm-screenshot.webp',
+      caption: {
+        en: 'The assistant next to a class list in LibreOffice Calc: low marks are highlighted, and the sort waits for a yes.',
+        vi: 'Trợ lý bên cạnh bảng điểm trong LibreOffice Calc: điểm thấp đã được tô màu, còn lệnh sắp xếp đang chờ bạn đồng ý.'
+      }
+    },
     role: { en: 'Solo Developer · Models, Evaluation & Add-in', vi: 'Tự phát triển · Mô hình, đánh giá & add-in' },
     challenge: {
       en: 'Office workers and teachers want to say what they need in Vietnamese, but their laptops have no GPU and their data should stay on the machine. Zero-shot, a 4B model got 76.2% of requests fully right and took 6.3 s each on a CPU, and a wrong edit on a real sheet costs more than a refusal.',
@@ -696,6 +706,21 @@ export const PROJECTS: ProjectDetail[] = [
       vi: 'Terminal cho Windows với các ô trong suốt đặt trên nền động. Mỗi theme chỉ là một thư mục gồm nền, màu và hoạt ảnh mở đầu, nên ai cũng tự làm được.'
     },
     colors: ['#8fa5e8', '#141a3c'],
+    image: '/images/project-glasspane.webp',
+    video: {
+      src: '/videos/glasspane-demo.mp4',
+      label: {
+        en: 'Glasspane demo without sound: changing themes, start animations, splitting panes and adjusting the glass',
+        vi: 'Video demo Glasspane, không có tiếng: đổi theme, hoạt ảnh mở đầu, chia ô và chỉnh độ kính'
+      },
+      credits: [
+        ['Sword Art Online', 'https://steamcommunity.com/sharedfiles/filedetails/?id=2593565229'],
+        ['Violet Evergarden', 'https://steamcommunity.com/sharedfiles/filedetails/?id=3026085319'],
+        ['Ghibli Coffee Shop', 'https://steamcommunity.com/sharedfiles/filedetails/?id=3268056062'],
+        ['夏日海滨', 'https://steamcommunity.com/sharedfiles/filedetails/?id=3324181838'],
+        ['Aemeath', 'https://steamcommunity.com/sharedfiles/filedetails/?id=3683176053']
+      ]
+    },
     role: { en: 'Solo Developer', vi: 'Tự phát triển' },
     challenge: {
       en: 'A terminal should look good without getting in the way: text must stay readable over a moving picture, several programs have to stay visible at once, and a new look should not need a change in the code.',
