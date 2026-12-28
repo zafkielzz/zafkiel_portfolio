@@ -292,11 +292,11 @@ export const HomePage: React.FC = () => {
                   <p>
                     {l === 'en' ? (
                       <>
-                        I build <strong>LLM &amp; RAG systems</strong>, <strong>on-device computer vision</strong> and <strong>constrained LLM decoding</strong>. I’m curious by nature and drawn to <strong>new ideas</strong>, especially the ones nobody is sure will work: I like to build them and find out. I’m open to <strong>AI engineering &amp; research roles</strong>.
+                        I work on <strong>LLMs &amp; AI agents</strong>, and I’m also drawn to <strong>edge devices &amp; Green AI</strong>. I’m curious by nature and like building new ideas, especially when nobody is sure they will work. I’m open to <strong>AI engineering &amp; research roles</strong>.
                       </>
                     ) : (
                       <>
-                        Tôi xây dựng <strong>hệ thống LLM &amp; RAG</strong>, <strong>thị giác máy tính trên thiết bị</strong> và <strong>sinh văn bản có ràng buộc</strong>. Tôi hay tò mò và bị cuốn hút bởi <strong>những ý tưởng mới</strong>, nhất là những ý tưởng chưa ai chắc sẽ thành công: tôi thích tự tay dựng thử để tìm câu trả lời. Tôi đang tìm cơ hội ở vị trí <strong>AI Engineer &amp; nghiên cứu</strong>.
+                        Tôi tập trung vào <strong>LLM &amp; AI agent</strong>, và cũng hứng thú với <strong>thiết bị biên &amp; Green AI</strong>. Tôi hay tò mò và thích dựng thử những ý tưởng mới, nhất là khi chưa ai chắc chúng sẽ thành công. Tôi đang tìm cơ hội ở vị trí <strong>AI Engineer &amp; nghiên cứu</strong>.
                       </>
                     )}
                   </p>
