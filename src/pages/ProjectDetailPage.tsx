@@ -5,6 +5,7 @@ import { useLang } from '../i18n';
 import { FLOWS } from '../data/flows';
 import { FlowParticles } from '../components/FlowParticles';
 import { MotionToggle } from '../components/motion';
+import { ResultBars } from '../components/ResultBars';
 
 export const ProjectDetailPage: React.FC = () => {
   const { slug } = useParams<{ slug: string }>();
@@ -34,21 +35,6 @@ export const ProjectDetailPage: React.FC = () => {
       <h1>{name}</h1>
       <p className="case-lede">{t(project.description)}</p>
 
-      {project.video && (
-        <figure className="case-video">
-          <video controls muted playsInline preload="metadata" src={project.video.src} aria-label={t(project.video.label)} />
-          <figcaption>
-            {t({ en: 'Backgrounds from the Wallpaper Engine workshop, © their artists: ', vi: 'Hình nền từ Wallpaper Engine Workshop, thuộc về tác giả gốc: ' })}
-            {project.video.credits.map(([title, url], i) => (
-              <React.Fragment key={url}>
-                {i > 0 && ' · '}
-                <a href={url} target="_blank" rel="noopener noreferrer">{title}</a>
-              </React.Fragment>
-            ))}
-          </figcaption>
-        </figure>
-      )}
-
       {flow && (
         <figure className="case-flow">
           <div className="case-flow-art">
@@ -61,6 +47,24 @@ export const ProjectDetailPage: React.FC = () => {
           </figcaption>
         </figure>
       )}
+
+      {project.video && (
+        <figure className="case-video">
+          <video controls muted playsInline preload="metadata" src={project.video.src} aria-label={t(project.video.label)} />
+          <figcaption>
+            {project.video.caption && t(project.video.caption)}
+            {project.video.credits && t({ en: 'Backgrounds from the Wallpaper Engine workshop, © their artists: ', vi: 'Hình nền từ Wallpaper Engine Workshop, thuộc về tác giả gốc: ' })}
+            {project.video.credits?.map(([title, url], i) => (
+              <React.Fragment key={url}>
+                {i > 0 && ' · '}
+                <a href={url} target="_blank" rel="noopener noreferrer">{title}</a>
+              </React.Fragment>
+            ))}
+          </figcaption>
+        </figure>
+      )}
+
+      {project.results && <ResultBars chart={project.results} />}
 
       {project.screenshot && (
         <figure className="case-video">

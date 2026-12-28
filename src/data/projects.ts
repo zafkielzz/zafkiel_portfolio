@@ -1,5 +1,12 @@
 import type { Localized } from '../i18n';
 
+export interface ResultChart {
+  title: Localized;
+  /** rows = label, value, and true for the project's own result */
+  groups: { name: Localized; max: number; unit?: Localized; rows: [label: Localized, value: number, isOurs?: boolean][] }[];
+  note: Localized;
+}
+
 export interface ProjectDetail {
   slug: string;
   name: Localized;
@@ -8,9 +15,10 @@ export interface ProjectDetail {
   description: Localized;
   colors: [string, string];
   image?: string;
-  /** Replaces the cover on the case page; credits = whose pictures are seen in it */
-  video?: { src: string; label: Localized; credits: [title: string, url: string][] };
+  /** Demo results, shown under the motion diagram; credits = whose pictures are seen in the video */
+  video?: { src: string; label: Localized; caption?: Localized; credits?: [title: string, url: string][] };
   screenshot?: { src: string; caption: Localized };
+  results?: ResultChart;
   role: Localized;
   challenge: Localized;
   outcome: Localized;
@@ -52,6 +60,28 @@ export const PROJECTS: ProjectDetail[] = [
     },
     colors: ['#e6aa60', '#5e320f'],
     image: '/images/project-conflict-aware-rag-routing.webp',
+    results: {
+      title: { en: 'ANSWER QUALITY (TOKEN F1, %)', vi: 'CHẤT LƯỢNG CÂU TRẢ LỜI (TOKEN F1, %)' },
+      groups: (
+        [
+          ['HotpotQA', 23.85, 40.38, 48.53],
+          ['MuSiQue', 13.01, 20.24, 24.15],
+          ['2Wiki', 16.4, 23.46, 25.45]
+        ] as const
+      ).map(([dataset, slm, router, llm]) => ({
+        name: same(dataset),
+        max: 50,
+        rows: [
+          [{ en: 'Local SLM only', vi: 'Chỉ dùng SLM tại chỗ' }, slm],
+          [{ en: 'Router, ~65% of API calls', vi: 'Router, ~65% lượt gọi API' }, router, true],
+          [{ en: 'API LLM every time', vi: 'Luôn gọi LLM qua API' }, llm]
+        ]
+      })),
+      note: {
+        en: '1,000 questions per dataset. The router keeps 83–92% of the quality of always calling the API and saves about 35% of the calls. No single router wins everywhere: overall it is close to a simpler one based on the retrieval score (RRF).',
+        vi: '1.000 câu hỏi mỗi bộ dữ liệu. Router giữ được 83–92% chất lượng so với luôn gọi API và tiết kiệm khoảng 35% lượt gọi. Không router nào thắng ở mọi nơi: xét chung, nó ngang với một router đơn giản hơn dựa trên điểm truy hồi (RRF).'
+      }
+    },
     role: {
       en: 'First Author · AI Researcher',
       vi: 'Tác giả chính · Nhà nghiên cứu AI'
@@ -178,6 +208,42 @@ export const PROJECTS: ProjectDetail[] = [
     },
     colors: ['#5fd4ff', '#123a8c'],
     image: '/images/project-finstar-data.webp',
+    results: {
+      title: { en: 'BEFORE AND AFTER THE PIPELINE', vi: 'TRƯỚC VÀ SAU PIPELINE' },
+      groups: [
+        {
+          name: { en: 'Trading volume that matches between the two sources', vi: 'Khối lượng giao dịch khớp giữa hai nguồn' },
+          max: 100,
+          unit: same('%'),
+          rows: [
+            [{ en: 'Raw feeds', vi: 'Dữ liệu thô' }, 38.61],
+            [same('FinSTAR-Data'), 100, true]
+          ]
+        },
+        {
+          name: { en: 'Quarterly filings whose balance sheet adds up', vi: 'Báo cáo quý có bảng cân đối khớp' },
+          max: 100,
+          unit: same('%'),
+          rows: [
+            [{ en: 'Raw feeds', vi: 'Dữ liệu thô' }, 82.4],
+            [same('FinSTAR-Data'), 100, true]
+          ]
+        },
+        {
+          name: { en: 'GPU time to read the annual reports (less is better)', vi: 'Thời gian GPU để đọc báo cáo thường niên (càng ít càng tốt)' },
+          max: 210,
+          unit: { en: ' h', vi: ' giờ' },
+          rows: [
+            [{ en: 'OCR on every page', vi: 'OCR mọi trang' }, 210],
+            [same('FinSTAR-Data'), 14.1, true]
+          ]
+        }
+      ],
+      note: {
+        en: 'From Table I of the paper: 48 stocks, 1,226 quarterly filings and 37,765 annual-report pages.',
+        vi: 'Theo Bảng I của bài báo: 48 cổ phiếu, 1.226 báo cáo quý và 37.765 trang báo cáo thường niên.'
+      }
+    },
     role: {
       en: 'Co-First Author · Data Engineering',
       vi: 'Đồng tác giả chính · Kỹ thuật dữ liệu'
@@ -256,6 +322,26 @@ export const PROJECTS: ProjectDetail[] = [
     },
     colors: ['#4ade80', '#14532d'],
     image: '/images/project-probabilistic-stock-breakout-vietnam.webp',
+    results: {
+      title: { en: 'WIN RATE ON UNSEEN DATA', vi: 'TỈ LỆ THẮNG TRÊN DỮ LIỆU CHƯA THẤY' },
+      groups: [
+        {
+          name: { en: 'Breakouts from 2024 onward', vi: 'Các cú breakout từ 2024 trở đi' },
+          max: 100,
+          unit: same('%'),
+          rows: [
+            [{ en: 'Buy all 216', vi: 'Mua cả 216' }, 49.07],
+            [{ en: 'Probability above 0.8 (40 trades)', vi: 'Xác suất trên 0,8 (40 lệnh)' }, 72.5, true],
+            [{ en: 'Model’s top 20', vi: '20 lựa chọn đầu của mô hình' }, 80, true],
+            [{ en: 'Model’s top 10', vi: '10 lựa chọn đầu của mô hình' }, 90, true]
+          ]
+        }
+      ],
+      note: {
+        en: 'The model ranks breakouts; it does not predict every one (AUC 0.632). Transaction costs and slippage are not included, and the top 10 is a small sample.',
+        vi: 'Mô hình xếp hạng các cú breakout chứ không đoán đúng từng cú (AUC 0,632). Chưa tính phí giao dịch và trượt giá, và 10 lựa chọn đầu là mẫu nhỏ.'
+      }
+    },
     role: {
       en: 'Co-Author · Quantitative ML Researcher',
       vi: 'Đồng tác giả · Nhà nghiên cứu Quantitative ML'
@@ -395,6 +481,17 @@ export const PROJECTS: ProjectDetail[] = [
     },
     colors: ['#77b6ff', '#252ed9'],
     image: '/images/project-stock-multitask-transformer.webp',
+    video: {
+      src: '/videos/finstar-demo.mp4',
+      label: {
+        en: 'FinSTAR demo without sound: a five-session forecast for FPT, what drove it, and five forecasts checked against the real result',
+        vi: 'Video demo FinSTAR, không có tiếng: dự báo 5 phiên cho FPT, các yếu tố tác động, và 5 dự báo được đối chiếu với kết quả thật'
+      },
+      caption: {
+        en: 'A 13-second tour by the project team: forecast, reasons, then the check against the real result (3 of these 5 were right). The full numbers are below.',
+        vi: 'Giới thiệu 13 giây do nhóm thực hiện: dự báo, lý do, rồi đối chiếu với kết quả thật (5 dự báo này đúng 3). Số liệu đầy đủ ở bên dưới.'
+      }
+    },
     role: {
       en: 'Vice Team Leader · AI System Architect',
       vi: 'Phó trưởng nhóm · AI System Architect'
@@ -762,6 +859,13 @@ export const PROJECTS: ProjectDetail[] = [
     },
     colors: ['#ffaa40', '#9b3010'],
     image: '/images/project-vietsign.webp',
+    screenshot: {
+      src: '/images/project-vietsign.webp',
+      caption: {
+        en: 'One street frame in the desktop test tool: three signs found, each with a track number, its sign code (P.106b, R.301e, P.130) and how sure the vote is.',
+        vi: 'Một khung hình đường phố trong công cụ thử trên máy tính: tìm thấy ba biển báo, mỗi biển có số theo dõi, mã biển (P.106b, R.301e, P.130) và độ chắc chắn của phiếu bầu.'
+      }
+    },
     role: {
       en: 'Team Leader · Computer Vision & Edge AI Engineer',
       vi: 'Trưởng nhóm · Kỹ sư Computer Vision & Edge AI'
@@ -993,6 +1097,17 @@ export const PROJECTS: ProjectDetail[] = [
     },
     colors: ['#77b6ff', '#0f325e'],
     image: '/images/project-verba-ai-meeting.webp',
+    video: {
+      src: '/videos/verba-demo.mp4',
+      label: {
+        en: 'Verba demo without sound: upload a recording, get the transcript, then an AI summary with decisions and tasks',
+        vi: 'Video demo Verba, không có tiếng: tải bản ghi âm lên, nhận bản chép lời, rồi bản tóm tắt AI với quyết định và đầu việc'
+      },
+      caption: {
+        en: 'A 13-second tour by the project team: from a recording to the transcript, the summary, the decisions and the tasks.',
+        vi: 'Giới thiệu 13 giây do nhóm thực hiện: từ bản ghi âm đến bản chép lời, tóm tắt, quyết định và đầu việc.'
+      }
+    },
     role: {
       en: 'Full-Stack Engineer',
       vi: 'Kỹ sư Full-Stack'
@@ -1103,6 +1218,13 @@ export const PROJECTS: ProjectDetail[] = [
     },
     colors: ['#9ee6b8', '#1c4a2a'],
     image: '/images/project-jobmatching-scc.webp',
+    screenshot: {
+      src: '/images/jobmatching-screenshot.webp',
+      caption: {
+        en: 'What a recruiter sees for one test application: the fit score, the evidence from the CV, what is missing, and the hard requirements that failed.',
+        vi: 'Màn hình nhà tuyển dụng với một hồ sơ thử: điểm phù hợp, bằng chứng từ CV, phần còn thiếu và các yêu cầu bắt buộc chưa đạt.'
+      }
+    },
     role: {
       en: 'AI & Backend Engineer',
       vi: 'Kỹ sư AI & Backend'
