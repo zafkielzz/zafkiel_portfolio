@@ -803,8 +803,8 @@ export const PROJECTS: ProjectDetail[] = [
       vi: 'Dự án cá nhân · Ứng dụng desktop mã nguồn mở'
     },
     description: {
-      en: 'A terminal for Windows with see-through panes over moving backgrounds. A theme is just a folder with a background, colours and a start animation, so anyone can make one.',
-      vi: 'Terminal cho Windows với các ô trong suốt đặt trên nền động. Mỗi theme chỉ là một thư mục gồm nền, màu và hoạt ảnh mở đầu, nên ai cũng tự làm được.'
+      en: 'A terminal for Windows with see-through panes over moving backgrounds. Drop a picture or a video on it and it becomes a theme, and the background answers to what you run: a failed command, a finished job, a quiet desk.',
+      vi: 'Terminal cho Windows với các ô trong suốt đặt trên nền động. Thả một tấm ảnh hay video vào là thành theme, và nền phản ứng theo việc bạn đang làm: lệnh lỗi, việc chạy xong, lúc bạn rời máy.'
     },
     colors: ['#8fa5e8', '#141a3c'],
     image: '/images/project-glasspane.webp',
@@ -828,8 +828,8 @@ export const PROJECTS: ProjectDetail[] = [
       vi: 'Terminal cần đẹp mà không vướng việc: chữ phải dễ đọc trên nền động, nhiều chương trình phải cùng nhìn thấy được, và thêm giao diện mới thì không phải sửa code.'
     },
     outcome: {
-      en: 'A small Python and JavaScript app, open source under the MIT license. It runs real programs through ConPTY and draws their text on the GPU with xterm.js. Panes come in three layouts, move between tabs, and one can be zoomed while the others keep running as live miniatures. Backgrounds can be your own pictures or videos, and the interface is in English and Vietnamese. Tested on Windows with Python 3.12 only.',
-      vi: 'Một ứng dụng nhỏ viết bằng Python và JavaScript, mã nguồn mở theo giấy phép MIT. Chương trình thật chạy qua ConPTY, chữ được vẽ bằng GPU nhờ xterm.js. Các ô có ba kiểu bố cục, chuyển được giữa các tab, và khi phóng to một ô thì những ô khác vẫn chạy dưới dạng thu nhỏ. Nền có thể là ảnh hoặc video của bạn, giao diện có tiếng Anh và tiếng Việt. Mới chỉ thử trên Windows với Python 3.12.'
+      en: 'A small Python and JavaScript app, open source under the MIT license. It runs real programs through ConPTY and draws their text on the GPU with xterm.js. Panes come in three layouts, move between tabs, and one can be zoomed while the others keep running as live miniatures. Backgrounds can be your own pictures or videos, with rain on the glass or a picture that moves with the bass of the music if you like. Ctrl+F finds text in what a pane has printed, the shell and the font are yours to choose, and one script packs everything into a zip that runs without Python. The interface is in English and Vietnamese. Tested on Windows with Python 3.12 only.',
+      vi: 'Một ứng dụng nhỏ viết bằng Python và JavaScript, mã nguồn mở theo giấy phép MIT. Chương trình thật chạy qua ConPTY, chữ được vẽ bằng GPU nhờ xterm.js. Các ô có ba kiểu bố cục, chuyển được giữa các tab, và khi phóng to một ô thì những ô khác vẫn chạy dưới dạng thu nhỏ. Nền có thể là ảnh hoặc video của bạn, thêm mưa trên kính hoặc cho nền nhún theo tiếng trầm của nhạc nếu thích. Ctrl+F tìm chữ trong những gì một ô đã in ra, shell và phông chữ tự chọn được, và một script gói tất cả thành file zip chạy không cần Python. Giao diện có tiếng Anh và tiếng Việt. Mới chỉ thử trên Windows với Python 3.12.'
     },
     githubUrl: 'https://github.com/zafkielzz/glasspane-terminal',
     decisions: [
@@ -845,6 +845,20 @@ export const PROJECTS: ProjectDetail[] = [
         {
           en: 'A zoomed pane does not hide the others: they shrink to live miniatures at the side, so a long job stays in sight.',
           vi: 'Phóng to một ô không làm mất các ô khác: chúng thu nhỏ ở bên cạnh và vẫn chạy, nên việc nào đang chạy lâu vẫn nhìn thấy được.'
+        }
+      ],
+      [
+        { en: 'The background knows what the terminal does', vi: 'Nền biết terminal đang làm gì' },
+        {
+          en: 'The shell marks where each command starts and how it ended. A failed command flashes its pane and gets the theme\'s effect along its line, a long one that ends in another tab marks that tab, and after five quiet minutes the glass fades and leaves the picture.',
+          vi: 'Shell đánh dấu mỗi lệnh bắt đầu ở đâu và kết thúc ra sao. Lệnh lỗi thì ô nháy viền và hiệu ứng của theme chạy dọc dòng lệnh, lệnh dài chạy xong ở tab khác thì tab đó được đánh dấu, và sau năm phút yên lặng kính mờ dần, chỉ còn lại bức tranh.'
+        }
+      ],
+      [
+        { en: 'A picture is enough for a theme', vi: 'Một tấm ảnh là đủ thành theme' },
+        {
+          en: 'Drop a picture or a video on the settings panel: it gets a folder of its own, and the colours are read from the picture itself. Video wallpapers of Wallpaper Engine on the machine are listed too.',
+          vi: 'Thả một tấm ảnh hay video vào bảng cài đặt: nó có thư mục riêng, còn màu thì được đọc từ chính tấm ảnh. Các hình nền video của Wallpaper Engine trên máy cũng hiện sẵn để chọn.'
         }
       ]
     ]

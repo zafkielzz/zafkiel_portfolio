@@ -231,8 +231,8 @@ export const FLOWS: Record<string, Flow> = {
 
   glasspane: flow({
     caption: {
-      en: 'Glasspane runs real Windows programs, draws their text on the graphics card, and lays it as glass over a moving background. A theme is only a folder: picture, colours and start animation.',
-      vi: 'Glasspane chạy chương trình Windows thật, vẽ chữ bằng card đồ họa, rồi đặt lên nền động như một tấm kính. Mỗi theme chỉ là một thư mục: ảnh nền, màu và hoạt ảnh mở đầu.'
+      en: 'Glasspane runs real Windows programs, draws their text on the graphics card, and lays it as glass over a moving background. A theme is only a folder: picture, colours and start animation. The shell also tells how each command ended, so the background can answer.',
+      vi: 'Glasspane chạy chương trình Windows thật, vẽ chữ bằng card đồ họa, rồi đặt lên nền động như một tấm kính. Mỗi theme chỉ là một thư mục: ảnh nền, màu và hoạt ảnh mở đầu. Shell còn báo mỗi lệnh kết thúc ra sao, để nền phản ứng theo.'
     },
     nodes: {
       shell: { at: [0.09, 0.2], tint: 'pale', icon: 'terminal', label: { en: 'YOUR PROGRAMS\nPowerShell, Python…', vi: 'CHƯƠNG TRÌNH\nPowerShell, Python…' } },
