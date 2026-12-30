@@ -1122,8 +1122,8 @@ export const PROJECTS: ProjectDetail[] = [
         vi: 'Video demo Verba, không có tiếng: tải bản ghi âm lên, nhận bản chép lời, rồi bản tóm tắt AI với quyết định và đầu việc'
       },
       caption: {
-        en: 'A 13-second tour by the project team: from a recording to the transcript, the summary, the decisions and the tasks.',
-        vi: 'Giới thiệu 13 giây do nhóm thực hiện: từ bản ghi âm đến bản chép lời, tóm tắt, quyết định và đầu việc.'
+        en: 'A 14-second tour by the project team: from a recording to the transcript, the summary, the decisions and the tasks.',
+        vi: 'Giới thiệu 14 giây do nhóm thực hiện: từ bản ghi âm đến bản chép lời, tóm tắt, quyết định và đầu việc.'
       }
     },
     role: {
